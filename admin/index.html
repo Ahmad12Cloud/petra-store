@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V244">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V245">
 <style>
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
 :root{--navy:#14213d;--navy2:#1d3150;--gold:#c9a14a;--goldsoft:#fcf3de;--paper:#f8f7f3;--line:#e3dfd7;--ink:#1a2b44;--mute:#667487;--warn:#a43c36;--white:#fff;--green:#136c48}
@@ -1466,7 +1466,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V244';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V245';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -2468,7 +2468,7 @@ function edit(p){
  renderFormImages();renderRelatedPicker();
  const f=$('product-form');f.addEventListener('input',pp35Preview);f.addEventListener('change',pp35Preview);pp35Preview();pp49CodeRefresh(true);const rowSelect=f.querySelector('select[name="pp45RowCols"]');if(rowSelect){pp50RenderProductImageSize(rowSelect.value);rowSelect.addEventListener('change',()=>pp50RenderProductImageSize(rowSelect.value));}else{pp50RenderProductImageSize(0);}
  const related=$('related-search');if(related)related.oninput=renderRelatedPicker;
- $('image-upload').onchange=async(e)=>{const fs=[...e.target.files];let count=0;for(const file of fs){if(formImages.length>=6){note('الحد الأقصى 6 صور');break;}try{formImages.push(await compressImage(file,(Number(state.settings.imgMaxSide)||900)));count++;}catch(err){note(err.message);}}renderFormImages();pp35Preview();e.target.value='';if(count)note('تمت إضافة الصور')};
+ $('image-upload').onchange=async(e)=>{const fs=[...e.target.files];let count=0;for(const file of fs){if(formImages.length>=6){note('الحد الأقصى 6 صور');break;}try{formImages.push(await compressImage(file,(Number(state.settings.imgMaxSide)||800)));count++;}catch(err){note(err.message);}}renderFormImages();pp35Preview();e.target.value='';if(count)note('تمت إضافة الصور')};
 }
 
 function renderFormImages(){const holder=$('form-images');if(!holder)return;holder.innerHTML=`<div class="thumbs">${formImages.map((src,i)=>`<div class="thumb"><img src="${safeImg(src)}" alt="image ${i+1}"><button type="button" data-action="remove-image" data-index="${i}">✕</button><button type="button" data-action="primary-image" data-index="${i}" style="position:absolute;top:auto;left:2px;bottom:2px;color:#13243d">${i===0?'★':T('رئيسية','Main')}</button></div>`).join('')}</div><p class="smallnote">${T('الصورة الأولى هي الصورة الرئيسية للمنتج.','The first photo is the product cover.')}</p>`}
@@ -4203,7 +4203,7 @@ document.addEventListener('click',async e=>{
   b.disabled=true;b.textContent='جارٍ حفظ المنتج…';
   try{
    const photoFile=card?.querySelector('[data-pp52-photo]')?.files?.[0];
-   const photo=photoFile?await compressImage(photoFile,(Number(state.settings.imgMaxSide)||900)):'';
+   const photo=photoFile?await compressImage(photoFile,(Number(state.settings.imgMaxSide)||800)):'';
    const p=pp52QuickProduct(name,rawPrice,photo);p.category=catVal==='__none'?'':catVal;
    state.products.unshift(p);
    s.pp49Manual=true;s.productIds=Array.isArray(s.productIds)?s.productIds:[];
@@ -4803,7 +4803,7 @@ document.addEventListener('click',async e=>{
   if(a==='pp56-select-icon'){e.stopImmediatePropagation();e.preventDefault();ppLiveSelect('@icon:'+el.dataset.k);return;}
   if(a==='pp59-imgside'){
     e.stopImmediatePropagation();e.preventDefault();
-    const cur=Number(state.settings.imgMaxSide)||900;
+    const cur=Number(state.settings.imgMaxSide)||800;
     const v=window.prompt(T('أقصى بعد لصور المنتجات بالبكسل (600 إلى 1600). الأكبر = أوضح لكن أثقل وبياخد مساحة أكتر. الحالي: ','Max size of product photos in pixels (600 to 1600). Larger = sharper but heavier. Current: ')+cur,String(cur));
     if(v===null)return;
     const d=Math.round(Number(String(v).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c))));
@@ -8261,7 +8261,7 @@ try{(function(){
     if(a==='close'){e.preventDefault();close();}
     else if(a==='open'){e.preventDefault();const p=state.products.find(x=>x.id===t.dataset.id);close();if(p){try{edit(p);}catch(err){try{pp97Err('فتح المنتج',err)}catch(_){}}}}
     else if(a==='new'){e.preventDefault();const f=curFile;close();if(!f)return;
-      try{if(formImages.length>=6){note('الحد الأقصى 6 صور');return;}formImages.push(await compressImage(f,(Number(state.settings.imgMaxSide)||900)));renderFormImages();try{pp35Preview()}catch(_){}note('✅ انحطّت الصورة بالمنتج الجديد — كمّل الاسم والسعر');}catch(err){note('ما قدرت حط الصورة: '+(err.message||err));}}
+      try{if(formImages.length>=6){note('الحد الأقصى 6 صور');return;}formImages.push(await compressImage(f,(Number(state.settings.imgMaxSide)||800)));renderFormImages();try{pp35Preview()}catch(_){}note('✅ انحطّت الصورة بالمنتج الجديد — كمّل الاسم والسعر');}catch(err){note('ما قدرت حط الصورة: '+(err.message||err));}}
   }
   // inject the button into "＋ إضافة منتج جديد" (new products only)
   function inject(){
@@ -8554,7 +8554,10 @@ function pp156Mark(){document.body.classList.toggle('pp156-out',document.body.cl
       ph.disabled=true;if(!sel.value){ph.selected=true;}sel.required=true;
       /* V194: «＋ قسم جديد…» — staff can add a category; it joins their department when the owner approves */
       if(!sel.querySelector('option[value="__pp194new"]')){const o=document.createElement('option');o.value='__pp194new';o.textContent='＋ قسم جديد…';sel.appendChild(o);}
-      sel.addEventListener('change',()=>{if(sel.value!=='__pp194new')return;const n=(prompt('اسم القسم الجديد (بيتضاف لقسمك بعد موافقة الإدارة):')||'').trim().slice(0,80);if(n.length<2){sel.value='';return;}let o=[...sel.options].find(x=>x.value===n);if(!o){o=document.createElement('option');o.value=n;o.textContent=n;sel.insertBefore(o,sel.querySelector('option[value="__pp194new"]'));}sel.value=n;});}}}
+      /* V245: the new category is created on the server right away (staff_cat), like «🗂 أقسامي» — before, it lived only on the phone and the product save was refused */
+      sel.addEventListener('change',async()=>{if(sel.value!=='__pp194new')return;const n=(prompt('اسم القسم الجديد (بينحفظ دغري بقسمك):')||'').trim().slice(0,80);if(n.length<2){sel.value='';return;}let o=[...sel.options].find(x=>x.value===n&&!x.disabled);if(o){sel.value=n;return;}sel.value='';sel.disabled=true;
+        try{await pp245NewCat(n);}catch(err){sel.disabled=false;sel.value='';const m=String(err&&err.message||err).replace(/^.*"message":"([^"]+)".*$/,'$1');try{pp97Err('إضافة القسم',m)}catch(_){note('⚠️ '+m)}return;}
+        sel.disabled=false;o=[...sel.options].find(x=>x.value===n);if(!o){o=document.createElement('option');o.value=n;o.textContent=n;sel.insertBefore(o,sel.querySelector('option[value="__pp194new"]'));}o.disabled=false;o.hidden=false;sel.value=n;sel.dispatchEvent(new Event('change',{bubbles:true}));note('✅ انضاف القسم «'+n+'» وانحفظ');});}}}
 try{const _sc156=pp123StaffCheck;pp123StaffCheck=async function(){const r=await _sc156.apply(this,arguments);try{pp156Apply()}catch(_){}return r;};}catch(_){}
 try{new MutationObserver(()=>{try{if(document.body.classList.contains('pp156-on'))pp156Mark();}catch(_){}}).observe(document.body,{childList:true,subtree:true});}catch(_){}
 document.addEventListener('click',e=>{if(!document.body.classList.contains('pp156-on'))return;const b=e.target&&e.target.closest&&e.target.closest('[data-action="edit"][data-id]');if(!b)return;const p=state.products.find(x=>x.id===b.dataset.id);if(p&&!pp156CanProduct(p)){e.preventDefault();e.stopImmediatePropagation();note(T('🔒 هالمنتج مش بقسمك','🔒 This product is not in your department'));}},true);
@@ -8618,6 +8621,11 @@ function pp198Draw(){const d=pp198Dept();if(!d)return;let o=document.getElementB
    (cats.map((c,i)=>'<div class="it"><b>'+esc(c)+'<small>'+(cnt(c)?cnt(c)+' منتج':'فاضي')+'</small></b><button type="button" class="bt" data-pp198="ren" data-i="'+i+'">✏️ تعديل الاسم</button><button type="button" class="bt del" data-pp198="del" data-i="'+i+'">🗑</button></div>').join('')||'<div class="hint">ما في أقسام لسا.</div>')+
    '<div class="add pp108-skip"><input data-pp198in="new" maxlength="80" placeholder="اسم قسم جديد"><button type="button" data-pp198="add">＋ إضافة</button></div><div class="hint">بتشوف وبتعدّل أقسام '+esc(d.name)+' بس. التعديل بينحفظ فوراً. الحذف ما بيحذف المنتجات — إذا القسم فيه منتجات انقلها لقسم تاني أول.</div></div>';
   o.dataset.cats=JSON.stringify(cats);}
+/* V245: staff — create a category of their department on the server from the product form, then update the local copy without reloading (unsaved work stays) */
+async function pp245NewCat(n){await ppEnsureToken();const r=await ppFetch('/rest/v1/rpc/staff_cat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_action:'add',p_name:n,p_new:null})});if(r&&r.ok===false){let m='';try{m=(await r.json()).message||''}catch(_){}throw Error(m||('HTTP '+r.status));}
+  if(!state.settings.categories.includes(n))state.settings.categories.push(n);
+  try{const d=pp198Dept();if(d&&!d.rest){const add=list=>{const x=Array.isArray(list)&&list.find(y=>y&&y.id===d.id);if(x){x.cats=Array.isArray(x.cats)?x.cats:[];if(!x.cats.includes(n))x.cats.push(n);}return !!x;};
+    add(state.settings.pp139Depts);let base=null;try{base=JSON.parse(ppSettingsHash||'null')}catch(_){}if(base&&add(base.pp139Depts))ppSettingsHash=JSON.stringify(base);}}catch(_){}}
 async function pp198Do(action,name,nw){await ppEnsureToken();const r=await ppFetch('/rest/v1/rpc/staff_cat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_action:action,p_name:name,p_new:nw||null})});if(r&&r.ok===false){let m='';try{m=(await r.json()).message||''}catch(_){}throw Error(m||('HTTP '+r.status));}
   try{await ppLoadRemote()}catch(_){}try{render()}catch(_){}pp198Draw();}
 document.addEventListener('click',async e=>{const t=e.target;const open=t&&t.closest&&t.closest('[data-pp198open]');
