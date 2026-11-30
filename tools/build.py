@@ -39,7 +39,7 @@ def products():
     while True:
         rows = sb("products?select=code,name_ar,name_en,description_ar,description_en,images,active,price,"
                   "category_name,updated_at,extra->priceMax,extra->sizes,extra->sizePrices,extra->sizeLabel,"
-                  "extra->department,extra->code2,id,created_at&active=eq.true&order=code.asc&limit=1000&offset=%d" % off)
+                  "extra->department,extra->code2,id,barcode,model,created_at&active=eq.true&order=code.asc&limit=1000&offset=%d" % off)
         out += rows
         if len(rows) < 1000:
             return out
@@ -169,6 +169,12 @@ def imgs_of(p):
     return [x for x in (p.get("images") or []) if isinstance(x, str) and x.startswith("https://")]
 
 
+def complete(p):
+    """Only finished products go to Google: a real description and at least one photo.
+    Unfinished ones still get a page (store links keep working) but it is noindex and stays out of the sitemap / home."""
+    return len(re.sub(r"\s+", " ", p.get("description_ar") or "").strip()) >= 40 and bool(imgs_of(p))
+
+
 def money(v):
     try:
         n = float(v)
@@ -255,7 +261,7 @@ footer{text-align:center;color:#777;font-size:13px;padding:22px 10px}
 PAGE = """<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} | {brand}</title>
+<title>{title} | {brand}</title>{robots}
 <meta name="description" content="{desc}">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="{brand}">
@@ -356,6 +362,13 @@ def build_page(p, by_cat, contact_list):
     b = brand_of(p)
     if b:
         ld["brand"] = {"@type": "Brand", "name": b}
+    # Google «global identifier»: real barcode (GTIN) and the maker's model number (MPN) — only when known
+    gt = re.sub(r"\D", "", str(p.get("barcode") or ""))
+    if len(gt) in (8, 12, 13, 14):
+        ld["gtin"] = gt
+    mpn = clean(str(p.get("code2") or p.get("model") or ""), 60)
+    if mpn:
+        ld["mpn"] = mpn
     # Google Search Console flagged «category» as an invalid value (it expects Google's own product
     # taxonomy), so it is left out of the structured data; the visible category link stays on the page.
     if lo:
@@ -378,7 +391,7 @@ def build_page(p, by_cat, contact_list):
                          "datePublished": (r.get("created_at") or "")[:10], "reviewBody": (r.get("body") or "").strip()[:1000],
                          "reviewRating": {"@type": "Rating", "ratingValue": int(r["rating"]), "bestRating": 5, "worstRating": 1}} for r in rv[:10]]
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
-    return PAGE.format(title=html.escape(name), title_attr=html.escape(name), brand=BRAND, desc=html.escape(desc),
+    return PAGE.format(robots="" if complete(p) else '\n<meta name="robots" content="noindex,follow">', title=html.escape(name), title_attr=html.escape(name), brand=BRAND, desc=html.escape(desc),
                        ogimg=html.escape(og), url=url, ld=ldj, css=CSS, store=STORE, img=html.escape(hero),
                        catlink=catlink, en=('<p class="en">%s</p>' % html.escape(name_en)) if name_en else "",
                        price=price, codes=codes_html(code, p.get("code2")), wa=('<div class="contact"><span class="lb">تواصل معنا</span><div class="warow">%s</div></div>' % "".join(wa)) if wa else "", target=html.escape(target), sizes=sizes_html,
@@ -714,8 +727,11 @@ def main():
         p["code"] = p["code"].strip()
     contact_list = contacts()
     reviews()
+    pub = [p for p in rows if complete(p)]
+    print("google: %d complete products, %d unfinished (noindex): %s" % (len(pub), len(rows) - len(pub),
+          ", ".join(p["code"] for p in rows if not complete(p))))
     by_cat = {}
-    for p in rows:
+    for p in pub:
         by_cat.setdefault(p.get("category_name") or "", []).append(p)
     pdir = os.path.join(ROOT, "p")
     shutil.rmtree(pdir, ignore_errors=True)
@@ -725,7 +741,8 @@ def main():
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(build_page(p, by_cat, contact_list))
-        urls.append((SITE + "/p/" + p["code"] + "/", (p.get("updated_at") or "")[:10] or None))
+        if complete(p):
+            urls.append((SITE + "/p/" + p["code"] + "/", (p.get("updated_at") or "")[:10] or None))
     old_links(rows, by_cat, contact_list, pdir)  # V247: hidden + deleted / moved codes never 404
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in urls:
@@ -733,7 +750,7 @@ def main():
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm) + "\n")
-    build_home(rows, contact_list)
+    build_home(pub, contact_list)
     print("built", len(rows), "product pages + home + sitemap")
 
 
