@@ -222,7 +222,7 @@ def brand_of(p):
     return m.group(1).strip() if m else ""
 
 
-CSS = """*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f6f2e8;color:#1b1b1b;line-height:1.7}
+CSS = """*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;background:#f6f2e8;color:#1b1b1b;line-height:1.7}
 a{color:inherit}.top{background:#000;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;position:sticky;top:0;z-index:2}
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none}.brand img{width:43px;height:43px}
 .bl{display:flex;flex-direction:column;align-items:center;font-family:Arial,sans-serif;font-weight:800;color:#d4af37;text-transform:uppercase;line-height:1.15}
@@ -243,6 +243,7 @@ details{margin-top:14px;background:#faf6ea;border-radius:12px;padding:8px 12px}s
 details .d{direction:ltr;text-align:left}.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .rel a{background:#fff;border-radius:14px;text-decoration:none;padding:8px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .rel img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:10px}h2{font-size:18px;margin:20px 0 8px}
+.pol{margin:4px 0 12px;border:1px solid #eadcbc;background:#fffaf0;border-radius:12px}.pol summary{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font-weight:700;cursor:pointer;list-style:none}.pol summary::-webkit-details-marker{display:none}.pol summary span{color:#b85f00;font-size:14px}.pol .in2{padding:0 14px 12px}.pol .r{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-weight:700}.pol .r b{color:#b85f00;white-space:nowrap}.pol .n{direction:ltr;unicode-bidi:isolate}.pol .s{font-size:13.5px;color:#7d6b48;margin:2px 0 6px}.pol .t{font-weight:800;margin-top:6px}.pol .hr{border-top:1px dashed #ecd9ad;margin:6px 0}
 .codes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}.codes span{border-radius:10px;padding:4px 11px;font-size:14px;font-weight:800}.codes .c1{background:#111;color:#f5c23e}.codes .c2{background:#fff4d6;color:#7a5200;border:1px solid #f0c96a;font-weight:700}.codes b{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .na{display:inline-block;background:#eee;color:#555;border-radius:20px;padding:4px 14px;font-weight:800;margin:6px 0}.note{background:#fff8e6;border:1px solid #efd9a0;border-radius:12px;padding:9px 12px;font-weight:700;margin-bottom:10px}
 .cat{display:inline-block;background:#fff3cd;border-radius:20px;padding:2px 12px;font-size:13px;margin-bottom:6px;text-decoration:none}
@@ -412,7 +413,7 @@ FONT_CSS = "".join(
 WA_SVG = ('<svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="#25D366" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3z"/>'
           '<path fill="#fff" d="M23.3 19.2c-.4-.2-2.3-1.1-2.6-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7l-1.2-2.8c-.3-.7-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.8 4.2 6.7 5.9 2.5 1 3.4 1.1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/></svg>')
 
-HOME_CSS = """*{box-sizing:border-box}body{margin:0;font-family:'PE Sans',Tahoma,Arial,sans-serif;background:#f6f2e8;color:#1b1b1b;line-height:1.7}
+HOME_CSS = """*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;background:#f6f2e8;color:#1b1b1b;line-height:1.7}
 a{color:inherit;text-decoration:none}.top{background:#000;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;position:sticky;top:0;z-index:2}
 .brand{display:flex;align-items:center;gap:8px}.brand img{width:43px;height:43px}
 .bl{display:flex;flex-direction:column;align-items:center;font-family:Arial,sans-serif;font-weight:800;color:#d4af37;text-transform:uppercase;line-height:1.15}.bl .l1{font-size:16px}.bl .l2{font-size:12px}
@@ -620,7 +621,17 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
 def codes_html(code, code2):
     c2 = clean(str(code2 or ""), 60)
     return '<div class="codes"><span class="c1">كود المتجر: <b>%s</b></span>%s</div>' % (
-        html.escape(code), ('<span class="c2">كود: <b>%s</b></span>' % html.escape(c2)) if c2 else "")
+        html.escape(code), ('<span class="c2">كود: <b>%s</b></span>' % html.escape(c2)) if c2 else "") + POLICY
+
+
+# V248: shipping & returns — one quiet line, details open on tap (works without JavaScript)
+POLICY = ('<details class="pol"><summary><b>🚚 الشحن والإرجاع</b><span>عرض السياسة ‹</span></summary><div class="in2">'
+          '<div class="t">الشحن</div><div class="r"><span>🚚 الشحن داخل لبنان</span><b class="n">$2 – $10</b></div>'
+          '<div class="r"><span>🚚 الشحن داخل سوريا</span><b class="n">$2 – $10</b></div>'
+          '<p class="s">تُحدَّد التكلفة حسب المنطقة وتُؤكَّد قبل الإرسال.</p><div class="hr"></div>'
+          '<div class="t">الاسترجاع والاستبدال</div><div class="r"><span>↩️ الاسترجاع أو الاستبدال</span><b>خلال 7 أيام</b></div>'
+          '<p class="s">في حال تلف المنتج فقط، وتكاليف الشحن على العميل.</p>'
+          '<p class="s" style="color:#4a3a1c">للاستفسار بشكل مفصّل، يمكنك التواصل معنا.</p></div></details>')
 
 
 def registry():
