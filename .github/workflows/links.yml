@@ -1,7 +1,7 @@
 name: build product links
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "8,23,38,53 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
