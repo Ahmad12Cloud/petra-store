@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V246">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V247">
 <style>
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
 :root{--navy:#14213d;--navy2:#1d3150;--gold:#c9a14a;--goldsoft:#fcf3de;--paper:#f8f7f3;--line:#e3dfd7;--ink:#1a2b44;--mute:#667487;--warn:#a43c36;--white:#fff;--green:#136c48}
@@ -1466,7 +1466,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V246';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V247';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -1862,7 +1862,7 @@ function pp219Bonus(p,word){const k=PP219_KEY[word];if(!k)return 0;const nm=pp21
 /* V218: a product code typed in search shows exactly that product; old leftover codes in sku no longer match other products */
 const pp218Key=s=>String(s==null?'':s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
 const pp218Sku=p=>{const s=String(p&&p.sku||'');return /^[a-z]{1,4}-\d{3,}(-[a-z0-9]+)?$/i.test(s)&&pp218Key(s)!==pp218Key(p.productCode)?'':s;};
-const searchable=(p)=>normalizeSearch([pp218Sku(p),p.productCode,p.barcode,p.nameAr,p.nameEn,p.category,p.brand,p.model,p.specs,p.descriptionAr,p.descriptionEn,(Array.isArray(p.sizes)?p.sizes.join(' '):'')].join(' '))+pp219Hay(p); /* V219 tags */
+const searchable=(p)=>normalizeSearch([pp218Sku(p),p.productCode,p.code2,p.barcode,p.nameAr,p.nameEn,p.category,p.brand,p.model,p.specs,p.descriptionAr,p.descriptionEn,(Array.isArray(p.sizes)?p.sizes.join(' '):'')].join(' '))+pp219Hay(p); /* V219 tags */
 const ALIASES={breaker:['breaker','mcb','mccb','قاطع','قواطع'],mcb:['mcb','قاطع','قواطع','breaker'],mccb:['mccb','قاطع','قواطع','breaker'],fuse:['fuse','fuses','فيوز','فيوزات'],inverter:['inverter','انفرتر','انفرترات'],battery:['battery','بطاريه','بطاريات'],قاطع:['قاطع','قواطع','mcb','mccb','breaker'],فيوز:['فيوز','فيوزات','fuse','fuses'],انفرتر:['انفرتر','انفرترات','inverter']};
 const list=()=>{const pp218k=pp218Key(q);if(pp218k.length>=3){const ex=state.products.filter(p=>(p.active||visibleAdmin())&&pp218Key(p.productCode)===pp218k);if(ex.length)return ex;}const terms=normalizeSearch(pp219Q(q)).split(' ').filter(Boolean);return state.products.filter(p=>(p.active||visibleAdmin())&&(!ppOnlyNew||ppIsNew(p))&&(!cat||p.category===cat)&&(!ppDept||pp139InDept(ppDept,p.category))&&(!onlyStock||p.stock==null||p.stock>0)&&(!terms.length||terms.every(term=>pp219Hit(p,searchable(p),term)||(ALIASES[term]||[term]).some(alt=>searchable(p).includes(alt))))).sort((a,b)=>order==='az'?S(a.nameAr,a.nameEn).localeCompare(S(b.nameAr,b.nameEn),'ar'):order==='price-low'?(a.price??Infinity)-(b.price??Infinity):order==='price-high'?(b.price??-1)-(a.price??-1):order==='old'?(a.createdAt||0)-(b.createdAt||0):order==='home'?(pp201Rank(a)-pp201Rank(b)||(a.createdAt||0)-(b.createdAt||0)):(b.createdAt||0)-(a.createdAt||0));};
 /* V201: «حسب الترتيب» = the order the owner arranged on the home page (1P, 2P, 3P …), then oldest first */
@@ -2490,7 +2490,7 @@ async function saveProduct(){
  if((price!==''&&(!Number.isFinite(+price)||+price<0))||(stock!==''&&!/^\d+$/.test(stock))){note('راجع السعر والكمية');return;}
  const visibility={showName:fd.has('showName'),showPrice:fd.has('showPrice'),showDesc:fd.has('showDesc'),showCode:fd.has('showCode'),showCategory:fd.has('showCategory'),showBrandModel:fd.has('showBrandModel'),showSpecs:fd.has('showSpecs')};
  const p={id:old?.id||id(),demoOnly:old?.demoOnly===true,createdAt:old?.createdAt||Date.now(),
- nameAr:v('nameAr'),nameEn:v('nameEn'),sku,productCode,pp49CodeMode:mode,pp49CodePrefix:prefix,barcode:v('barcode'),category:v('category'),sizes:ppParseSizes(v('sizes')),sizePrices:ppCleanSP(v('sizePrices'),ppParseSizes(v('sizes'))),sizeLabel:v('sizeLabel'),...ppEnSave(old,v),blocks:pp96Take(old),...(old&&old.optDetails?{optDetails:old.optDetails}:{}),specLine:v('specLine'),specTable:v('specTable'),datasheet:v('datasheet'),brand:v('brand'),model:v('model'),
+ nameAr:v('nameAr'),nameEn:v('nameEn'),sku,productCode,pp49CodeMode:mode,pp49CodePrefix:prefix,code2:fd.has('pp247code2')?v('pp247code2'):(old?.code2||''),...(old&&old.pp247Seen?{pp247Seen:true}:{}),...(old&&old.pp247HiddenAt?{pp247HiddenAt:old.pp247HiddenAt}:{}),barcode:v('barcode'),category:v('category'),sizes:ppParseSizes(v('sizes')),sizePrices:ppCleanSP(v('sizePrices'),ppParseSizes(v('sizes'))),sizeLabel:v('sizeLabel'),...ppEnSave(old,v),blocks:pp96Take(old),...(old&&old.optDetails?{optDetails:old.optDetails}:{}),specLine:v('specLine'),specTable:v('specTable'),datasheet:v('datasheet'),brand:v('brand'),model:v('model'),
  currency:v('currency')||'USD',price:price===''?null:((v('priceMax')!==''&&Number(v('priceMax'))>=0&&Number(v('priceMax'))<Number(price))?Number(v('priceMax')):Number(price)),priceMax:(v('priceMax')===''||price===''||Number(v('priceMax'))===Number(price))?null:Math.max(Number(v('priceMax')),Number(price)),stock:stock===''?null:Number(stock),specs:v('specs'),
  descriptionAr:v('descriptionAr'),descriptionEn:v('descriptionEn'),images:[...formImages],
  photoBg:fd.has('customPhotoBg')?safeColor(fd.get('photoBg'),safeColor(state.settings.productPhotoBg,'#ffffff')):'',
@@ -3893,6 +3893,7 @@ function pp49SeqInfo(prefix){
   const tail=code.slice(prefix.length);if(!/^\d+$/.test(tail))continue;
   if(+tail>=found){found=Math.max(found,+tail);pad=Math.max(pad,Math.min(9,tail.length));}
  }
+ for(const code of Object.keys(state.settings.pp247Gone||{})){if(!code.startsWith(prefix))continue;const tail=code.slice(prefix.length);if(/^\d+$/.test(tail)&&+tail>found)found=+tail;} /* V247: deleted codes are never reused */
  const tracker=Number(state.settings.pp49Sequences?.[prefix])||0;
  const last=Math.max(found,tracker);
  return {last,pad,next:prefix+String(last+1).padStart(pad,'0')};
@@ -4636,20 +4637,18 @@ async function pp107Merge(rows){
 }
 /* V134: product codes follow the home-page order — top to bottom, each row left to right (PP-0001, PP-0002…). Recomputed before every save, so moving or deleting a product renumbers the rest automatically; the SKU stays the internal stable id. */
 function pp134Renumber(){
+  /* V247: store codes are permanent — never renumbered and never reused. Only a product with no code (or a clash),
+     or a brand-new product never saved to the server, gets the next number of its department series (PP- / MK- …). */
   if(!MANAGER||!ownerUnlocked||pp123Staff)return false;
-  if(document.body.classList.contains('pp113-on'))return false;
-  const cards=[...document.querySelectorAll('.pp24-home article.product[data-id]')].filter(c=>c.offsetParent!==null);
-  const real=state.products.filter(p=>p&&!p.demoOnly);
-  if(!real.length||cards.length<Math.ceil(real.length*0.6))return false;
-  const pos=cards.map(c=>{const r=c.getBoundingClientRect();return {id:c.dataset.id,y:Math.round((r.top+window.scrollY)/12),x:r.left};});
-  pos.sort((a,b)=>a.y-b.y||a.x-b.x);
-  const order=[],seen=new Set();
-  for(const q of pos)if(!seen.has(q.id)){const pr=real.find(p=>p.id===q.id);if(pr){seen.add(q.id);order.push(pr);}}
-  real.filter(p=>!seen.has(p.id)).sort((a,b)=>(Number(a.createdAt)||0)-(Number(b.createdAt)||0)).forEach(p=>order.push(p));
-  const cnt={};let ch=0;
-  const taken=new Set(order.filter(p=>p.pp49CodeMode==='manual'&&String(p.productCode||'').trim()).map(p=>String(p.productCode).trim().toUpperCase()));
-  order.forEach(p=>{if(p.pp49CodeMode==='manual'&&String(p.productCode||'').trim())return;let prefix='PP-';try{prefix=pp142Prefix(p)}catch(_){}let c;do{cnt[prefix]=(cnt[prefix]||0)+1;c=prefix+String(cnt[prefix]).padStart(4,'0');}while(taken.has(c.toUpperCase()));if(p.productCode!==c){p.productCode=c;ch++;}if(!p.sku)p.sku=c;p.pp49CodeMode='auto';p.pp49CodePrefix=prefix;});
-  state.settings.pp49Sequences=state.settings.pp49Sequences||{};Object.entries(cnt).forEach(([k,v])=>{state.settings.pp49Sequences[k]=v;});
+  const real=state.products.filter(p=>p&&!p.demoOnly).sort((a,b)=>(Number(a.createdAt)||0)-(Number(b.createdAt)||0));
+  const known=ppRemoteLoaded&&ppSynced&&ppSynced.size>0,seen=new Set();let ch=0;
+  for(const p of real){const c=String(p.productCode||'').trim();let want='PP-';try{want=pp142Prefix(p)||'PP-'}catch(_){}
+    const fresh=known&&!ppSynced.has(p.id)&&p.pp49CodeMode!=='manual';
+    if(c&&!seen.has(c.toUpperCase())&&!(fresh&&!c.startsWith(want))){seen.add(c.toUpperCase());continue;}
+    state.settings.pp49Sequences=state.settings.pp49Sequences||{};let nx;
+    do{nx=pp49NextCode(want);state.settings.pp49Sequences[want]=Number(nx.slice(want.length))||0;}
+    while(seen.has(nx.toUpperCase())||real.some(x=>x!==p&&String(x.productCode||'').trim().toUpperCase()===nx.toUpperCase()));
+    p.productCode=nx;if(!p.sku)p.sku=nx;p.pp49CodeMode='auto';p.pp49CodePrefix=want;seen.add(nx.toUpperCase());ch++;}
   return ch>0;
 }
 async function ppPush(){
@@ -4660,6 +4659,7 @@ async function ppPush(){
     await ppEnsureToken();
     if(pp123Staff){await pp123Submit();return;}
     try{pp134Renumber()}catch(e){try{console.error('V134',e)}catch(_){}}
+    try{pp247Track()}catch(e){try{console.error('V247',e)}catch(_){}}
     await ppUploadDeep(state.settings,'site');
     for(const p of state.products)if(Array.isArray(p.images)&&p.images.some(ppIsDataImg))await ppUploadDeep(p.images,'products/'+String(p.id).replace(/[^\w-]/g,''));
     for(const p of state.products)if(Array.isArray(p.blocks)&&JSON.stringify(p.blocks).includes('data:image'))await ppUploadDeep(p.blocks,'products/'+String(p.id).replace(/[^\w-]/g,''));
@@ -8348,7 +8348,7 @@ try{new MutationObserver(()=>{const f=document.getElementById('product-form');if
 (function(){const pc=pp150Q.get('p'),dq=pp150Q.get('d');if(!pc&&!dq)return;const t0=Date.now();
   const tick=()=>{try{const ready=ppRemoteLoaded&&state&&Array.isArray(state.products)&&state.products.length&&document.querySelector('#app header');
     if(ready){if(dq&&pp139Dept(dq)){ppDept=dq;cat='';q='';pg=1;pp24ShowAllProducts=false;goto('catalog');}
-      if(pc){const p=state.products.find(x=>x.productCode===pc||x.code===pc||x.id===pc);if(p&&(p.active!==false||MANAGER))setTimeout(()=>detail(p),dq?900:600);}return;}}catch(_){}
+      if(pc){let p=state.products.find(x=>x.productCode===pc||x.code===pc||x.id===pc);if(!p){const g=(state.settings.pp247Gone||{})[pc];if(g)p=state.products.find(x=>x.id===(g.to||g.id));} /* V247: old / deleted codes */if(p&&(p.active!==false||MANAGER))setTimeout(()=>detail(p),dq?900:600);}return;}}catch(_){}
     if(Date.now()-t0<25000)setTimeout(tick,300);};setTimeout(tick,600);})();
 
 /* ---------- stats (owner) ---------- */
@@ -9014,14 +9014,16 @@ try{const _l=pp150Link;pp150Link=function(scope,p,dId){if(scope==='product'&&p){
 ppBoot();
 /* ===== V227: tap the 🙈 hidden count → list of hidden products (what is missing · open · show) ===== */
 (function(){const st=document.createElement('style');st.textContent='.pp208 .pp227h.hot{cursor:pointer;background:#fff3c8;color:#4a3417;border-radius:10px;outline:2.5px solid #ff3b30;box-shadow:0 0 0 4px #ff3b3044;padding:1px 0}.pp208 .pp227h.hot b{color:#4a3417}#pp227{position:fixed;inset:0;z-index:2147482600;background:#0008;display:flex;align-items:flex-end;justify-content:center}#pp227 .sh{background:#fffdf7;color:#2a1d0a;width:min(560px,100%);max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:14px 14px 24px;direction:rtl;border-top:3px solid #c9a24a}#pp227 .hd{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px}#pp227 .hd button{border:1.5px solid #e3d6b8;border-radius:12px;width:38px;height:38px;background:#fff;font-size:18px}#pp227 .tb{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#pp227 .tb button{border:0;border-radius:14px;padding:5px 12px;background:#f3eee2;font:inherit;font-weight:800;font-size:13.5px}#pp227 .tb button.on{background:#f5b915}#pp227 .it{display:flex;gap:10px;align-items:center;border:1.5px solid #eadbb5;border-radius:16px;padding:8px;margin-bottom:8px;background:#fff}#pp227 .th{width:64px;height:64px;flex:none;border-radius:10px;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center}#pp227 .th img{width:100%;height:100%;object-fit:contain}#pp227 .in{flex:1;min-width:0}#pp227 .in b{display:block;font-size:14.5px;line-height:1.35}#pp227 .in small{display:block;font-size:12px;color:#777;font-weight:700}#pp227 .in .ms{color:#c0392b}#pp227 .in .ok{color:#1f8a46}#pp227 .bt{display:flex;flex-direction:column;gap:6px;flex:none}#pp227 .bt button{border-radius:12px;padding:6px 10px;font:inherit;font-weight:900;font-size:13px}#pp227 .bt .e{background:#fff3c8;border:1.5px solid #d9a521}#pp227 .bt .s{background:#2fbf57;color:#fff;border:0}#pp227 .em{text-align:center;padding:24px;color:#777;font-weight:800}';document.head.appendChild(st);})();
-let pp227Key='all';
+let pp227Key='all',pp247Mode='arc';
 function pp227Miss(p){const m=[];if(!String(p.descriptionAr||'').trim())m.push('شرح');
   let tr=false;try{tr=p.enStatus==='ok'&&p.enHash===ppEnHash(p.nameAr,p.descriptionAr);}catch(_){tr=p.enStatus==='ok';}if(!tr)m.push('ترجمة');
   const sp=p.sizePrices&&typeof p.sizePrices==='object'?Object.keys(p.sizePrices).length:0;if(p.price==null&&!sp)m.push('سعر');
   if(!(p.images&&p.images.length))m.push('صورة');
   if(!String(p.nameAr||'').replace(/[.\s]/g,''))m.push('اسم');return m;}
 function pp227Draw(){let o=document.getElementById('pp227');if(!o){o=document.createElement('div');o.id='pp227';document.body.appendChild(o);}
-  const L=state.products.filter(p=>!p.demoOnly&&p.active===false),ds=pp139Depts();
+  const L0=state.products.filter(p=>!p.demoOnly&&p.active===false),nArc=L0.filter(p=>p.pp247Seen).length,L=L0.filter(p=>pp247Mode==='arc'?p.pp247Seen:!p.pp247Seen),ds=pp139Depts(); /* V247: archive = once-visible products */
+  const pp247Age=p=>{const t=Number(p.pp247HiddenAt)||0;if(!t)return '';const dd=Math.floor((Date.now()-t)/864e5);return dd<1?'اليوم':dd<14?dd+' يوم':dd<60?Math.floor(dd/7)+' أسابيع':Math.floor(dd/30)+' أشهر';};
+  const pp247Old=L0.filter(p=>p.pp247Seen&&p.pp247HiddenAt&&Date.now()-p.pp247HiddenAt>180*864e5).length;
   const inD=(id,p)=>{const x=pp142DeptOf(p);return x&&x.id===id;};
   const staff=typeof pp123Staff!=='undefined'&&pp123Staff,ids=staff?(((pp123Staff.perms||{}).depts)||[]):[];
   const dl=ds.filter(d=>!staff||!ids.length||ids.includes(d.id));
@@ -9029,10 +9031,13 @@ function pp227Draw(){let o=document.getElementById('pp227');if(!o){o=document.cr
   const list=pp227Key==='all'?pool:pool.filter(p=>inD(pp227Key,p));
   const tabs=(staff?[]:[['all','الكل',pool.length]]).concat(dl.map(d=>[d.id,(d.icon||'')+' '+d.name,pool.filter(p=>inD(d.id,p)).length]));
   o.innerHTML=`<div class="sh"><div class="hd"><span>🙈 المنتجات المخفية (${list.length})</span><button type="button" data-pp227x="1">✕</button></div>`+
+   `<div class="pp247seg"><button type="button" data-pp247m="arc" class="${pp247Mode==='arc'?'on':''}">📦 الأرشيف (${nArc})</button><button type="button" data-pp247m="new" class="${pp247Mode==='new'?'on':''}">🆕 جديد بانتظار الموافقة (${L0.length-nArc})</button></div>`+
+   (pp247Mode==='arc'&&pp247Old?`<div class="pp247old">⏳ ${pp247Old} منتج صرله أكتر من 6 أشهر مخفي. إذا ما رح يرجع، احذفه واختار إله بديل.</div>`:'')+
    `<div class="tb">${tabs.map(([k,l,n])=>`<button type="button" data-pp227t="${esc(k)}" class="${k===pp227Key?'on':''}">${esc(l)} ${n}</button>`).join('')}</div>`+
-   (list.length?list.map(p=>{const m=pp227Miss(p),im=safeImg(p.images&&p.images[0]);return `<div class="it"><div class="th">${im?`<img src="${im}" alt="">`:'📦'}</div><div class="in"><b>${esc(String(p.nameAr||'').replace(/^[.\s]+$/,'')||'(بلا اسم)')}</b><small>${esc(p.productCode||p.sku||'')} · ${esc(p.category||'بلا فئة')} · ${money(p.price,p.currency)}</small>${m.length?`<small class="ms">⚠️ ناقصه: ${m.join(' · ')}</small>`:`<small class="ok">✅ كامل — جاهز للإظهار</small>`}</div><div class="bt"><button type="button" class="e" data-action="edit" data-id="${esc(p.id)}" data-pp227go="1">✏️ فتح</button><button type="button" class="s" data-action="toggle-product" data-id="${esc(p.id)}" data-pp227go="1">👁 إظهار</button></div></div>`;}).join(''):`<div class="em">✅ ما في منتجات مخفية هون</div>`)+`</div>`;}
+   (list.length?list.map(p=>{const m=pp227Miss(p),im=safeImg(p.images&&p.images[0]);return `<div class="it"><div class="th">${im?`<img src="${im}" alt="">`:'📦'}</div><div class="in"><b>${esc(String(p.nameAr||'').replace(/^[.\s]+$/,'')||'(بلا اسم)')}</b><small>${esc(p.productCode||p.sku||'')} · ${esc(p.category||'بلا فئة')} · ${money(p.price,p.currency)}${pp247Mode==='arc'&&pp247Age(p)?' · مخفي من '+pp247Age(p)+(Date.now()-(Number(p.pp247HiddenAt)||Date.now())>180*864e5?' ⏳':''):''}</small>${m.length?`<small class="ms">⚠️ ناقصه: ${m.join(' · ')}</small>`:`<small class="ok">✅ كامل — جاهز للإظهار</small>`}</div><div class="bt"><button type="button" class="e" data-action="edit" data-id="${esc(p.id)}" data-pp227go="1">✏️ فتح</button><button type="button" class="s" data-action="toggle-product" data-id="${esc(p.id)}" data-pp227go="1">${pp247Mode==='arc'?'↩ رجّعه':'👁 إظهار'}</button></div></div>`;}).join(''):`<div class="em">✅ ما في منتجات مخفية هون</div>`)+`</div>`;}
 document.addEventListener('click',e=>{const t=e.target;if(!(t&&t.closest))return;
-  const h=t.closest('[data-pp227]');if(h){e.preventDefault();e.stopImmediatePropagation();pp227Key=h.dataset.pp227||'all';pp227Draw();return;}
+  const h=t.closest('[data-pp227]');if(h){e.preventDefault();e.stopImmediatePropagation();pp227Key=h.dataset.pp227||'all';pp247Mode=state.products.some(p=>!p.demoOnly&&p.active===false&&p.pp247Seen)?'arc':'new';pp227Draw();return;}
+  const sg=t.closest('#pp227 [data-pp247m]');if(sg){e.preventDefault();e.stopImmediatePropagation();pp247Mode=sg.dataset.pp247m;pp227Draw();return;}
   const o=document.getElementById('pp227');if(!o)return;
   if(t===o||t.closest('[data-pp227x]')){e.preventDefault();e.stopImmediatePropagation();o.remove();return;}
   const tb=t.closest('[data-pp227t]');if(tb){e.preventDefault();e.stopImmediatePropagation();pp227Key=tb.dataset.pp227t;pp227Draw();return;}
@@ -9267,6 +9272,109 @@ const st=document.createElement('style');st.textContent=`
 .p4-n{background:#e0303d;color:#fff;border-radius:10px;padding:0 7px;font-size:12px;margin-right:4px}
 `;document.head.appendChild(st);
 })();
+
+
+/* ===== V247: permanent store codes · extra code · delete with replacement · archive ===== */
+(function(){const st=document.createElement('style');st.textContent=
+'.pp247codes{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.pp247codes span{border-radius:10px;padding:5px 11px;font-size:14px;font-weight:800;line-height:1.5}.pp247codes .c1{background:#111;color:#f5c23e}.pp247codes .c2{background:#fff4d6;color:#7a5200;border:1px solid #f0c96a;font-weight:700}.pp247codes b{direction:ltr;unicode-bidi:isolate;display:inline-block}'+
+'.pp247lock{background:#f1ece0!important;color:#555!important}.pp247hint{font-size:12px;color:#8a7a5a;margin:2px 0 8px}'+
+'#pp247d{position:fixed;inset:0;z-index:2147482700;background:#0008;display:flex;align-items:flex-end;justify-content:center}#pp247d .sh{background:#fffdf7;color:#2a1d0a;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:14px 14px 22px;direction:rtl;border-top:3px solid #c9a24a}'+
+'#pp247d .hd{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px;margin-bottom:8px}#pp247d .hd button{border:1.5px solid #e3d6b8;border-radius:12px;width:38px;height:38px;background:#fff;font-size:18px}'+
+'#pp247d .pc{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px #0001;margin-bottom:10px}#pp247d .pc b{display:block}#pp247d .pc small{color:#8a7a5a}'+
+'#pp247d .op{border:1.5px solid #e3d6b5;border-radius:14px;padding:10px;margin-bottom:8px;cursor:pointer;display:block}#pp247d .op.on{border-color:#f29a10;background:#fffaf0}#pp247d .op input[type=radio]{accent-color:#f29a10;width:18px;height:18px;vertical-align:middle;margin-left:6px}'+
+'#pp247d .op small{display:block;color:#8a7a5a;margin-top:2px}#pp247d .q{width:100%;border:1.5px solid #e3d6b5;border-radius:12px;padding:9px 11px;font:inherit;font-size:16px;margin-top:8px;background:#fff}'+
+'#pp247d .ls{max-height:260px;overflow:auto;margin-top:6px}#pp247d .it{display:flex;gap:8px;align-items:center;border:1.5px solid #eee;border-radius:12px;padding:6px;margin-top:6px;background:#fff;cursor:pointer;width:100%;text-align:right;font:inherit}#pp247d .it.on{border-color:#f29a10;background:#fffaf0}'+
+'#pp247d .it img,#pp247d .it .ph{width:44px;height:44px;border-radius:8px;object-fit:contain;background:#f3eee2;flex:none;display:grid;place-items:center}#pp247d .it span{flex:1;font-size:13.5px;font-weight:700;line-height:1.4}#pp247d .it small{display:block;color:#8a7a5a;font-weight:600;direction:ltr;text-align:right}'+
+'#pp247d .tip{background:#fff3e0;border:1px solid #f5b25b;color:#8a4b00;border-radius:12px;padding:9px 10px;font-size:13.5px;font-weight:700;margin:4px 0 10px}#pp247d .bt{display:flex;gap:8px}#pp247d .bt button{flex:1;border-radius:12px;padding:12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}'+
+'#pp247d .ar{background:#fff;border:1.5px solid #e3d6b5;color:#2a1d0a}#pp247d .dl{background:#c62828;color:#fff;border:0}#pp247d .dl:disabled{opacity:.45}'+
+'#pp227 .pp247seg{display:flex;gap:6px;margin:8px 0 2px}#pp227 .pp247seg button{flex:1;border:1.5px solid #e3d6b8;border-radius:12px;padding:8px;font:inherit;font-weight:800;background:#fff;cursor:pointer}#pp227 .pp247seg button.on{background:#111;color:#f5c23e;border-color:#111}'+
+'#pp227 .pp247old{background:#fff3e0;border:1px solid #f5b25b;color:#8a4b00;border-radius:12px;padding:8px 10px;font-size:13.5px;font-weight:700;margin:8px 0}';
+document.head.appendChild(st);})();
+
+/* registry of codes that must never 404 (kept in store_settings so Google pages can redirect) */
+function pp247Reg(){const S=state.settings;if(!S.pp247Gone||typeof S.pp247Gone!=='object'||Array.isArray(S.pp247Gone))S.pp247Gone={};return S.pp247Gone;}
+function pp247DeptId(p){try{const d=pp142DeptOf(p);return d&&d.id||'';}catch(_){return '';}}
+function pp247Track(){
+  if(!MANAGER||!ownerUnlocked||(typeof pp123Staff!=='undefined'&&pp123Staff))return;
+  const G=pp247Reg(),byId=new Map(state.products.map(p=>[p.id,p])),now=Date.now();
+  if(!state.settings.pp247Seed){['MK-0001','MK-0002'].forEach(c=>{if(!G[c]&&!state.products.some(p=>String(p.productCode||'').toUpperCase()===c))G[c]={id:'',n:'',c:'',to:'',at:now};});state.settings.pp247Seed=1;} /* codes of deleted test products before V247 */
+  try{for(const [id,js] of ppSynced){let o;try{o=JSON.parse(js)}catch(_){continue}
+    const oc=String(o.code||'').trim();if(!oc||o.is_demo)continue;const p=byId.get(id);
+    if(!p){if(!G[oc])G[oc]={id,n:String(o.name_ar||''),c:String(o.category_name||''),to:'',at:now};}
+    else{const nc=String(p.productCode||'').trim();if(nc&&nc.toUpperCase()!==oc.toUpperCase()&&!G[oc])G[oc]={id,n:String(p.nameAr||''),c:String(p.category||''),to:'',mv:1,at:now};}}}catch(_){}
+  const A={};
+  for(const p of state.products){if(!p||p.demoOnly)continue;
+    if(p.active!==false){if(!p.pp247Seen)p.pp247Seen=true;if(p.pp247HiddenAt)delete p.pp247HiddenAt;}
+    else if(p.pp247Seen){if(!p.pp247HiddenAt)p.pp247HiddenAt=now;const c=String(p.productCode||'').trim();
+      if(c){const im=(p.images||[]).find(x=>typeof x==='string'&&/^https:\/\//.test(x))||'';A[c]={id:p.id,n:String(p.nameAr||''),c:String(p.category||''),img:im,d:pp247DeptId(p),at:p.pp247HiddenAt};}}}
+  state.settings.pp247Arch=A;
+}
+/* the codes the customer sees under the price */
+function pp247CodesHtml(p){const c=String(p.productCode||p.sku||'').trim(),c2=String(p.code2||'').trim();if(!c&&!c2)return '';
+  return `<div class="pp247codes">${c?`<span class="c1">${T('كود المتجر','Store code')}: <b>${esc(c)}</b></span>`:''}${c2?`<span class="c2">${T('كود','Code')}: <b>${esc(c2)}</b></span>`:''}</div>`;}
+try{const _pp247dx=pp150DetailExtras;pp150DetailExtras=function(p){const r=_pp247dx.apply(this,arguments);
+  try{document.getElementById('pp247c')?.remove();const box=document.querySelector('#modal .detail-layout');if(box&&p){
+    const col=box.children[1]||box;col.querySelectorAll(':scope>p.subtitle').forEach(x=>{if(/^كود:/.test(x.textContent.trim()))x.remove();});
+    const w=document.createElement('div');w.id='pp247c';w.innerHTML=pp247CodesHtml(p);if(w.innerHTML){const sh=document.getElementById('pp150-dsh');
+      if(sh&&sh.parentNode)sh.before(w);else{const hs=col.querySelectorAll(':scope>h2'),an=hs[hs.length-1];an?an.after(w):col.prepend(w);}}}}catch(_){}
+  return r;};}catch(_){}
+
+/* product form: the store code is locked; the extra code is free */
+try{new MutationObserver(()=>{const f=document.getElementById('product-form');if(!f||f.dataset.pp247)return;const panel=f.querySelector('.pp49-code-panel');if(!panel)return;f.dataset.pp247='1';
+  const old=state.products.find(x=>x.id===editId);
+  panel.querySelector(':scope>strong')?.remove();panel.querySelectorAll('.pp49-grid,#pp49-code-hint').forEach(x=>x.style.display='none');
+  const inp=panel.querySelector('#pp49-product-code');if(!inp)return;inp.readOnly=true;inp.classList.add('pp247lock');inp.style.setProperty('background','#f1ece0','important');inp.style.setProperty('color','#555','important');
+  const lab=inp.closest('label');if(lab&&lab.firstChild&&lab.firstChild.nodeType===3)lab.firstChild.textContent='🔒 كود المتجر (تلقائي – ثابت)';
+  if(!old){inp.value='';inp.placeholder='بيتعيّن تلقائياً عند الحفظ';}
+  const h=document.createElement('p');h.className='pp247hint';h.textContent='بينعطى مرة وحدة وما بيتغيّر ولا بينعاد استعماله. هو رابط المنتج.';lab.after(h);
+  const l2=document.createElement('label');l2.innerHTML='✏️ كود إضافي (اختياري)<input class="field" dir="ltr" name="pp247code2" maxlength="60" autocomplete="off" placeholder="مثلاً: GRV8-10">';
+  l2.querySelector('input').value=String(old&&old.code2||'');h.after(l2);
+  const h2=document.createElement('p');h2.className='pp247hint';h2.textContent='موديل الشركة أو كودك الخاص. بيطلع للزبون وبينبحث فيه، وبتغيّره متى ما بدك.';l2.after(h2);
+}).observe(document.body,{childList:true,subtree:true});}catch(_){}
+
+/* the store code can't be unlocked by tapping it any more (V245 let staff type it); staff write their code in «كود إضافي» */
+window.addEventListener('pointerdown',e=>{const i=e.target&&e.target.closest&&e.target.closest('#pp49-product-code.pp247lock');if(i)e.stopImmediatePropagation();},true);
+/* delete → ask for a replacement (or archive instead) */
+let pp247Del=null;
+function pp247Draw(){const d=pp247Del;if(!d)return;let o=document.getElementById('pp247d');if(!o){o=document.createElement('div');o.id='pp247d';document.body.appendChild(o);}
+  const p=d.p,code=String(p.productCode||p.sku||'');
+  const sel=state.products.find(x=>x.id===d.to);
+  const item=x=>{const im=safeImg(x.images&&x.images[0]);return `<button type="button" class="it ${x.id===d.to?'on':''}" data-pp247to="${esc(x.id)}">${im?`<img src="${im}" alt="">`:'<i class="ph">📦</i>'}<span>${esc(x.nameAr||x.nameEn||'')}<small>${esc(x.productCode||'')}</small></span>${x.id===d.to?'<b style="color:#f29a10">✓</b>':''}</button>`;};
+  o.innerHTML=`<div class="sh"><div class="hd"><span>🗑 حذف منتج</span><button type="button" data-pp247x="1">✕</button></div>
+   <div class="pc"><b>${esc(p.nameAr||p.nameEn||'')}</b><small>كود المتجر <span dir="ltr">${esc(code)}</span> · رابطه: <span dir="ltr">/p/${esc(code)}</span></small></div>
+   <label class="op ${d.mode==='rep'?'on':''}"><input type="radio" name="pp247m" value="rep" ${d.mode==='rep'?'checked':''}><b>في منتج بديل</b><small>اللي بيفتح الرابط القديم بيتحوّل عالبديل</small>
+    ${d.mode==='rep'?`<input class="q pp108-skip" data-pp247q="1" placeholder="🔍 ابحث بالاسم أو الكود…" value="${esc(d.q||'')}"><div class="ls">${pp247List()}</div>`:''}</label>
+   <label class="op ${d.mode==='none'?'on':''}"><input type="radio" name="pp247m" value="none" ${d.mode==='none'?'checked':''}><b>ما في بديل</b><small>الرابط القديم بيودّي على المتجر</small></label>
+   <div class="tip">💡 إذا خلص مؤقتاً، الأحسن تعمله «مخفي» وبيروح عالأرشيف، فبيضل رابطه شغال.</div>
+   <div class="bt"><button type="button" class="ar" data-pp247a="arc">📦 خبّيه (أرشيف)</button><button type="button" class="dl" data-pp247a="del" ${d.mode==='rep'&&!sel?'disabled':''}>🗑 حذف نهائي</button></div></div>`;
+}
+function pp247Item(x){const d=pp247Del,im=safeImg(x.images&&x.images[0]);return `<button type="button" class="it ${x.id===d.to?'on':''}" data-pp247to="${esc(x.id)}">${im?`<img src="${im}" alt="">`:'<i class="ph">📦</i>'}<span>${esc(x.nameAr||x.nameEn||'')}<small>${esc(x.productCode||'')}</small></span>${x.id===d.to?'<b style="color:#f29a10">✓</b>':''}</button>`;}
+function pp247List(){const d=pp247Del,p=d.p,qq=normalizeSearch(d.q||'');
+  const pool=state.products.filter(x=>x.id!==p.id&&!x.demoOnly&&x.active!==false&&(!qq||searchable(x).includes(qq)));
+  const sel=state.products.find(x=>x.id===d.to);
+  const list=(qq?pool:pool.filter(x=>x.category===p.category).concat(pool.filter(x=>x.category!==p.category))).slice(0,12);
+  return (sel&&!list.includes(sel)?pp247Item(sel):'')+(list.map(pp247Item).join('')||'<small>ما في نتائج</small>');}
+async function pp247Finish(kind){const d=pp247Del;if(!d)return;const p=d.p;document.getElementById('pp247d')?.remove();pp247Del=null;
+  if(kind==='arc'){p.active=false;p.pp247Seen=true;p.pp247HiddenAt=Date.now();
+    try{document.getElementById('modal')?.classList.add('hide')}catch(_){}await changed();try{drawAdmin()}catch(_){}try{render()}catch(_){}try{pp49RefreshSheet()}catch(_){}note('📦 انخبّى بالأرشيف — رابطه بيضل شغال');return;}
+  const code=String(p.productCode||'').trim(),to=d.mode==='rep'?d.to:'';
+  if(code&&!p.demoOnly)pp247Reg()[code]={id:p.id,n:String(p.nameAr||''),c:String(p.category||''),to:to||'',at:Date.now()};
+  state.products=state.products.filter(x=>x.id!==p.id);
+  state.products.forEach(x=>{if(Array.isArray(x.relatedIds))x.relatedIds=x.relatedIds.filter(i=>i!==p.id);});
+  try{pp217Unhome(p.id)}catch(_){}
+  try{document.getElementById('modal')?.classList.add('hide')}catch(_){}
+  await changed();try{drawAdmin()}catch(_){}try{render()}catch(_){}try{pp49RefreshSheet()}catch(_){}
+  note(to?'✓ تم حذف المنتج — رابطه القديم بيروح عالبديل':'✓ تم حذف المنتج');}
+window.addEventListener('click',e=>{const t=e.target;if(!(t&&t.closest))return;
+  const b=t.closest('[data-action="pp53-delete"],[data-pp61-del-slot],[data-action="pp85-delete"]');
+  if(b){if(!visibleAdmin())return;const id=b.dataset.pp61DelSlot||b.dataset.id,p=state.products.find(x=>x.id===id);if(!p)return;
+    e.preventDefault();e.stopImmediatePropagation();pp247Del={p,mode:'rep',to:'',q:''};pp247Draw();return;}
+  const o=document.getElementById('pp247d');if(!o||!o.contains(t)&&t!==o)return;
+  if(t===o||t.closest('[data-pp247x]')){e.preventDefault();o.remove();pp247Del=null;return;}
+  const r=t.closest('input[name="pp247m"]');if(r){pp247Del.mode=r.value;setTimeout(pp247Draw,0);return;}
+  const it=t.closest('[data-pp247to]');if(it){e.preventDefault();pp247Del.to=it.dataset.pp247to;const ls=document.querySelector('#pp247d .ls');if(ls)ls.innerHTML=pp247List();const db=document.querySelector('#pp247d [data-pp247a="del"]');if(db)db.disabled=false;return;}
+  const a=t.closest('[data-pp247a]');if(a&&!a.disabled){e.preventDefault();pp247Finish(a.dataset.pp247a);}},true);
+document.addEventListener('input',e=>{if(!(e.target&&e.target.dataset&&e.target.dataset.pp247q&&pp247Del))return;pp247Del.q=e.target.value;const ls=document.querySelector('#pp247d .ls');if(ls)ls.innerHTML=pp247List();});
 
 })();
 

@@ -39,7 +39,7 @@ def products():
     while True:
         rows = sb("products?select=code,name_ar,name_en,description_ar,description_en,images,active,price,"
                   "category_name,updated_at,extra->priceMax,extra->sizes,extra->sizePrices,extra->sizeLabel,"
-                  "extra->department,created_at&active=eq.true&order=code.asc&limit=1000&offset=%d" % off)
+                  "extra->department,extra->code2,id,created_at&active=eq.true&order=code.asc&limit=1000&offset=%d" % off)
         out += rows
         if len(rows) < 1000:
             return out
@@ -237,6 +237,8 @@ details{margin-top:14px;background:#faf6ea;border-radius:12px;padding:8px 12px}s
 details .d{direction:ltr;text-align:left}.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .rel a{background:#fff;border-radius:14px;text-decoration:none;padding:8px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .rel img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:10px}h2{font-size:18px;margin:20px 0 8px}
+.codes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}.codes span{border-radius:10px;padding:4px 11px;font-size:14px;font-weight:800}.codes .c1{background:#111;color:#f5c23e}.codes .c2{background:#fff4d6;color:#7a5200;border:1px solid #f0c96a;font-weight:700}.codes b{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.na{display:inline-block;background:#eee;color:#555;border-radius:20px;padding:4px 14px;font-weight:800;margin:6px 0}.note{background:#fff8e6;border:1px solid #efd9a0;border-radius:12px;padding:9px 12px;font-weight:700;margin-bottom:10px}
 .cat{display:inline-block;background:#fff3cd;border-radius:20px;padding:2px 12px;font-size:13px;margin-bottom:6px;text-decoration:none}
 footer{text-align:center;color:#777;font-size:13px;padding:22px 10px}
 .rv{background:#fff;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.08);padding:14px 16px;margin-top:14px}.rv h2{font-size:19px;margin:0 0 10px}
@@ -268,13 +270,13 @@ PAGE = """<!doctype html>
 <style>{css}</style>
 </head><body>
 <header class="top"><a class="brand" href="{store}" aria-label="{brand}"><img src="/pe-logo.webp" alt="{brand}" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="{store}">🛒 كل المنتجات</a></header>
-<main class="wrap"><article class="card">
+<main class="wrap"><div class="note" id="was" hidden></div><script>(function(){{var m=/[?&]was=([A-Za-z0-9_-]{{2,40}})/.exec(location.search);if(m){{var e=document.getElementById("was");e.textContent="ℹ️ المنتج "+m[1]+" توقّف، وهيدا البديل:";e.hidden=false;}}}})()</script><article class="card">
 <img class="hero" src="{img}" alt="{title_attr}" width="800" height="800">
 <div class="in">
 {catlink}<h1>{title}</h1>
 {en}
 {price}
-{wa}<div class="more"><a class="go" href="{target}">🛒 اكتشف منتجات أكثر</a></div>
+{codes}{wa}<div class="more"><a class="go" href="{target}">🛒 اكتشف منتجات أكثر</a></div>
 {sizes}
 <div class="d">{body}</div>
 {gallery}
@@ -379,7 +381,7 @@ def build_page(p, by_cat, contact_list):
     return PAGE.format(title=html.escape(name), title_attr=html.escape(name), brand=BRAND, desc=html.escape(desc),
                        ogimg=html.escape(og), url=url, ld=ldj, css=CSS, store=STORE, img=html.escape(hero),
                        catlink=catlink, en=('<p class="en">%s</p>' % html.escape(name_en)) if name_en else "",
-                       price=price, wa=('<div class="contact"><span class="lb">تواصل معنا</span><div class="warow">%s</div></div>' % "".join(wa)) if wa else "", target=html.escape(target), sizes=sizes_html,
+                       price=price, codes=codes_html(code, p.get("code2")), wa=('<div class="contact"><span class="lb">تواصل معنا</span><div class="warow">%s</div></div>' % "".join(wa)) if wa else "", target=html.escape(target), sizes=sizes_html,
                        body=desc_html(p.get("description_ar") or ""), gallery=gal, endesc=endesc, related=related,
                        reviews=reviews_html(code, rv))
 
@@ -601,6 +603,111 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
         f.write(page)
 
 
+# ---------------------------------------------------------------- V247: permanent codes, archive, old links
+def codes_html(code, code2):
+    c2 = clean(str(code2 or ""), 60)
+    return '<div class="codes"><span class="c1">كود المتجر: <b>%s</b></span>%s</div>' % (
+        html.escape(code), ('<span class="c2">كود: <b>%s</b></span>' % html.escape(c2)) if c2 else "")
+
+
+def registry():
+    """pp247Gone: old code -> {id, to} (deleted / code changed); pp247Arch: code -> archived (hidden) product."""
+    try:
+        rows = sb("store_settings?select=g:data->pp247Gone,a:data->pp247Arch&id=eq.1")
+        r = rows[0] if rows else {}
+        g = r.get("g") if isinstance(r.get("g"), dict) else {}
+        a = r.get("a") if isinstance(r.get("a"), dict) else {}
+        return g, a
+    except Exception as e:
+        print("registry fallback:", e)
+        return {}, {}
+
+
+GOOD_CODE = re.compile(r"[A-Za-z0-9_-]{2,40}")
+
+
+def redirect_page(to_url, note):
+    u = html.escape(to_url)
+    return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex,follow"><link rel="canonical" href="%s"><meta http-equiv="refresh" content="0;url=%s">'
+            '<title>%s</title><script>location.replace(%s)</script></head><body style="font-family:Tahoma,Arial,sans-serif;text-align:center;padding:40px">'
+            '<p>%s</p><p><a href="%s">%s</a></p></body></html>') % (u, u, BRAND, json.dumps(to_url), html.escape(note), u, u)
+
+
+def archived_page(code, a, by_cat, active_by_id, contact_list):
+    url = SITE + "/p/" + code + "/"
+    name = clean(a.get("n") or code, 140)
+    img = a.get("img") if isinstance(a.get("img"), str) and a.get("img", "").startswith("https://") else LOGO
+    cat = a.get("c") or ""
+    ac = (a.get("d") == "ac") or code.upper().startswith("MK-")
+    msg = "مرحبا، بدي اعرف إيمتى بيتوفّر: %s (%s)\n%s" % (name, code, url)
+    wa = []
+    for c in contact_list:
+        w = c.get("where") or {}
+        if (ac and not w.get("ac")) or ((not ac) and not w.get("elec")):
+            continue
+        num = re.sub(r"\D", "", c.get("phone") or "")
+        if num:
+            label = re.sub(r"^(فرع|قسم)\s+", "", no_flags(c.get("name") or ""))
+            wa.append('<a class="wa" href="https://wa.me/%s?text=%s">%s بلّغني لما يتوفّر · %s</a>' % (num, urllib.parse.quote(msg), WA_SVG, html.escape(label)))
+    rel = [q for q in by_cat.get(cat, [])][:6] if cat else []
+    related = ""
+    if rel:
+        related = "<h2>منتجات مشابهة</h2><div class=\"rel\">" + "".join(
+            '<a href="/p/%s/"><img src="%s" alt="%s">%s</a>' % (
+                html.escape(q["code"]), html.escape(thumb_or_full(imgs_of(q)[0]) if imgs_of(q) else LOGO),
+                html.escape(clean(q.get("name_ar") or q["code"], 110)), html.escape(clean(q.get("name_ar") or q["code"], 80)))
+            for q in rel) + "</div>"
+    body = ('<img class="hero" src="%s" alt="%s" width="800" height="800" style="filter:grayscale(.6);opacity:.85">'
+            '<div class="in"><h1>%s</h1><span class="na">غير متوفر حالياً</span>%s'
+            '<div class="contact"><span class="lb">تواصل معنا ليوصلك أول ما يتوفّر</span><div class="warow" style="flex-wrap:wrap">%s</div></div>'
+            '<div class="more"><a class="go" href="%s">🛒 اكتشف منتجات أكثر</a></div></div>') % (
+        html.escape(img), html.escape(name), html.escape(name), codes_html(code, None), "".join(wa), html.escape(STORE))
+    return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>%s | %s</title><meta name="robots" content="noindex,follow"><link rel="icon" href="/icon-192.png"><style>%s</style></head><body>'
+            '<header class="top"><a class="brand" href="%s" aria-label="%s"><img src="/pe-logo.webp" alt="%s" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="%s">كل المنتجات</a></header>'
+            '<main class="wrap"><article class="card">%s</article>%s</main><footer>%s · بيروت – لبنان · دمشق – سوريا</footer></body></html>') % (
+        html.escape(name), BRAND, CSS, STORE, BRAND, BRAND, STORE, body, related, BRAND)
+
+
+def old_links(rows, by_cat, contact_list, pdir):
+    gone, arch = registry()
+    live = {p["code"].upper() for p in rows}
+    by_id = {p.get("id"): p for p in rows if p.get("id")}
+    arch_by_id = {}
+    n_arch = n_red = 0
+    for code, a in arch.items():
+        if not isinstance(a, dict) or not GOOD_CODE.fullmatch(code or "") or code.upper() in live:
+            continue
+        arch_by_id[a.get("id")] = code
+        d = os.path.join(pdir, code)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(archived_page(code, a, by_cat, by_id, contact_list))
+        n_arch += 1
+    done = live | {c.upper() for c in arch_by_id.values()}
+    for code, g in gone.items():
+        if not isinstance(g, dict) or not GOOD_CODE.fullmatch(code or "") or code.upper() in done:
+            continue
+        tid = g.get("to") or g.get("id")
+        tgt = by_id.get(tid)
+        if tgt:
+            to = SITE + "/p/" + tgt["code"] + "/" + (("?was=" + code) if g.get("to") else "")
+            note = "هذا المنتج توقّف، وهيدا البديل." if g.get("to") else "هذا المنتج انتقل إلى صفحة جديدة."
+        elif tid in arch_by_id:
+            to, note = SITE + "/p/" + arch_by_id[tid] + "/", "هذا المنتج غير متوفر حالياً."
+        else:
+            to, note = STORE, "هذا المنتج توقّف. تفضّل شوف باقي منتجاتنا."
+        d = os.path.join(pdir, code)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(redirect_page(to, note))
+        done.add(code.upper())
+        n_red += 1
+    print("old links: %d archived pages, %d redirects" % (n_arch, n_red))
+
+
+
 def main():
     rows = [p for p in products() if re.fullmatch(r"[A-Za-z0-9_-]{2,40}", (p.get("code") or "").strip())]
     for p in rows:
@@ -619,6 +726,7 @@ def main():
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(build_page(p, by_cat, contact_list))
         urls.append((SITE + "/p/" + p["code"] + "/", (p.get("updated_at") or "")[:10] or None))
+    old_links(rows, by_cat, contact_list, pdir)  # V247: hidden + deleted / moved codes never 404
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in urls:
         sm.append("<url><loc>%s</loc>%s</url>" % (html.escape(u), ("<lastmod>%s</lastmod>" % lm) if lm else ""))
