@@ -448,7 +448,7 @@ a{color:inherit;text-decoration:none}.top{background:#000;display:flex;align-ite
 details{margin-top:12px;background:#faf6ea;border-radius:12px;padding:8px 12px;font-size:13.5px}summary{font-weight:800;cursor:pointer}
 .soc{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.soc a{background:#fff;border-radius:16px;padding:10px 12px;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.07);display:flex;align-items:center;gap:10px;min-width:0}
 .soc svg{width:38px;height:38px;border-radius:50%;padding:7px;flex:none}.soc b{display:block;font-size:15px;line-height:1.3}.soc small{display:block;color:#777;font-size:11px;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-footer{background:#000;color:#bbb;text-align:center;font-size:12.5px;padding:18px 10px;margin-top:20px}footer b{color:#d4af37}"""
+footer{background:#000;color:#bbb;text-align:center;font-size:12.5px;padding:18px 10px;margin-top:20px}footer b{color:#d4af37}.hero{padding:16px 16px 18px}.hero h1{font-size:19px;margin:0 0 4px}.hero h1 em{display:block;font-size:16px}.hero p{font-size:13.5px;margin:0 auto 12px}.act{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.act .cta{padding:8px 20px;font-size:15px}.fw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.fb{border:1px solid #2f5a3d;border-radius:14px;padding:5px 12px;display:flex;flex-direction:column;align-items:center}.fb a{display:inline-flex;align-items:center;gap:5px;color:#ddd;font-size:12.5px}.fb .tl{color:#9a9a9a;font-size:11.5px}.fw svg{width:15px;height:15px}.hero .cta{padding:8px 22px;font-size:15px}.ab p{margin:0 0 10px;font-size:14.5px}.ab .rm{display:block;text-align:center;margin-top:10px;border:1.5px solid #e3d6b5;border-radius:12px;padding:9px;font-weight:800;color:#7a5200}"""
 
 
 # official social pages (clean links, no tracking parameters)
@@ -583,34 +583,26 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
 <style>{font}{css}</style>
 </head><body>
 <header class="top"><a class="brand" href="/" aria-label="{brand}"><img src="/pe-logo.webp" alt="{brand}" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="{store}">🛒 كل المنتجات</a></header>
-<section class="hero"><img class="lg" src="/pe-logo.webp" alt="{brand}" width="84" height="84">
-<h1>Petra Power Energy<br><em>معدات كهربائية وطاقة شمسية</em><br>في بيروت – لبنان وسوريا</h1>
-<p>قواطع MCB و MCCB، كونتاكتورات، ATS، حمايات فولتاج وفازات، أيزوليتر DC وأجهزة قياس — أسعار واضحة وطلب مباشر عبر واتساب.</p>
-<a class="cta" href="{store}">🛒 ادخل المتجر</a>
-<div class="warow">{wa}</div>
-<div class="chips"><span>⚡ منتجات أصلية</span><span>☀️ طاقة شمسية · خبرة طويلة في مجال العمل</span></div>
-<div class="br"><b>📍 فروعنا</b><span>لبنان – بيروت</span><span>سوريا – دمشق – القزاز</span></div>
+<section class="hero"><h1>Petra Power Energy <em>معدات كهربائية وطاقة شمسية</em></h1>
+<p>قواطع، كونتاكتورات، ATS، حمايات وأجهزة قياس — أسعار واضحة وطلب مباشر عبر واتساب.</p>
+<a class="cta" href="{store}">🛒 تصفّح المتجر</a>
 </section>
 <main class="wrap">
 <h2>الأقسام</h2><div class="cats">{cats}</div>
 {secs}
-<h2>مين نحنا</h2>
-<div class="box"><p><b>Petra Power Energy</b> شركة هندسية مقرّها بيروت، لها خبرة طويلة في مشاريع الطاقة الشمسية في لبنان وسوريا، وتوفّر المعدات الكهربائية التي تستخدمها في مشاريعها لكل فنّي وصاحب مشروع.</p>
-<div class="sv"><div>☀️ تصميم وتنفيذ أنظمة شمسية<small>On-Grid · Off-Grid</small></div><div>🎛️ تابلوهات تحكّم<small>Control Panels</small></div><div>⛽ توفير وقود المولدات<small>Fuel Save</small></div><div>🔌 معدات كهربائية أصلية<small>MCB · MCCB · ATS</small></div></div></div>
 {newsec}
 <div class="more"><a class="go" href="{store}">🛒 اكتشف منتجات أكثر</a></div>
-<h2>وين نحنا</h2>
-<div class="loc"><div class="lc"><span class="ic">📍</span><div><b>بيروت – لبنان</b><span>{lb}</span></div></div>
-<div class="lc"><span class="ic">📍</span><div><b>دمشق – القزاز – سوريا</b><span>{sy}</span></div></div></div>
+<h2>من نحن</h2>
+<div class="box ab"><p>لا نبيعك مجرد جهاز… نساعدك على بناء نظام يعمل بكفاءة ويحمي استثمارك. حلول طاقة شمسية وكهرباء وتحكّم للمنازل والمنشآت التجارية والمصانع، تبدأ بفهم مشكلتك قبل اختيار أي منتج — وبخبرة في مشاريع تتجاوز <bdi dir="ltr">15 MW</bdi>.</p>
+<div class="sv"><div>☀️ تصميم وتنفيذ أنظمة شمسية<small>On-Grid · Off-Grid</small></div><div>🎛️ تابلوهات تحكّم<small>Control Panels</small></div><div>⛽ توفير وقود المولدات<small>Fuel Save</small></div><div>🔌 معدات كهربائية أصلية<small>MCB · MCCB · ATS</small></div></div><a class="rm" href="/shop/#about">📖 اقرأ المزيد عنّا</a></div>
 <h2>تابع مشاريعنا</h2><div class="soc">{social}</div>
-<details open dir="ltr"><summary>English</summary>Petra Power Energy – electrical equipment &amp; solar energy store in Beirut, Lebanon and Syria: MCB &amp; MCCB breakers, contactors, ATS, voltage &amp; phase protection, DC isolators and meters. Order directly on WhatsApp.</details>
 </main>
-<footer><b>{brand}</b><br>بيروت – لبنان · دمشق – سوريا<br><a href="{store}">petrapowerstore.com</a></footer>
+<footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}" dir="ltr">{lb}</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}" dir="ltr">{sy}</a></div></div><a href="{store}">petrapowerstore.com</a></footer>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, logo=LOGO, site=SITE, store=html.escape(STORE),
            ld=ldj, font=FONT_CSS, css=HOME_CSS, wa="".join(wa), cats=cat_html, secs="".join(secs),
            newsec=('<h2>وصل حديثاً</h2><div class="pr">%s</div>' % new_html) if new_html else "",
-           lb=html.escape(lb), sy=html.escape(sy),
+           lb=html.escape(lb), sy=html.escape(sy), lbn=re.sub(r"\D", "", lb), syn=re.sub(r"\D", "", sy), msg=msg, wasvg=WA_SVG,
            social="".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s"><svg viewBox="0 0 24 24" style="background:%s" aria-hidden="true">%s</svg><b>%s</b></a>' % (
                html.escape(u), n, bg, ic, n) for n, u, h, bg, ic in SOCIAL))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
