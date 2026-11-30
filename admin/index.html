@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V250">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V251">
 <style>
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
 :root{--navy:#14213d;--navy2:#1d3150;--gold:#c9a14a;--goldsoft:#fcf3de;--paper:#f8f7f3;--line:#e3dfd7;--ink:#1a2b44;--mute:#667487;--warn:#a43c36;--white:#fff;--green:#136c48}
@@ -1466,7 +1466,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V250';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V251';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -9493,7 +9493,7 @@ window.addEventListener('click',async e=>{const t=e.target;if(!(t&&t.closest))re
 try{if(location.hash==='#about')setTimeout(()=>{try{pp249Open()}catch(_){}},1200);setTimeout(()=>{try{if(document.getElementById('pp249')&&pp249Edit===null)pp249Draw()}catch(_){}},5000);addEventListener('hashchange',()=>{if(location.hash==='#about'&&!document.getElementById('pp249'))pp249Open();});}catch(_){}
 
 /* ===== V250: owner panel «واجهة الصفحة الرئيسية» — text, colour, size and slider photos for the Google home page (built by tools/build.py) ===== */
-const PP250_DEF={title:'Petra Power Energy',line2:'معدات كهربائية وطاقة شمسية',desc:'قواطع، كونتاكتورات، ATS، حمايات وأجهزة قياس — أسعار واضحة وطلب مباشر عبر واتساب.',btn:'🛒 تصفّح المتجر',color:'#ffffff',size:'m',slides:[{img:'/img/home-1.webp',alt:'شعار Petra Power Energy – طاقة شمسية ومعدات كهربائية'}]};
+const PP250_DEF={title:'Petra Power Energy',line2:'معدات كهربائية وطاقة شمسية',desc:'قواطع، كونتاكتورات، ATS، حمايات وأجهزة قياس — أسعار واضحة وطلب مباشر عبر واتساب.',btn:'🛒 تصفّح المتجر',color:'#1b1b1b',size:'s',slides:[{img:'/img/home-1.webp',alt:'شعار Petra Power Energy – طاقة شمسية ومعدات كهربائية'}]};
 (function(){const st=document.createElement('style');st.textContent=
 '#pp250{position:fixed;inset:0;z-index:2147482500;background:#f7f3ea;color:#1d1608;overflow-y:auto;direction:rtl}#pp250 *{box-sizing:border-box}'+
 '#pp250 .tp{position:sticky;top:0;z-index:2;background:#000;color:#e9b93a;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:800}#pp250 .tp button{width:40px;height:40px;border-radius:50%;border:2px solid #c9a24a;background:none;color:#e9b93a;font-size:17px}'+
@@ -9501,21 +9501,16 @@ const PP250_DEF={title:'Petra Power Energy',line2:'معدات كهربائية �
 '#pp250 .sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#pp250 .sw button{width:36px;height:36px;border-radius:9px;border:1.5px solid #ccc;font:inherit;font-weight:800;background:#fff}#pp250 .sw button.on{outline:3px solid #f29a10;outline-offset:1px}#pp250 .sw input[type=color]{width:42px;height:36px;border:0;background:none}'+
 '#pp250 .im{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #eadfc4;border-radius:12px;padding:7px;margin-bottom:7px}#pp250 .im img{width:72px;height:72px;object-fit:cover;border-radius:8px;flex:none;background:#222}#pp250 .im input{flex:1;min-width:0}#pp250 .im .b{display:flex;flex-direction:column;gap:4px}#pp250 .im .b button{border:1px solid #e3d6b5;background:#fff;border-radius:8px;padding:2px 7px;font-size:13px}'+
 '#pp250 .add{display:block;width:100%;border:2px dashed #c9a24a;background:#fffaf0;border-radius:12px;padding:11px;text-align:center;color:#7a5200;font:inherit;font-weight:800}#pp250 .sv{display:block;width:100%;margin-top:14px;border:0;border-radius:12px;padding:13px;background:linear-gradient(120deg,#ffcc54,#f08a0c);font:inherit;font-weight:800;font-size:16px}#pp250 .nt{color:#8a7a5a;font-size:12.5px;text-align:center;margin-top:6px}'+
-'#pp250 .pv{background:linear-gradient(160deg,#111,#1d1a12 60%,#3a2c08);border-radius:14px;text-align:center;padding:12px;margin-top:6px}#pp250 .pv b{display:block}#pp250 .pv em{display:block;font-style:normal;color:#f5c23e;font-weight:800}#pp250 .pv small{color:#ddd}';
+'#pp250 .pv{background:#fff;border-radius:14px;text-align:center;padding:12px;margin-top:6px}#pp250 .pv b{display:block}#pp250 .pv em{display:block;font-style:normal;color:#b8860b;font-weight:800}#pp250 .pv small{color:#555}';
 document.head.appendChild(st);})();
 let pp250D=null;
 function pp250Own(){try{return visibleAdmin()&&!pp123Staff}catch(_){return false}}
 function pp250Draw(){let o=document.getElementById('pp250');if(!o){o=document.createElement('div');o.id='pp250';document.body.appendChild(o);}
   const D=pp250D,sz={s:17,m:19,l:23}[D.size]||19;
   o.innerHTML=`<div class="tp"><span>🏠 واجهة الصفحة الرئيسية</span><button type="button" data-p250x="1" aria-label="إغلاق">✕</button></div><div class="w pp108-skip">
-  <div class="pv"><b style="color:${esc(D.color)};font-size:${sz}px">${esc(D.title)}</b><em>${esc(D.line2)}</em><small>${esc(D.desc)}</small></div>
-  <label>العنوان</label><input type="text" data-f="title" maxlength="80" value="${esc(D.title)}">
-  <label>السطر الثاني</label><input type="text" data-f="line2" maxlength="120" value="${esc(D.line2)}">
-  <label>الوصف</label><textarea data-f="desc" maxlength="300">${esc(D.desc)}</textarea>
-  <label>نص الزر</label><input type="text" data-f="btn" maxlength="40" value="${esc(D.btn)}">
-  <label>لون العنوان</label><div class="sw">${['#ffffff','#ffcf5a','#f29a10','#d4af37'].map(c=>`<button type="button" data-c="${c}" class="${D.color===c?'on':''}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" data-cc="1" value="${esc(D.color)}" aria-label="لون آخر"></div>
-  <label>حجم خط العنوان</label><div class="sw">${[['s','ص'],['m','م'],['l','ك']].map(x=>`<button type="button" data-z="${x[0]}" class="${D.size===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
-  <label>صور السلايدر (من 3 إلى 5 أفضل) — اكتب لكل صورة وصفاً يقرأه جوجل</label>
+  <label>عنوان الصفحة لجوجل (لا يظهر للزبون — يقرأه جوجل)</label><input type="text" data-f="title" maxlength="80" value="${esc(D.title)}">
+  <label>السطر الثاني لجوجل</label><input type="text" data-f="line2" maxlength="120" value="${esc(D.line2)}">
+  <label>صور السلايدر — المقاس 1200 × 600 px (من 3 إلى 5 صور). الكتابة تكون داخل الصورة نفسها، واكتب لكل صورة وصفاً يقرأه جوجل</label>
   ${D.slides.map((x,i)=>`<div class="im"><img src="${esc(x.img)}" alt=""><input type="text" data-a="${i}" maxlength="150" value="${esc(x.alt)}" placeholder="مثال: نظام طاقة شمسية لمصنع – بيروت"><div class="b"><button type="button" data-u="${i}" aria-label="تقديم">⬆️</button><button type="button" data-d="${i}" aria-label="حذف">🗑</button></div></div>`).join('')}
   ${D.slides.length<6?`<button type="button" class="add" data-p250add="1">➕ أضف صورة</button>`:''}
   <input type="file" accept="image/*" data-p250file="1" hidden>

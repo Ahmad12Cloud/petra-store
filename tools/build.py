@@ -127,7 +127,7 @@ def groups():
 
 HOME_DEFAULT = {"title": "Petra Power Energy", "line2": "معدات كهربائية وطاقة شمسية",
                 "desc": "قواطع، كونتاكتورات، ATS، حمايات وأجهزة قياس — أسعار واضحة وطلب مباشر عبر واتساب.",
-                "btn": "🛒 تصفّح المتجر", "color": "#ffffff", "size": "m",
+                "btn": "🛒 تصفّح المتجر", "color": "#1b1b1b", "size": "s",
                 "slides": [{"img": "/img/home-1.webp", "alt": "شعار Petra Power Energy – طاقة شمسية ومعدات كهربائية"}]}
 
 
@@ -484,7 +484,7 @@ a{color:inherit;text-decoration:none}.top{background:#000;display:flex;align-ite
 details{margin-top:12px;background:#faf6ea;border-radius:12px;padding:8px 12px;font-size:13.5px}summary{font-weight:800;cursor:pointer}
 .soc{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.soc a{background:#fff;border-radius:16px;padding:10px 12px;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.07);display:flex;align-items:center;gap:10px;min-width:0}
 .soc svg{width:38px;height:38px;border-radius:50%;padding:7px;flex:none}.soc b{display:block;font-size:15px;line-height:1.3}.soc small{display:block;color:#777;font-size:11px;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-footer{background:#000;color:#bbb;text-align:center;font-size:12.5px;padding:18px 10px;margin-top:20px}footer b{color:#d4af37}.hero{padding:16px 16px 18px}.hero h1{font-size:19px;margin:0 0 4px}.hero h1 em{display:block;font-size:16px}.hero p{font-size:13.5px;margin:0 auto 12px}.act{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.act .cta{padding:8px 20px;font-size:15px}.hs{position:relative;background:#111}.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:640px;margin:0 auto}.sl::-webkit-scrollbar{display:none}.sl img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center;display:block}.dt{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:5px;justify-content:center}.dt i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.55);transition:width .3s}.dt i.on{width:18px;background:#ffcf5a}.hs+.hero{padding-top:12px}.fw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.fb{border:1px solid #2f5a3d;border-radius:14px;padding:5px 12px;display:flex;flex-direction:column;align-items:center}.fb a{display:inline-flex;align-items:center;gap:5px;color:#ddd;font-size:12.5px}.fb .tl{color:#9a9a9a;font-size:11.5px}.fw svg{width:15px;height:15px}.hero .cta{padding:8px 22px;font-size:15px}.ab p{margin:0 0 10px;font-size:14.5px}.ab .rm{display:block;text-align:center;margin-top:10px;border:1.5px solid #e3d6b5;border-radius:12px;padding:9px;font-weight:800;color:#7a5200}"""
+footer{background:#000;color:#bbb;text-align:center;font-size:12.5px;padding:18px 10px;margin-top:20px}footer b{color:#d4af37}.hero{padding:16px 16px 18px}.hero h1{font-size:19px;margin:0 0 4px}.hero h1 em{display:block;font-size:16px}.hero p{font-size:13.5px;margin:0 auto 12px}.act{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.act .cta{padding:8px 20px;font-size:15px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hs{position:relative;max-width:760px;margin:12px auto 0;padding:0 12px}.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.18);background:#111}.sl::-webkit-scrollbar{display:none}.sl a{flex:0 0 100%;scroll-snap-align:center}.sl img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;scroll-snap-align:center;display:block}.dt{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:5px;justify-content:center}.dt i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.6);transition:width .3s}.dt i.on{width:18px;background:#ffcf5a}.hs+.hero{background:none;color:#1b1b1b;padding:12px 16px 4px;display:flex;flex-direction:column;align-items:center}.hs+.hero h1{margin:0}.hs+.hero h1 em{color:#b8860b;font-size:15px}.hs+.hero p{color:#555;font-size:13px;margin:4px auto 10px}.fw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.fb{border:1px solid #2f5a3d;border-radius:14px;padding:5px 12px;display:flex;flex-direction:column;align-items:center}.fb a{display:inline-flex;align-items:center;gap:5px;color:#ddd;font-size:12.5px}.fb .tl{color:#9a9a9a;font-size:11.5px}.fw svg{width:15px;height:15px}.hero .cta{padding:8px 22px;font-size:15px}.ab p{margin:0 0 10px;font-size:14.5px}.ab .rm{display:block;text-align:center;margin-top:10px;border:1.5px solid #e3d6b5;border-radius:12px;padding:9px;font-weight:800;color:#7a5200}"""
 
 
 # official social pages (clean links, no tracking parameters)
@@ -586,7 +586,7 @@ def build_home(rows, contact_list):
     slides = hc["slides"]
     slider = ""
     if slides:
-        imgs = "".join('<img src="%s" alt="%s" width="800" height="800"%s>' % (
+        imgs = "".join('<a href="%s" tabindex="-1"><img src="%s" alt="%s" width="1200" height="600"%s></a>' % (html.escape(STORE), 
             html.escape(x["img"]), html.escape(x["alt"] or BRAND),
             ' fetchpriority="high"' if i == 0 else ' loading="lazy"') for i, x in enumerate(slides))
         dots = "".join('<i></i>' for _ in slides) if len(slides) > 1 else ""
@@ -597,6 +597,13 @@ def build_home(rows, contact_list):
                        'function go(){t=setTimeout(function(){var i=(c+1)%n;s.scrollTo({left:(getComputedStyle(s).direction==="rtl"?-1:1)*i*s.clientWidth,behavior:"smooth"});go()},4500)}'
                        's.addEventListener("scroll",function(){clearTimeout(window.__hst);window.__hst=setTimeout(mark,80)},{passive:true});'
                        's.addEventListener("touchstart",function(){clearTimeout(t)},{passive:true});s.addEventListener("touchend",function(){clearTimeout(t);go()},{passive:true});mark();go()})();</script>')
+    if slides:
+        # the slider photos carry the message (like Amazon / Noon); the H1 stays in the page for Google and screen readers
+        herotext = '<h1 class="vh">%s – %s</h1>' % (html.escape(hc["title"]), html.escape(hc["line2"]))
+    else:
+        herotext = ('<section class="hero"><h1 style="color:%s;font-size:%dpx">%s <em>%s</em></h1><p>%s</p><a class="cta" href="%s">%s</a></section>'
+                    % (hc["color"], {"s": 17, "m": 19, "l": 23}[hc["size"]], html.escape(hc["title"]), html.escape(hc["line2"]),
+                       html.escape(hc["desc"]), html.escape(STORE), html.escape(hc["btn"])))
     title = "Petra Power Energy – معدات كهربائية وطاقة شمسية في بيروت، لبنان وسوريا"
     desc = ("متجر Petra Power Energy للمعدات الكهربائية والطاقة الشمسية في بيروت – لبنان ودمشق – سوريا: "
             "قواطع MCB و MCCB، كونتاكتورات، ATS، حمايات فولتاج وفازات، أيزوليتر DC وأجهزة قياس، مع طلب مباشر عبر واتساب.")
@@ -634,10 +641,7 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
 <style>{font}{css}</style>
 </head><body>
 <header class="top"><a class="brand" href="/" aria-label="{brand}"><img src="/pe-logo.webp" alt="{brand}" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="{store}">🛒 كل المنتجات</a></header>
-{slider}<section class="hero"><h1 style="color:{hcol};font-size:{hsz}px">{htitle} <em>{hline2}</em></h1>
-<p>{hdesc}</p>
-<a class="cta" href="{store}">{hbtn}</a>
-</section>
+{slider}{herotext}
 <main class="wrap">
 <h2>الأقسام</h2><div class="cats">{cats}</div>
 {secs}
@@ -653,8 +657,7 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
 """.format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, logo=LOGO, site=SITE, store=html.escape(STORE),
            ld=ldj, font=FONT_CSS, css=HOME_CSS, wa="".join(wa), cats=cat_html, secs="".join(secs),
            newsec=('<h2>وصل حديثاً</h2><div class="pr">%s</div>' % new_html) if new_html else "",
-           slider=slider, hcol=hc["color"], hsz={"s": 17, "m": 19, "l": 23}[hc["size"]], htitle=html.escape(hc["title"]),
-           hline2=html.escape(hc["line2"]), hdesc=html.escape(hc["desc"]), hbtn=html.escape(hc["btn"]),
+           slider=slider, herotext=herotext,
            lb=html.escape(lb), sy=html.escape(sy), lbn=re.sub(r"\D", "", lb), syn=re.sub(r"\D", "", sy), msg=msg, wasvg=WA_SVG,
            social="".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s"><svg viewBox="0 0 24 24" style="background:%s" aria-hidden="true">%s</svg><b>%s</b></a>' % (
                html.escape(u), n, bg, ic, n) for n, u, h, bg, ic in SOCIAL))
