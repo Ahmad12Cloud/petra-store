@@ -149,13 +149,13 @@ ENGINE = r'''function pp254Run(root){if(!root)return;root.querySelectorAll('[dat
   const apply=p=>{all('.p4f').forEach(e=>{const c=(p.f||{})[e.dataset.k];e.setAttribute('class','p4f'+(e.classList.contains('g')?' g':'')+(c?' '+c:''));});
     all('[data-dim]').forEach(e=>e.style.opacity=(p.dim&&p.dim[e.dataset.dim]!=null)?p.dim[e.dataset.dim]:1);
     all('[data-bd]').forEach(e=>{const v=p.bd&&p.bd[e.dataset.bd];e.style.opacity=v?1:0;if(v){e.querySelector('text').textContent=v[0];e.querySelector('rect').setAttribute('fill',v[1]);}});
-    all('[data-gauge]').forEach(e=>e.setAttribute('width',(Math.max(.02,p.g||0)*90).toFixed(1)));};
+    all('[data-gauge]').forEach(e=>{const g=(p.g&&typeof p.g==='object')?(p.g[e.dataset.gk]||0):(p.g||0);e.setAttribute('width',(Math.max(.02,g)*(+e.dataset.gw||90)).toFixed(1));});};
   const say=(t,c)=>{if(!st)return;st.textContent=t;st.className='p4s '+c;};
   const ctrl=()=>{box.querySelector('.p4d').innerHTML='<button type="button" data-p4a="p" aria-label="السابق">R</button>'.replace('R',PP254R)+C.map((_,j)=>'<button type="button" class="dt'+(j===k?' a':'')+'" data-p4i="'+j+'" aria-label="المرحلة '+(j+1)+'"><i></i></button>').join('')+'<button type="button" data-p4a="n" aria-label="التالي">L</button>'.replace('L',PP254L);};
   const cyc=(c,t)=>{let v=c.from,m='dis';apply(c.dis);setLvl(v);
     const step=()=>{if(!alive(t))return;
-      if(m==='dis'){v-=1;setLvl(v);if(v<=c.low){m='chg';apply(c.chg);say('⚡ البطارية '+iso(c.low)+' — يشتغل المولد تلقائياً','ev');setTimeout(step,1400);return;}say('🔋 '+iso(v)+' ↓ البطاريات تغذّي الأحمال','dn');setTimeout(step,80);}
-      else{v+=1;setLvl(v);if(v>=c.high){m='dis';apply(c.dis);say('✅ البطارية '+iso(c.high)+' — ينطفئ المولد تلقائياً','ev');setTimeout(step,1600);return;}say('🔌 '+iso(v)+' ↑ المولد يشحن البطاريات','up');setTimeout(step,45);}};
+      if(m==='dis'){v-=1;setLvl(v);if(v<=c.low){m='chg';apply(c.chg);say('⚡ البطارية '+iso(c.low)+' — '+(c.tOn||'يشتغل المولد تلقائياً'),'ev');setTimeout(step,1400);return;}say('🔋 '+iso(v)+' ↓ البطاريات تغذّي الأحمال','dn');setTimeout(step,80);}
+      else{v+=1;setLvl(v);if(v>=c.high){m='dis';apply(c.dis);say('✅ البطارية '+iso(c.high)+' — '+(c.tOff||'ينطفئ المولد تلقائياً'),'ev');setTimeout(step,1600);return;}say('🔌 '+iso(v)+' ↑ '+(c.tChg||'المولد يشحن البطاريات'),'up');setTimeout(step,45);}};
     say('🔋 '+iso(v)+' ↓ البطاريات تغذّي الأحمال','dn');setTimeout(step,600);};
   const show=i=>{k=i;const t=++tok,p=C[i];box.className='p4 k'+(i%4);
     all('[data-sky]').forEach(e=>e.style.opacity=e.dataset.sky===p.sky?1:0);
@@ -179,4 +179,215 @@ ARR_L = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><pat
 def cfg_js():
     import re
     fix=lambda o: re.sub(r'(\d+%)','\u2066\\1\u2069',re.sub(r'(?<=[A-Za-z])-(?=[A-Za-z])','\u2011',o)) if isinstance(o,str) else ([fix(x) for x in o] if isinstance(o,list) else ({k:fix(v) for k,v in o.items()} if isinstance(o,dict) else o))
-    return 'const PP254=' + json.dumps(fix({'on': CFG_ON, 'off': CFG_OFF, 'hy': CFG_HY}), ensure_ascii=False) + ';const PP254R='+json.dumps(ARR_R)+',PP254L='+json.dumps(ARR_L)+';\n'
+    return 'const PP254=' + json.dumps(fix({'on': CFG_ON, 'off': CFG_OFF, 'hy': CFG_HY, 'fs': CFG_FS, 'fh': CFG_FH}), ensure_ascii=False) + ';const PP254R='+json.dumps(ARR_R)+',PP254L='+json.dumps(ARR_L)+';\n'
+
+
+# ---------- Fuel Saver card (V262): 3 gensets 100/300/500 kVA ----------
+# Engineering basis (PF 0.8): 100 kVA = 80 kW, 300 kVA = 240 kW, 500 kVA = 400 kW -> 720 kW total.
+# Minimum ~30% of each genset's rating = 24 + 72 + 120 = 216 kW. Example plant load = 540 kW (< 720 kW).
+# Gensets share load in proportion to rating, so all three always sit at the same percentage.
+GENS = [('g1', 100, 128), ('g2', 300, 206), ('g3', 500, 284)]   # key, kVA, x
+
+def gen_small(x, y, key, kva):
+    return (f'<g data-dim="{key}" transform="translate({x},{y})" style="transition:opacity .5s"><rect width="70" height="44" rx="6" fill="#cfd8dc" stroke="#78909c" stroke-width="1.6"/>'
+            '<g stroke="#90a4ae" stroke-width="2"><line x1="8" y1="10" x2="8" y2="34"/><line x1="13" y1="10" x2="13" y2="34"/></g>'
+            '<rect x="20" y="7" width="45" height="15" rx="3" fill="#fff" stroke="#b0bec5"/>'
+            f'<text x="42.5" y="18" text-anchor="middle" font-size="8.5" font-weight="800" fill="#263238" font-family="Arial" direction="ltr">{kva} kVA</text>'
+            '<text x="42.5" y="34" text-anchor="middle" font-size="7.5" font-weight="700" fill="#455a64">مولد</text>'
+            '<circle cx="12" cy="48" r="4.5" fill="#455a64"/><circle cx="58" cy="48" r="4.5" fill="#455a64"/></g>')
+
+def gen_gauge(x, y, key=''):
+    return (f'<g transform="translate({x},{y})"><rect width="70" height="8" rx="4" fill="#fff" stroke="#90a4ae"/>'
+            f'<rect data-gauge="1" data-gk="{key}" data-gw="68" x="1" y="1" width="20" height="6" rx="3" fill="#5c6bc0" style="transition:width 1.2s"/>'
+            '<line x1="21.4" y1="-2" x2="21.4" y2="10" stroke="#c62828" stroke-width="1.2"/></g>')
+
+def fs_box(x, y, w=104):
+    return (f'<g transform="translate({x},{y})"><rect width="{w}" height="34" rx="7" fill="#111" stroke="#f2a516" stroke-width="1.8"/>'
+            f'<text x="{w/2}" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f2b632" font-family="Arial">FUEL SAVER</text>'
+            f'<text x="{w/2}" y="27" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">وحدة التحكم</text></g>')
+
+def load_lbl(x, y):
+    return f'<text x="{x}" y="{y}" text-anchor="middle" font-size="10" font-weight="800" fill="#1a1a1a">الأحمال</text>'
+
+
+# ---- 3D-look devices modelled on the owner's real panel photo (V262) ----
+def inv3d(x, y, label='ON-GRID INVERTER'):
+    """off-white string inverter (like the real one): front + side + top faces, dark LED window, cable glands"""
+    return (f'<g transform="translate({x},{y})">'
+            f'<text x="30" y="-4" text-anchor="middle" font-size="8" font-weight="800" fill="#1a1a1a" font-family="Arial" direction="ltr">{label}</text>'
+            '<path d="M4 2 L12 -3 H66 L58 2 Z" fill="#f4f1ea" stroke="#b9b3a6" stroke-width=".8"/>'
+            '<path d="M58 2 L66 -3 V40 L58 45 Z" fill="#cfc8ba" stroke="#b9b3a6" stroke-width=".8"/>'
+            '<rect x="4" y="2" width="54" height="43" rx="5" fill="#ebe7de" stroke="#a9a294" stroke-width="1"/>'
+            '<rect x="21" y="18" width="20" height="9" rx="4.5" fill="#263238"/><g fill="#66bb6a"><circle cx="26" cy="22.5" r="1.1"/><circle cx="30" cy="22.5" r="1.1"/><circle cx="34" cy="22.5" r="1.1"/></g>'
+            '<circle cx="48" cy="10" r="4" fill="none" stroke="#b08a4a" stroke-width="1.2"/>'
+            '<g fill="#9e9e9e"><circle cx="9" cy="5" r=".9"/><circle cx="53" cy="5" r=".9"/><circle cx="9" cy="42" r=".9"/><circle cx="53" cy="42" r=".9"/></g>'
+            '<g stroke="#cfcfcf" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="45" x2="12" y2="50"/><line x1="17" y1="45" x2="17" y2="50"/><line x1="27" y1="45" x2="27" y2="50"/><line x1="32" y1="45" x2="32" y2="50"/><line x1="42" y1="45" x2="42" y2="50"/><line x1="47" y1="45" x2="47" y2="50"/></g></g>')
+
+def panel3d(x, y, w=44, h=56, label='FUEL SAVER'):
+    """control cabinet like the real Fuel Saver panel: 2 meters, 4 pilot lights + selectors, HMI screen, gold logo"""
+    d = 7
+    lights = ''.join(f'<circle cx="{w*(.3+.13*i):.1f}" cy="9" r="1.9" fill="{c}"/><circle cx="{w*(.3+.13*i):.1f}" cy="14" r="1.4" fill="#263238"/>'
+                     for i, c in enumerate(['#e53935', '#fb8c00', '#1e88e5', '#43a047']))
+    return (f'<g transform="translate({x},{y})">'
+            f'<text x="{w/2+3}" y="-{d+3}" text-anchor="middle" font-size="8" font-weight="800" fill="#7a5a10" font-family="Arial" direction="ltr">{label}</text>'
+            f'<path d="M0 0 L{d} -{d} H{w+d} L{w} 0 Z" fill="#f1f1f1" stroke="#a8a8a8" stroke-width=".8"/>'
+            f'<path d="M{w} 0 L{w+d} -{d} V{h-d} L{w} {h} Z" fill="#c7c7c7" stroke="#a8a8a8" stroke-width=".8"/>'
+            f'<rect width="{w}" height="{h}" rx="2" fill="#e6e6e3" stroke="#9e9e9e" stroke-width="1"/>'
+            f'<rect x="3" y="4" width="7" height="8" rx="1" fill="#37474f"/><rect x="4.2" y="5.2" width="4.6" height="4" fill="#cfd8dc"/>'
+            f'<rect x="{w-10}" y="4" width="7" height="8" rx="1" fill="#37474f"/><rect x="{w-8.8}" y="5.2" width="4.6" height="4" fill="#cfd8dc"/>'
+            + lights +
+            f'<rect x="{w/2-10}" y="19" width="20" height="12" rx="1.5" fill="#455a64"/><rect x="{w/2-8.5}" y="20.5" width="17" height="9" fill="#80deea"/>'
+            f'<circle cx="{w/2}" cy="41" r="5.5" fill="none" stroke="#b08a4a" stroke-width="1.4"/><text x="{w/2}" y="43.2" text-anchor="middle" font-size="5.5" font-weight="800" fill="#b08a4a" font-family="Arial">PE</text>'
+            f'<rect x="{w/2-3}" y="{h-7}" width="6" height="4" fill="#8d6e3a" opacity=".7"/></g>')
+
+def sync_lbl(x, y):
+    return (f'<text x="{x}" y="{y}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#455a64">دمج المولدات بالتزامن</text>'
+            f'<text x="{x}" y="{y+9}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#455a64" font-family="Arial" direction="ltr">Synchronization</text>')
+
+def sim_fs():
+    gy = 236
+    P = [path('pv', 'M262 62 H214'), path('og', 'M150 62 H72 V128'), path('ld', 'M72 196 V236')] + \
+        [path(k, f'M{x+35} {gy} V222 H130 V170 H104', True) for k, _, x in GENS]
+    ctl = ('<path d="M196 160 H168 V96" fill="none" stroke="#f2a516" stroke-width="1.4" stroke-dasharray="3 3"/>'
+           '<text x="136" y="116" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9a7a2a">أوامر</text><text x="136" y="125" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9a7a2a">للإنفرترات</text>'
+           '<path d="M232 188 V222" fill="none" stroke="#f2a516" stroke-width="1.4" stroke-dasharray="3 3"/>'
+           '<text x="270" y="200" text-anchor="middle" font-size="7.5" font-weight="700" fill="#9a7a2a">قياس وتحكّم بالمولد</text>')
+    body = (sky() + panels(262, 38) + inv3d(152, 40) + board(40, 128)
+            + factory_plain(22, 236) + load_lbl(61, 322) + panel3d(196, 132) + ctl
+            + ''.join(gen_small(x, gy, k, kva) + gen_gauge(x, gy + 58, k) for k, kva, x in GENS)
+            + badge('pv', 72, 42, 76) + badge('ld', 78, 204, 46)
+            + ''.join(badge(k, x + 3, gy + 70, 64) for k, _, x in GENS))
+    return svg(330, P, body)
+
+def factory_plain(x, y):
+    return (f'<g transform="translate({x},{y})"><path d="M0 70 V30 L22 18 V30 L44 18 V30 L66 18 V8 H78 V70 Z" fill="#2e7d32" opacity=".9"/>'
+            '<g fill="#c8e6c9"><rect x="8" y="42" width="10" height="10"/><rect x="26" y="42" width="10" height="10"/><rect x="44" y="42" width="10" height="10"/><rect x="62" y="42" width="10" height="10"/></g></g>')
+
+KW = {k: kva * 0.8 for k, kva, _ in GENS}          # 80 / 240 / 400 kW
+_OFFB = ['مطفأ', '#c62828']
+
+def _one(gk, gen_kw, pv, load, pv_lbl=None, sky_='sun', slow=False):
+    """only ONE genset runs (chosen by the controller); the others are off"""
+    pct = round(gen_kw / KW[gk] * 100)
+    f = {'ld': 'on', gk: 'on'}
+    if pv: f.update(pv='on slow' if slow else 'on', og='on slow' if slow else 'on')
+    bd = {k: ([f'{round(gen_kw)} kW · {pct}%', '#2e7d32'] if k == gk else _OFFB) for k, _, _ in GENS}
+    bd['ld'] = [f'{load} kW', '#37474f']
+    if pv: bd['pv'] = [pv_lbl or f'{pv} kW', '#e08a00']
+    assert abs(gen_kw + pv - load) < .5 and gen_kw <= KW[gk]
+    return {'f': f, 'sky': sky_, 'g': {gk: gen_kw / KW[gk]}, 'dim': {k: .5 for k, _, _ in GENS if k != gk}, 'bd': bd}
+
+CFG_FS = [
+    dict(_one('g3', 120, 200, 320), cap='☀️ النهار — مولد 500 kVA فقط على 30%',
+         sub='حمل المصنع 320 kW. يختار الكنترول أصغر مولد يقدر يشيل كامل الحمل وحده، وهو هنا مولد 500 kVA، أي حوالي 400 kW، ويُبقيه على 30% من قدرته، أي 120 kW، ويعطي أمراً للإنفرترات لتغطي الباقي 200 kW. المولدان الآخران مطفآن.'),
+    dict(_one('g2', 72, 108, 180), cap='📉 خفّ الحمل — يتبدّل إلى مولد 300 kVA',
+         sub='نزل الحمل إلى 180 kW. يشغّل الكنترول مولد 300 kVA أولاً، ثم ينقل الحمل إليه ويُطفئ مولد 500 kVA، ويخفّض إنتاج الإنفرترات إلى 108 kW حتى يبقى المولد على 30% من قدرته. ويتم التبديل حسب تصميم المشروع: بتحويل سريع خلال جزء من الثانية، أو بالتزامن (Synchronization) دون أي انقطاع.'),
+    dict(_one('g1', 24, 36, 60), cap='📉 حمل صغير — يكفي مولد 100 kVA',
+         sub='نزل الحمل إلى 60 kW. يشتغل مولد 100 kVA وحده على 30%، أي 24 kW، ويخفّض الكنترول إنتاج الإنفرترات إلى 36 kW. كلما خفّ الحمل ينتقل إلى مولد أصغر، فيقلّ استهلاك الوقود.'),
+    dict(_one('g3', 220, 100, 320, sky_='cloud', slow=True), cap='⛅ غيوم — المولد يكمّل الفرق تلقائياً',
+         sub='الحمل 320 kW ونزل إنتاج الألواح إلى 100 kW، فيرفع مولد 500 kVA مساهمته تلقائياً إلى 220 kW، أي 55% من قدرته.'),
+    dict(_one('g3', 320, 0, 320, sky_='moon'), cap='🌙 الليل — المولد يشيل كامل الحمل',
+         sub='لا إنتاج شمسي، فيغذّي مولد 500 kVA كامل الحمل 320 kW، أي 80% من قدرته. وإذا كان حمل الليل أقل، يشتغل بدلاً منه المولد الأصغر المناسب.'),
+]
+for _c in CFG_FS:            # the night phase has no PV badge
+    _c['bd'].pop('pv', None) if not _c['f'].get('pv') else None
+
+# Hybrid: Off-Grid (grid-forming) + batteries added; gensets connect on the Off-Grid generator input.
+def sim_fh():
+    gy = 270
+    P = [path('pv', 'M262 62 H214'), path('og', 'M150 62 H72 V128'), path('ld', 'M72 196 V250'),
+         path('ob', 'M160 164 H104'), path('bt', 'M262 164 H236'),
+         ] + [path(k, f'M{x+35} {gy} V258 H198 V200', True) for k, _, x in GENS]
+    body = (sky() + panels(262, 38) + inv3d(152, 40) + board(40, 128)
+            + factory_plain(22, 250) + load_lbl(61, 336)
+            + inverter(160, 128, 76, 72, 'OFF-GRID', 'INVERTER', True, 'Grid-Forming') + battery(262, 118)
+            + panel3d(116, 216, 36, 46) + '<path d="M159 236 H198" stroke="#f2a516" stroke-width="1.4" stroke-dasharray="3 3"/>'
+            + ''.join(gen_small(x, gy, k, kva) for k, kva, x in GENS)
+            + badge('off', 166, 111, 64) + badge('bat', 270, 236, 60)
+            + ''.join(badge(k, x + 10, gy + 58, 50) for k, _, x in GENS))
+    return svg(345, P, body)
+
+_off = {k: ['مطفأ', '#c62828'] for k, _, _ in GENS}; _run = dict(_off, g3=['يعمل', '#2e7d32'])
+_dim = {k: .5 for k, _, _ in GENS}
+_T = {'tOn': 'يشغّل الكنترول المولد المناسب', 'tOff': 'يُطفئ الكنترول المولد', 'tChg': 'المولد يغذّي ويشحن البطاريات'}
+CFG_FH = [
+    {'f': {'pv': 'on', 'og': 'on', 'ld': 'on', 'ob': 'on rev', 'bt': 'on rev'}, 'sky': 'sun', 'dim': _dim,
+     'bd': dict(_off, off=['يُنشئ الشبكة', '#e08a00'], bat=['تُشحن', '#2e7d32']), 'lvl': [40, 80],
+     'cap': '☀️ النهار — كل المولدات مطفأة', 'sub': 'نظام Off-Grid مع البطاريات يصبح مصدر الكهرباء الأساسي داخل المنشأة (Grid-Forming) بدل المولدات، فتستمر إنفرترات On-Grid بالعمل عليه بالتنسيق معه. الألواح تغذّي الأحمال والفائض يشحن البطاريات.'},
+    dict({'sky': 'cloud', 'cyc': dict(_T, **{'from': 60, 'low': 25, 'high': 100,
+       'dis': {'f': {'pv': 'on slow', 'og': 'on slow', 'ld': 'on', 'ob': 'on', 'bt': 'on'}, 'dim': _dim, 'bd': dict(_off, off=['يستلم الحمل', '#e08a00'], bat=['تغذّي', '#e08a00'])},
+       'chg': {'f': {'pv': 'on slow', 'og': 'on slow', 'ld': 'on', 'ob': 'on', 'bt': 'on rev', 'g3': 'on'}, 'dim': {'g1': .5, 'g2': .5}, 'bd': dict(_run, bat=['تُشحن', '#2e7d32'])}}),
+     'cap': '⛅ غيوم — البطاريات تكمّل، والمولد عند الحاجة', 'sub': 'البطاريات تكمّل النقص من الطاقة الشمسية. وعند انخفاض شحنها إلى 25% يشغّل الكنترول مولداً واحداً يناسب الحمل والشحن، هنا 500 kVA: يغذّي الأحمال ويشحن البطاريات، ويُبقيه Fuel Saver فوق حدّه الأدنى. وعند اكتمال الشحن 100% ينطفئ.'}),
+    {'sky': 'moon', 'cyc': dict(_T, **{'from': 60, 'low': 25, 'high': 100,
+       'dis': {'f': {'ld': 'on', 'ob': 'on', 'bt': 'on'}, 'dim': _dim, 'bd': dict(_off, off=['يستلم الحمل', '#e08a00'], bat=['تغذّي', '#e08a00'])},
+       'chg': {'f': {'ld': 'on', 'ob': 'on', 'bt': 'on rev', 'g3': 'on'}, 'dim': {'g1': .5, 'g2': .5}, 'bd': dict(_run, bat=['تُشحن', '#2e7d32'])}}),
+     'cap': '🌙 الليل — تشغيل وإطفاء تلقائي للمولد', 'sub': 'البطاريات تغذّي الأحمال. عند 25% يشغّل الكنترول المولد المناسب: يغذّي ويشحن، وعند 100% ينطفئ وتعود البطاريات للتغذية. النِّسَب قابلة للضبط حسب المشروع.'},
+]
+
+def _kw(o):
+    """wrap «N kW» (and «N kW · M%») in LTR isolates so they don't flip inside Arabic text"""
+    import re
+    if isinstance(o, str):
+        return re.sub(r'(\d+ kVA|\d+ kW(?: · \d+%)?)', '⁦\\1⁩', o)
+    if isinstance(o, list): return [_kw(x) for x in o]
+    if isinstance(o, dict): return {k: _kw(v) for k, v in o.items()}
+    return o
+CFG_FS = _kw(CFG_FS); CFG_FH = _kw(CFG_FH)
+
+
+# ---------- V262: Fuel Saver service card (same style as the solar card pp256) ----------
+def _cgen(x, y, sc):
+    return (f'<g transform="translate({x},{y}) scale({sc})"><rect width="44" height="26" rx="3" fill="#455a64" stroke="#90a4ae" stroke-width="1"/><rect x="18" y="5" width="22" height="7" rx="1.5" fill="#cfd8dc"/>'
+            '<g stroke="#90a4ae" stroke-width="1.4"><line x1="5" y1="6" x2="5" y2="20"/><line x1="9" y1="6" x2="9" y2="20"/><line x1="13" y1="6" x2="13" y2="20"/></g>'
+            '<circle cx="8" cy="28" r="2.6" fill="#263238"/><circle cx="36" cy="28" r="2.6" fill="#263238"/><circle cx="39" cy="17" r="1.6" fill="#66bb6a"/></g>')
+
+FUEL_CARD = ('<div class="pp252c pp256h" role="button" tabindex="0" data-pp252i="fuel">'
+    '<svg class="pp256bg" viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'
+    '<linearGradient id="pp262sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1206"/><stop offset=".6" stop-color="#3a2508"/><stop offset="1" stop-color="#5a3a0c"/></linearGradient>'
+    '<radialGradient id="pp262gl" cx=".85" cy=".12" r=".55"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".85"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient></defs>'
+    '<rect width="200" height="140" fill="url(#pp262sk)"/><rect width="200" height="140" fill="url(#pp262gl)"/><circle cx="168" cy="24" r="9" fill="#ffd54f"/>'
+    + '<g opacity=".5"><g transform="translate(34,38) scale(1.05)">' + panel3d(0, 0, 44, 56, '') + '</g>'
+    + '<g transform="translate(92,52) scale(.85)">' + inv3d(0, 0, '') + '</g>'
+    + '<path d="M90 84 H82" stroke="#f2a516" stroke-width="1.2" stroke-dasharray="2 2"/></g>'
+    + '<path d="M0 134 H200" stroke="#f2a516" stroke-width="1.2" stroke-dasharray="1.5 5" opacity=".8"/></svg>'
+    '<span class="pp256l">● محاكاة حيّة</span><span class="pp256in"><span class="pp256ti">Fuel Saver</span>'
+    '<span class="pp253t">تحكّم ذكي بالمولدات</span><span class="pp256k">مولداتك شغّالة على كامل الحمل؟</span>'
+    '<span class="pp256p"><i>▶</i>شاهد كيف يعمل</span></span></div>')
+
+def _b(t):  # LTR isolate for numbers/units inside Arabic HTML
+    return f'<bdi dir="ltr">{t}</bdi>'
+
+def fuel_html():
+    B = _b
+    return (
+    '<div class="q">هل تعلم أنه يمكنك تشغيل منشأتك بالطاقة الشمسية والمولد الكهربائي معاً، دون أن يتحمّل المولد كامل الأحمال الكهربائية؟</div>'
+    '<p>في الأنظمة التقليدية، عندما يعمل المولد لتغذية منشأة صناعية أو تجارية، فإنه يتحمّل كامل الأحمال، حتى في الأوقات التي تستطيع فيها الطاقة الشمسية المساهمة في تغطية احتياجات المنشأة.</p>'
+    f'<p>هنا تأتي أهمية تقنية Fuel Saver Controller التي نقدّمها في {B("PETRA POWER ENERGY")}.</p>'
+    '<h3>كيف تعمل هذه التقنية؟</h3>'
+    '<p>نقوم بدمج إنفرترات طاقة شمسية بنظام <bdi>On-Grid</bdi> تدعم التحكم بالقدرة مع المولد الكهربائي، ونضيف نظام Fuel Saver Controller ليكون حلقة التحكم والتنسيق بينهما.</p>'
+    f'<p>يقيس نظام التحكم حمل المولد لحظة بلحظة، ويضبط إنتاج الإنفرترات بحيث يبقى المولد عند حدّ أدنى آمن من قدرته (عادةً حوالي {B("30%")}، ويُضبط حسب نوع المولد وتوصيات الشركة المصنّعة)، حتى لا يتضرّر المحرّك من العمل على حمل منخفض جداً، بينما تغطي الطاقة الشمسية بقية الأحمال من الإنتاج المتاح.</p>'
+    f'<p>كما يمنع النظام رجوع الطاقة من الإنفرترات إلى المولد {B("(Reverse Power)")}، لأنه قد يضرّ المولد ويؤثّر على استقرار المنظومة.</p>'
+    '<h3>إذا كان لديك أكثر من مولد</h3>'
+    f'<p>يختار الكنترول أصغر مولد يقدر يشيل كامل حمل المنشأة وحده، ثم يُبقيه على حوالي {B("30%")} من قدرته، وتغطي الطاقة الشمسية الباقي. وكلما خفّ الحمل، ينتقل إلى مولد أصغر فيقلّ استهلاك الوقود. ويتم التبديل حسب تصميم المشروع: بتحويل سريع خلال جزء من الثانية، أو بالتزامن {B("(Synchronization)")} دون أي انقطاع.</p>'
+    + block('fs', sim_fs()) +
+    '<h3>مثال عملي يوضّح الفكرة</h3>'
+    f'<div class="ex">لنفترض أن لديك مصنعاً بحمل {B("320 kW")}، ومولداً بقدرة {B("500 kVA")} (حوالي {B("400 kW")})، ومنظومة طاقة شمسية بقدرة كافية. خلال ساعات النهار، وعندما يكون الإنتاج الشمسي كافياً:'
+    f'<div class="bx"><div class="g"><b dir="ltr">120 kW</b><small>المولد الكهربائي<br>({B("30%")} من قدرة المولد)</small></div><div class="s"><b dir="ltr">200 kW</b><small>الطاقة الشمسية</small></div></div></div>'
+    f'<p>وإذا كان لديك عدة مولدات، يختار النظام أصغر مولد يكفي الحمل: مثلاً عند حمل {B("180 kW")} ينتقل إلى مولد {B("300 kVA")}، وعند {B("60 kW")} إلى مولد {B("100 kVA")}.</p>'
+    '<p>وعندما ينخفض الإنتاج الشمسي، كما في الغيوم أو آخر النهار، يتولّى المولد تلقائياً تغطية الفرق دون انقطاع عن الأحمال.</p>'
+    '<h3>إطفاء المولد خلال النهار: دمج نظام <bdi>Off-Grid</bdi></h3>'
+    f'<p>إذا كنت ترغب بإطفاء المولد بالكامل خلال النهار، نضيف إلى المنظومة نظام طاقة شمسية من نوع <bdi>Off-Grid</bdi> مع بطاريات تخزين {B("(Battery Storage)")}، بقدرة تُصمَّم حسب أحمال المنشأة وتيارات إقلاع المحركات.</p>'
+    f'<p>يعمل نظام <bdi>Off-Grid</bdi> كمصدر رئيسي يُنشئ الشبكة الكهربائية {B("(Grid-Forming)")} داخل المنشأة بدلاً من المولد، فتستمر إنفرترات <bdi>On-Grid</bdi> بالعمل عليه بالتنسيق معه. وبذلك يصبح تشغيل المنشأة من الطاقة الشمسية خلال النهار، عند توفّر إنتاج شمسي كافٍ، بينما يبقى المولد مطفأً.</p>'
+    + block('fh', sim_fh(), 'مع <bdi>Off-Grid</bdi> والبطاريات') +
+    f'<p>وتُستخدم البطاريات لتثبيت المنظومة وتغطية تقلّبات الإنتاج الشمسي. وعند انخفاض شحن البطاريات إلى حدّ معيّن (مثلاً {B("25%")})، يشغّل النظام تلقائياً مولداً واحداً مناسباً يغذّي الأحمال ويشحن البطاريات، ثم يُطفئه عند اكتمال الشحن ({B("100%")}). والنِّسَب قابلة للضبط حسب المشروع.</p>'
+    '<h3>ما الذي يحققه لك نظام Fuel Saver Controller؟</h3><ul>'
+    '<li>تقليل استهلاك الديزل من خلال تخفيض الطاقة التي ينتجها المولد (تُحسب نسبة التوفير الفعلية حسب دراسة كل منشأة).</li>'
+    '<li>تخفيف الحمل عن المولد مع الحفاظ على حدّ أدنى آمن لتشغيله.</li>'
+    '<li>إدارة ذكية للطاقة بين المولد والطاقة الشمسية.</li>'
+    f'<li>إمكانية ربط عدة مولدات بقدرات مختلفة (مثل {B("100")} و{B("300")} و{B("500 kVA")}): يشغّل النظام مولداً واحداً فقط في كل وقت، يختاره حسب حمل المنشأة ويُطفئ الباقي، فيعمل دائماً أصغر مولد يكفي الحمل.</li>'
+    '<li>مع إضافة نظام <bdi>Off-Grid</bdi> والبطاريات: إطفاء المولد خلال النهار عند توفّر إنتاج شمسي كافٍ، وتقليل ساعات تشغيله وتكاليف صيانته من زيوت وفلاتر.</li>'
+    '<li>إمكانية التشغيل التلقائي أو التحكم اليدوي بالمولدات حسب تصميم لوحة التحكم.</li></ul>'
+    f'<h3>لماذا {B("PETRA POWER ENERGY")}؟</h3>'
+    '<p>نحن لا نكتفي بتركيب إنفرترات وألواح شمسية، بل نصمّم وننفّذ أنظمة تحكم متخصصة تربط مصادر الطاقة المختلفة ضمن منظومة واحدة، بعد دراسة الأحمال وقدرات المولدات وإنتاج الطاقة الشمسية وطريقة التشغيل المناسبة لكل منشأة.</p>'
+    '<div class="q">لا تجعل مولدك يتحمّل كامل استهلاك منشأتك، عندما تستطيع الاستفادة من الطاقة الشمسية لتشارك في تغذية أحمالك وتخفيف تكاليف التشغيل.</div>'
+    '<div class="end"><b dir="ltr">PETRA POWER ENERGY</b><span>حلول هندسية متقدمة لإدارة الطاقة وتوفير الوقود.</span></div>')
