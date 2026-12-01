@@ -136,7 +136,7 @@ CFG_HY = [
      'cap': '🔌 البطارية منخفضة — الشبكة أو المولد', 'sub': 'ينتقل النظام تلقائياً إلى الشبكة أو المولد لتغذية الأحمال وشحن البطاريات، ثم يعود إلى الشمس في الصباح.'},
 ]
 
-ENGINE = r'''function pp254Run(root){if(!root)return;root.querySelectorAll('[data-p4]').forEach(box=>{const C=(typeof PP254==='object'&&PP254[box.dataset.p4])||null;if(!C)return;let k=0,hold=0;
+ENGINE = r'''function pp254Run(root){if(!root)return;root.querySelectorAll('[data-pp254]').forEach(box=>{const C=(typeof PP254==='object'&&PP254[box.dataset.pp254])||null;if(!C)return;let k=0;
   const all=s=>box.querySelectorAll(s);
   const ctrl=()=>{box.querySelector('.p4d').innerHTML='<button type="button" data-p4a="p" aria-label="السابق"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+C.map((_,j)=>'<button type="button" class="dt'+(j===k?' a':'')+'" data-p4i="'+j+'" aria-label="المرحلة '+(j+1)+'"><i></i></button>').join('')+'<button type="button" data-p4a="n" aria-label="التالي"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';};
   const show=i=>{k=i;const p=C[i];box.className='p4 k'+(i%4);
@@ -148,13 +148,13 @@ ENGINE = r'''function pp254Run(root){if(!root)return;root.querySelectorAll('[dat
     box.querySelector('.p4c').innerHTML=esc(p.cap)+'<small>'+esc(p.sub)+'</small>';ctrl();
     if(p.lvl){const a=p.lvl[0],b=p.lvl[1],t0=performance.now(),lv=box.querySelector('[data-lvl]'),pc=box.querySelector('[data-pct]');(function an(t){const q=Math.min(1,(t-t0)/3500),v=a+(b-a)*q;if(lv)lv.setAttribute('width',(v/100*58).toFixed(1));if(pc)pc.textContent=Math.round(v)+'%';if(q<1&&document.body.contains(box))requestAnimationFrame(an);})(t0);}};
   box.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p4a],[data-p4i]');if(!b||!box.contains(b))return;e.preventDefault();
-    hold=Date.now()+15000;if(b.dataset.p4i!=null){show(+b.dataset.p4i);return;}
+    if(b.dataset.p4i!=null){show(+b.dataset.p4i);return;}
     const a=b.dataset.p4a;show(a==='n'?(k+1)%C.length:(k-1+C.length)%C.length);});
-  show(0);const tm=setInterval(()=>{if(!document.body.contains(box)){clearInterval(tm);return;}if(Date.now()>hold)show((k+1)%C.length);},7000);});}
+  show(0);});}
 '''
 
 def block(key, svgtxt, title='كيف تمشي الكهرباء؟', tag='<span class="b2">محاكاة</span>'):
-    return (f'<div class="p4" data-p4="{key}"><div class="p4t">{tag}<b>{title}</b></div>{svgtxt}'
+    return (f'<div class="p4" data-pp254="{key}"><div class="p4t">{tag}<b>{title}</b></div>{svgtxt}'
             '<div class="p4c"></div><div class="p4d"></div></div>')
 
 def cfg_js():
