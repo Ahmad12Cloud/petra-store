@@ -80,16 +80,16 @@ def sim_off():
     return svg(330, P, body)
 
 CFG_OFF = [
-    {'f': {'pv': 'on', 'og': 'on', 'ld': 'on', 'ob': 'on rev', 'bt': 'on rev'}, 'sky': 'sun', 'dim': {'gen': .6}, 'bd': {'gen': ['مطفأ', '#c62828']}, 'lvl': [40, 70],
+    {'f': {'pv': 'on', 'og': 'on', 'ld': 'on', 'ob': 'on rev', 'bt': 'on rev'}, 'sky': 'sun', 'dim': {'gen': .6}, 'bd': {'gen': ['مطفأ', '#c62828'], 'bat': ['تُشحن', '#2e7d32']}, 'lvl': [40, 80],
      'cap': '☀️ النهار — الشمس قوية', 'sub': 'الألواح تغذّي الأحمال عبر إنفرتر On-Grid، والفائض يشحن البطاريات عبر نظام Off-Grid. المولد مطفأ.'},
-    {'f': {'pv': 'on slow', 'og': 'on slow', 'ld': 'on', 'ob': 'on', 'bt': 'on'}, 'sky': 'cloud', 'dim': {'gen': .6}, 'bd': {'gen': ['مطفأ', '#c62828'], 'off': ['يستلم الحمل', '#e08a00']}, 'lvl': [70, 60],
-     'cap': '⛅ غيوم — يتدخّل نظام Off-Grid ويستلم الحمل', 'sub': 'عندما ينخفض إنتاج الألواح، يسحب نظام Off-Grid الطاقة من البطاريات فوراً ويكمّل حاجة الأحمال، دون انقطاع ودون تشغيل المولد.'},
-    {'f': {'ld': 'on', 'ob': 'on', 'bt': 'on'}, 'sky': 'moon', 'dim': {'gen': .6}, 'bd': {'gen': ['مطفأ', '#c62828'], 'off': ['يستلم الحمل', '#e08a00']}, 'lvl': [60, 25],
-     'cap': '🌙 الليل — البطاريات تغذّي الأحمال', 'sub': 'بعد غياب الشمس، تغذّي البطاريات الأحمال عبر نظام Off-Grid حتى ينخفض شحنها إلى 25%، والمولد ما زال مطفأ.'},
-    {'f': {'ld': 'on', 'ob': 'on', 'gn': 'on', 'bt': 'on rev'}, 'sky': 'moon', 'dim': {'gen': 1}, 'bd': {'gen': ['يعمل', '#2e7d32'], 'bat': ['تُشحن', '#2e7d32']}, 'lvl': [25, 100],
-     'cap': '🔋 البطارية 25% — يشتغل المولد تلقائياً', 'sub': 'يشتغل المولد عبر نظام Off-Grid: يغذّي الأحمال ويشحن البطاريات حتى تمتلئ.'},
-    {'f': {'ld': 'on', 'ob': 'on', 'bt': 'on'}, 'sky': 'moon', 'dim': {'gen': .6}, 'bd': {'gen': ['مطفأ', '#c62828'], 'bat': ['تغذّي', '#e08a00']}, 'lvl': [100, 85],
-     'cap': '✅ البطارية 100% — ينطفئ المولد تلقائياً', 'sub': 'بعد امتلاء البطاريات ينطفئ المولد، وتعود البطاريات لتغذية الأحمال. نِسَب التشغيل والإطفاء قابلة للضبط حسب المشروع.'},
+    {'sky': 'cloud', 'cyc': {'from': 60, 'low': 25, 'high': 100,
+       'dis': {'f': {'pv': 'on slow', 'og': 'on slow', 'ld': 'on', 'ob': 'on', 'bt': 'on'}, 'dim': {'gen': .6}, 'bd': {'gen': ['مطفأ', '#c62828'], 'off': ['يستلم الحمل', '#e08a00'], 'bat': ['تغذّي', '#e08a00']}},
+       'chg': {'f': {'pv': 'on slow', 'og': 'on slow', 'ld': 'on', 'ob': 'on', 'gn': 'on', 'bt': 'on rev'}, 'dim': {'gen': 1}, 'bd': {'gen': ['يعمل', '#2e7d32'], 'bat': ['تُشحن', '#2e7d32']}}},
+     'cap': '⛅ غيوم — يتدخّل نظام Off-Grid ويستلم الحمل', 'sub': 'الألواح ما زالت تنتج وإنفرتر On-Grid يعمل، والبطاريات تكمّل النقص. عند 25% يشتغل المولد تلقائياً ويشحن البطاريات، وعند 100% ينطفئ.'},
+    {'sky': 'moon', 'cyc': {'from': 60, 'low': 25, 'high': 100,
+       'dis': {'f': {'ld': 'on', 'ob': 'on', 'bt': 'on'}, 'dim': {'gen': .6}, 'bd': {'gen': ['مطفأ', '#c62828'], 'off': ['يستلم الحمل', '#e08a00'], 'bat': ['تغذّي', '#e08a00']}},
+       'chg': {'f': {'ld': 'on', 'ob': 'on', 'gn': 'on', 'bt': 'on rev'}, 'dim': {'gen': 1}, 'bd': {'gen': ['يعمل', '#2e7d32'], 'bat': ['تُشحن', '#2e7d32']}}},
+     'cap': '🌙 الليل — المولد يشتغل وينطفئ تلقائياً', 'sub': 'البطاريات تغذّي الأحمال. عند 25% يشتغل المولد: يغذّي الأحمال ويشحن البطاريات، وعند 100% ينطفئ وتعود البطاريات للتغذية. النِّسَب قابلة للضبط حسب المشروع.'},
 ]
 
 # ---------- 01: On-Grid with grid or genset (+ Fuel Saver) ----------
@@ -130,40 +130,53 @@ def sim_hy():
     return svg(330, P, body)
 
 CFG_HY = [
-    {'f': {'pv': 'on', 'ld': 'on', 'bt': 'on rev'}, 'sky': 'sun', 'dim': {'gen': .6}, 'bd': {'gen': ['احتياط', '#78909c'], 'bat': ['تُشحن', '#2e7d32']}, 'lvl': [40, 75],
+    {'f': {'pv': 'on', 'ld': 'on', 'bt': 'on rev'}, 'sky': 'sun', 'dim': {'gen': .6}, 'bd': {'gen': ['احتياط', '#78909c'], 'bat': ['تُشحن', '#2e7d32']}, 'lvl': [40, 80],
      'cap': '☀️ النهار — الشمس تغذّي وتشحن', 'sub': 'الإنفرتر الهجين يغذّي الأحمال من الألواح، ويخزّن الفائض في البطاريات بدل هدره.'},
-    {'f': {'pv': 'on slow', 'ld': 'on', 'bt': 'on'}, 'sky': 'cloud', 'dim': {'gen': .6}, 'bd': {'gen': ['احتياط', '#78909c'], 'bat': ['تدعم الحمل', '#e08a00']}, 'lvl': [75, 60],
-     'cap': '⛅ غيوم — البطاريات تتدخّل وتدعم الحمل', 'sub': 'عندما ينخفض إنتاج الألواح، تكمّل البطاريات النقص فوراً دون أن يشعر المستخدم بأي تغيير.'},
-    {'f': {'ld': 'on', 'bt': 'on'}, 'sky': 'moon', 'dim': {'gen': .6}, 'bd': {'gen': ['احتياط', '#78909c'], 'bat': ['تغذّي', '#e08a00']}, 'lvl': [60, 25],
-     'cap': '🌙 الليل — البطاريات تغذّي الأحمال', 'sub': 'تغذّي البطاريات الأحمال المخصّصة حتى ينخفض شحنها إلى 25%، ضمن سعتها وإعدادات النظام.'},
-    {'f': {'ld': 'on', 'gr': 'on', 'bt': 'on rev'}, 'sky': 'moon', 'dim': {'gen': 1}, 'bd': {'gen': ['يعمل', '#2e7d32'], 'bat': ['تُشحن', '#2e7d32']}, 'lvl': [25, 100],
-     'cap': '🔋 البطارية 25% — يشتغل المولد أو الشبكة', 'sub': 'ينتقل النظام تلقائياً إلى المولد أو الشبكة: يغذّي الأحمال ويشحن البطاريات حتى تمتلئ.'},
-    {'f': {'ld': 'on', 'bt': 'on'}, 'sky': 'moon', 'dim': {'gen': .6}, 'bd': {'gen': ['احتياط', '#78909c'], 'bat': ['تغذّي', '#e08a00']}, 'lvl': [100, 85],
-     'cap': '✅ البطارية 100% — ينطفئ المولد تلقائياً', 'sub': 'بعد امتلاء البطاريات يتوقف المولد أو يُفصل عن الشبكة، وتعود البطاريات لتغذية الأحمال. نِسَب التشغيل والإطفاء قابلة للضبط حسب المشروع.'},
+    {'sky': 'cloud', 'cyc': {'from': 60, 'low': 25, 'high': 100,
+       'dis': {'f': {'pv': 'on slow', 'ld': 'on', 'bt': 'on'}, 'dim': {'gen': .6}, 'bd': {'gen': ['احتياط', '#78909c'], 'bat': ['تدعم الحمل', '#e08a00']}},
+       'chg': {'f': {'pv': 'on slow', 'ld': 'on', 'gr': 'on', 'bt': 'on rev'}, 'dim': {'gen': 1}, 'bd': {'gen': ['يعمل', '#2e7d32'], 'bat': ['تُشحن', '#2e7d32']}}},
+     'cap': '⛅ غيوم — البطاريات تتدخّل وتدعم الحمل', 'sub': 'الألواح تنتج أقل والبطاريات تكمّل النقص. عند 25% يشتغل المولد أو الشبكة تلقائياً ويشحن البطاريات، وعند 100% يتوقف.'},
+    {'sky': 'moon', 'cyc': {'from': 60, 'low': 25, 'high': 100,
+       'dis': {'f': {'ld': 'on', 'bt': 'on'}, 'dim': {'gen': .6}, 'bd': {'gen': ['احتياط', '#78909c'], 'bat': ['تغذّي', '#e08a00']}},
+       'chg': {'f': {'ld': 'on', 'gr': 'on', 'bt': 'on rev'}, 'dim': {'gen': 1}, 'bd': {'gen': ['يعمل', '#2e7d32'], 'bat': ['تُشحن', '#2e7d32']}}},
+     'cap': '🌙 الليل — تشغيل وإطفاء تلقائي', 'sub': 'البطاريات تغذّي الأحمال. عند 25% يشتغل المولد أو الشبكة: يغذّي ويشحن، وعند 100% يتوقف وتعود البطاريات للتغذية. النِّسَب قابلة للضبط حسب المشروع.'},
 ]
 
-ENGINE = r'''function pp254Run(root){if(!root)return;root.querySelectorAll('[data-pp254]').forEach(box=>{const C=(typeof PP254==='object'&&PP254[box.dataset.pp254])||null;if(!C)return;let k=0;
-  const all=s=>box.querySelectorAll(s);
-  const ctrl=()=>{box.querySelector('.p4d').innerHTML='<button type="button" data-p4a="p" aria-label="السابق"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+C.map((_,j)=>'<button type="button" class="dt'+(j===k?' a':'')+'" data-p4i="'+j+'" aria-label="المرحلة '+(j+1)+'"><i></i></button>').join('')+'<button type="button" data-p4a="n" aria-label="التالي"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';};
-  const show=i=>{k=i;const p=C[i];box.className='p4 k'+(i%4);
-    all('.p4f').forEach(e=>{const c=p.f[e.dataset.k];e.setAttribute('class','p4f'+(e.classList.contains('g')?' g':'')+(c?' '+c:''));});
-    all('[data-sky]').forEach(e=>e.style.opacity=e.dataset.sky===p.sky?1:0);
+ENGINE = r'''function pp254Run(root){if(!root)return;root.querySelectorAll('[data-pp254]').forEach(box=>{const C=(typeof PP254==='object'&&PP254[box.dataset.pp254])||null;if(!C)return;let k=0,tok=0;
+  const all=s=>box.querySelectorAll(s),iso=v=>'⁦'+Math.round(v)+'%⁩',alive=t=>t===tok&&document.body.contains(box);
+  const lv=box.querySelector('[data-lvl]'),pc=box.querySelector('[data-pct]'),st=box.querySelector('.p4s');
+  const setLvl=v=>{if(lv)lv.setAttribute('width',(v/100*58).toFixed(1));if(pc)pc.textContent=Math.round(v)+'%';};
+  const apply=p=>{all('.p4f').forEach(e=>{const c=(p.f||{})[e.dataset.k];e.setAttribute('class','p4f'+(e.classList.contains('g')?' g':'')+(c?' '+c:''));});
     all('[data-dim]').forEach(e=>e.style.opacity=(p.dim&&p.dim[e.dataset.dim]!=null)?p.dim[e.dataset.dim]:1);
     all('[data-bd]').forEach(e=>{const v=p.bd&&p.bd[e.dataset.bd];e.style.opacity=v?1:0;if(v){e.querySelector('text').textContent=v[0];e.querySelector('rect').setAttribute('fill',v[1]);}});
-    all('[data-gauge]').forEach(e=>e.setAttribute('width',(Math.max(.02,p.g||0)*90).toFixed(1)));
+    all('[data-gauge]').forEach(e=>e.setAttribute('width',(Math.max(.02,p.g||0)*90).toFixed(1)));};
+  const say=(t,c)=>{if(!st)return;st.textContent=t;st.className='p4s '+c;};
+  const ctrl=()=>{box.querySelector('.p4d').innerHTML='<button type="button" data-p4a="p" aria-label="السابق">R</button>'.replace('R',PP254R)+C.map((_,j)=>'<button type="button" class="dt'+(j===k?' a':'')+'" data-p4i="'+j+'" aria-label="المرحلة '+(j+1)+'"><i></i></button>').join('')+'<button type="button" data-p4a="n" aria-label="التالي">L</button>'.replace('L',PP254L);};
+  const cyc=(c,t)=>{let v=c.from,m='dis';apply(c.dis);setLvl(v);
+    const step=()=>{if(!alive(t))return;
+      if(m==='dis'){v-=1;setLvl(v);if(v<=c.low){m='chg';apply(c.chg);say('⚡ البطارية '+iso(c.low)+' — يشتغل المولد تلقائياً','ev');setTimeout(step,1400);return;}say('🔋 '+iso(v)+' ↓ البطاريات تغذّي الأحمال','dn');setTimeout(step,80);}
+      else{v+=1;setLvl(v);if(v>=c.high){m='dis';apply(c.dis);say('✅ البطارية '+iso(c.high)+' — ينطفئ المولد تلقائياً','ev');setTimeout(step,1600);return;}say('🔌 '+iso(v)+' ↑ المولد يشحن البطاريات','up');setTimeout(step,45);}};
+    say('🔋 '+iso(v)+' ↓ البطاريات تغذّي الأحمال','dn');setTimeout(step,600);};
+  const show=i=>{k=i;const t=++tok,p=C[i];box.className='p4 k'+(i%4);
+    all('[data-sky]').forEach(e=>e.style.opacity=e.dataset.sky===p.sky?1:0);
     box.querySelector('.p4c').innerHTML=esc(p.cap)+'<small>'+esc(p.sub)+'</small>';ctrl();
-    if(p.lvl){const a=p.lvl[0],b=p.lvl[1],t0=performance.now(),lv=box.querySelector('[data-lvl]'),pc=box.querySelector('[data-pct]');(function an(t){const q=Math.min(1,(t-t0)/3500),v=a+(b-a)*q;if(lv)lv.setAttribute('width',(v/100*58).toFixed(1));if(pc)pc.textContent=Math.round(v)+'%';if(q<1&&document.body.contains(box))requestAnimationFrame(an);})(t0);}};
+    if(st)st.style.display=p.cyc?'':'none';
+    if(p.cyc){cyc(p.cyc,t);return;}
+    apply(p);if(p.lvl){const a=p.lvl[0],b=p.lvl[1],t0=performance.now();(function an(n){if(!alive(t))return;const q=Math.min(1,(n-t0)/3500);setLvl(a+(b-a)*q);if(q<1)requestAnimationFrame(an);})(t0);}};
   box.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p4a],[data-p4i]');if(!b||!box.contains(b))return;e.preventDefault();
     if(b.dataset.p4i!=null){show(+b.dataset.p4i);return;}
-    const a=b.dataset.p4a;show(a==='n'?(k+1)%C.length:(k-1+C.length)%C.length);});
+    show(b.dataset.p4a==='n'?(k+1)%C.length:(k-1+C.length)%C.length);});
   show(0);});}
 '''
 
 def block(key, svgtxt, title='كيف تمشي الكهرباء؟', tag='<span class="b2">محاكاة</span>'):
     return (f'<div class="p4" data-pp254="{key}"><div class="p4t">{tag}<b>{title}</b></div>{svgtxt}'
-            '<div class="p4c"></div><div class="p4d"></div></div>')
+            '<div class="p4s" style="display:none"></div><div class="p4c"></div><div class="p4d"></div></div>')
+
+ARR_R = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ARR_L = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 def cfg_js():
     import re
     fix=lambda o: re.sub(r'(\d+%)','\u2066\\1\u2069',re.sub(r'(?<=[A-Za-z])-(?=[A-Za-z])','\u2011',o)) if isinstance(o,str) else ([fix(x) for x in o] if isinstance(o,list) else ({k:fix(v) for k,v in o.items()} if isinstance(o,dict) else o))
-    return 'const PP254=' + json.dumps(fix({'on': CFG_ON, 'off': CFG_OFF, 'hy': CFG_HY}), ensure_ascii=False) + ';\n'
+    return 'const PP254=' + json.dumps(fix({'on': CFG_ON, 'off': CFG_OFF, 'hy': CFG_HY}), ensure_ascii=False) + ';const PP254R='+json.dumps(ARR_R)+',PP254L='+json.dumps(ARR_L)+';\n'
