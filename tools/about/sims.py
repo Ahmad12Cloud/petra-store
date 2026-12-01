@@ -240,6 +240,25 @@ def panel3d(x, y, w=44, h=56, label='FUEL SAVER'):
             f'<circle cx="{w/2}" cy="41" r="5.5" fill="none" stroke="#b08a4a" stroke-width="1.4"/><text x="{w/2}" y="43.2" text-anchor="middle" font-size="5.5" font-weight="800" fill="#b08a4a" font-family="Arial">PE</text>'
             f'<rect x="{w/2-3}" y="{h-7}" width="6" height="4" fill="#8d6e3a" opacity=".7"/></g>')
 
+
+def panels3d(x, y, label='ألواح شمسية', gid='pp262pg'):
+    """mono PV array like the owner's real roofs: two tilted rows, silver frames, half-cut cell grid, soft glare"""
+    def mod(mx, my, w, h):
+        cols = ''.join(f'<line x1="{mx+w*i/6:.1f}" y1="{my}" x2="{mx+w*i/6:.1f}" y2="{my+h}"/>' for i in range(1, 6))
+        rows = ''.join(f'<line x1="{mx}" y1="{my+h*j/4:.1f}" x2="{mx+w}" y2="{my+h*j/4:.1f}"/>' for j in (1, 3))
+        return (f'<rect x="{mx}" y="{my}" width="{w}" height="{h}" fill="#34406a"/>'
+                f'<g stroke="#8fa3c8" stroke-width=".35" opacity=".8">{cols}{rows}</g>'
+                f'<line x1="{mx}" y1="{my+h/2}" x2="{mx+w}" y2="{my+h/2}" stroke="#c9d4e6" stroke-width=".7"/>'
+                f'<rect x="{mx}" y="{my}" width="{w}" height="{h}" fill="url(#{gid})"/>'
+                f'<rect x="{mx}" y="{my}" width="{w}" height="{h}" fill="none" stroke="#dfe5ec" stroke-width="1.1"/>')
+    return (f'<g transform="translate({x},{y})"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1">'
+            '<stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs>'
+            '<g transform="skewX(-18)">' + mod(12, 0, 38, 18) + mod(52, 0, 38, 18) + '</g>'
+            '<path d="M6 19.5 H88" stroke="#7d8794" stroke-width="1.4"/>'
+            '<g transform="skewX(-18)">' + mod(14, 22, 40, 19) + mod(56, 22, 40, 19) + '</g>'
+            '<path d="M7 42 H92" stroke="#7d8794" stroke-width="1.6"/><g stroke="#9aa3ad" stroke-width="1.4"><line x1="22" y1="42" x2="22" y2="49"/><line x1="76" y1="42" x2="76" y2="49"/></g>'
+            + (f'<text x="46" y="62" text-anchor="middle" font-size="10" font-weight="800" fill="#1a1a1a">{label}</text>' if label else '') + '</g>')
+
 def sync_lbl(x, y):
     return (f'<text x="{x}" y="{y}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#455a64">دمج المولدات بالتزامن</text>'
             f'<text x="{x}" y="{y+9}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#455a64" font-family="Arial" direction="ltr">Synchronization</text>')
