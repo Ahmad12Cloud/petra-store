@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V251">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V252">
 <style>
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
 :root{--navy:#14213d;--navy2:#1d3150;--gold:#c9a14a;--goldsoft:#fcf3de;--paper:#f8f7f3;--line:#e3dfd7;--ink:#1a2b44;--mute:#667487;--warn:#a43c36;--white:#fff;--green:#136c48}
@@ -1466,7 +1466,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V251';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V252';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -9457,7 +9457,7 @@ function pp249Draw(){let o=document.getElementById('pp249');if(!o){o=document.cr
     <div class="st"><i>2</i><div><b>ندرس الأحمال والموقع</b><span>الاستهلاك وطبيعة الموقع وطريقة التشغيل</span></div></div>
     <div class="st"><i>3</i><div><b>نختار الحل والمعدات</b><span>الأنسب لك، لا الأغلى ولا الأرخص</span></div></div></div>
    <div class="sec" style="padding-top:0"><h2>خدماتنا</h2><div class="sv">
-    <div><em>☀️</em>طاقة شمسية On-Grid · Off-Grid · هجين</div><div><em>⛽</em>Fuel Saver Controller وتحكّم المولدات</div>
+    <div><em>☀️</em>طاقة شمسية On-Grid · Off-Grid · هجين</div><div class="pp252c" role="button" tabindex="0" data-pp252i="fuel"><em>⛽</em>Fuel Saver Controller وتحكّم المولدات<span class="pp252m">اعرف أكثر <i>‹</i></span></div>
     <div><em>🔁</em>ATS وأنظمة التحويل</div><div><em>🖥️</em>PLC · HMI · SCADA</div>
     <div><em>🛡️</em>الحماية والتوزيع</div><div><em>💻</em>استشارات ودراسات أونلاين</div></div></div>
    ${(vids||own)?`<div class="sec" style="padding-top:0"><h2>مشاريعنا</h2>${vids}${own?(pp249Edit==='new'?pp249EdHtml({url:'',desc:''}):`<button type="button" class="own" data-pp249a="1">➕ أضف رابط مشروع من يوتيوب<small>الصق الرابط واكتب وصفاً قصيراً — يظهر للزبون كصورة الفيديو</small></button>`):''}</div>`:''}
@@ -9491,6 +9491,53 @@ window.addEventListener('click',async e=>{const t=e.target;if(!(t&&t.closest))re
     pp249Edit=null;pp249Draw();await changed();note('✅ انحفظت روابط السوشال');return;}
 },true);
 try{if(location.hash==='#about')setTimeout(()=>{try{pp249Open()}catch(_){}},1200);setTimeout(()=>{try{if(document.getElementById('pp249')&&pp249Edit===null)pp249Draw()}catch(_){}},5000);addEventListener('hashchange',()=>{if(location.hash==='#about'&&!document.getElementById('pp249'))pp249Open();});}catch(_){}
+
+/* ===== V252: «من نحن» — «اعرف أكثر» on a card opens its full explanation in a bottom sheet (only cards that have a text) ===== */
+const PP252_INFO={fuel:{icon:'⛽',t:'نظام التحكم الذكي بتوفير الوقود',en:'FUEL SAVER CONTROLLER',tag:'تقنية متقدمة لدمج الطاقة الشمسية مع المولدات الكهربائية',html:
+'<div class="q">هل تعلم أنه يمكنك تشغيل منشأتك بالطاقة الشمسية والمولد الكهربائي معاً، دون أن يتحمّل المولد كامل الأحمال الكهربائية؟</div>'+
+'<p>في الأنظمة التقليدية، عندما يعمل المولد لتغذية منشأة صناعية أو تجارية، فإنه يتحمّل كامل الأحمال، حتى في الأوقات التي تستطيع فيها الطاقة الشمسية المساهمة في تغطية احتياجات المنشأة.</p>'+
+'<p>هنا تأتي أهمية تقنية Fuel Saver Controller التي نقدّمها في <bdi dir="ltr">PETRA POWER ENERGY</bdi>.</p>'+
+'<h3>كيف تعمل هذه التقنية؟</h3>'+
+'<p>نقوم بدمج إنفرترات طاقة شمسية بنظام On-Grid تدعم التحكم بالقدرة مع المولد الكهربائي، ونضيف نظام Fuel Saver Controller ليكون حلقة التحكم والتنسيق بينهما.</p>'+
+'<p>يقيس نظام التحكم حمل المولد لحظة بلحظة، ويضبط إنتاج الإنفرترات بحيث يبقى المولد عند حدّ أدنى آمن من قدرته (عادةً حوالي <bdi dir="ltr">30%</bdi>، ويُضبط حسب نوع المولد وتوصيات الشركة المصنّعة)، بينما تغطي الطاقة الشمسية بقية الأحمال من الإنتاج المتاح.</p>'+
+'<p>كما يمنع النظام رجوع الطاقة من الإنفرترات إلى المولد <bdi dir="ltr">(Reverse Power)</bdi>، حفاظاً على المولد واستقرار المنظومة.</p>'+
+'<h3>مثال عملي يوضّح الفكرة</h3>'+
+'<div class="ex">لنفترض أن لديك مصنعاً بحمل 350 كيلوواط، ومولداً بقدرة <bdi dir="ltr">500 kVA</bdi> (حوالي 400 كيلوواط)، ومنظومة طاقة شمسية بقدرة كافية. خلال ساعات النهار، وعندما يكون الإنتاج الشمسي كافياً:'+
+'<div class="bx"><div class="g"><b dir="ltr">120 kW</b><small>المولد الكهربائي<br>(<bdi dir="ltr">30%</bdi> من قدرة المولد)</small></div><div class="s"><b dir="ltr">230 kW</b><small>الطاقة الشمسية</small></div></div></div>'+
+'<p>وعندما ينخفض الإنتاج الشمسي، كما في الغيوم أو آخر النهار، يتولّى المولد تلقائياً تغطية الفرق دون انقطاع عن الأحمال.</p>'+
+'<h3>إطفاء المولد خلال النهار: دمج نظام Off-Grid</h3>'+
+'<p>إذا كنت ترغب بإطفاء المولد بالكامل خلال النهار، نضيف إلى المنظومة نظام طاقة شمسية من نوع Off-Grid مع بطاريات تخزين <bdi dir="ltr">(Battery Storage)</bdi>، بقدرة تُصمَّم حسب أحمال المنشأة وتيارات إقلاع المحركات.</p>'+
+'<p>يعمل نظام Off-Grid كمصدر رئيسي يُنشئ الشبكة الكهربائية <bdi dir="ltr">(Grid-Forming)</bdi> داخل المنشأة بدلاً من المولد، فتستمر إنفرترات On-Grid بالعمل عليه بشكل طبيعي. وبذلك يصبح تشغيل المنشأة من الطاقة الشمسية خلال النهار، عند توفّر إنتاج شمسي كافٍ، بينما يبقى المولد مطفأً.</p>'+
+'<p>وتُستخدم البطاريات لتثبيت المنظومة وتغطية تقلّبات الإنتاج الشمسي، ويعود المولد للعمل عند الحاجة فقط، كما في الليل أو عند انخفاض الإنتاج الشمسي.</p>'+
+'<h3>ما الذي يحققه لك نظام Fuel Saver Controller؟</h3><ul>'+
+'<li>تقليل استهلاك الديزل من خلال تخفيض الطاقة التي ينتجها المولد (تُحسب نسبة التوفير الفعلية حسب دراسة كل منشأة).</li>'+
+'<li>تخفيف الحمل عن المولد مع الحفاظ على حدّ أدنى آمن لتشغيله.</li>'+
+'<li>إدارة ذكية للطاقة بين المولد والطاقة الشمسية.</li>'+
+'<li>إمكانية دمج عدة مولدات بقدرات مختلفة، مع إيقاف المولدات الزائدة عن الحاجة عند توفّر الطاقة الشمسية، وإبقاء مولد واحد على الأقل كمرجع للشبكة في نظام On-Grid.</li>'+
+'<li>مع إضافة نظام Off-Grid والبطاريات: إطفاء المولد خلال النهار، وتقليل ساعات تشغيله وتكاليف صيانته من زيوت وفلاتر.</li>'+
+'<li>إمكانية التشغيل التلقائي أو التحكم اليدوي بالمولدات حسب تصميم لوحة التحكم.</li></ul>'+
+'<h3>لماذا <bdi dir="ltr">PETRA POWER ENERGY</bdi>؟</h3>'+
+'<p>نحن لا نكتفي بتركيب إنفرترات وألواح شمسية، بل نصمّم وننفّذ أنظمة تحكم متخصصة تربط مصادر الطاقة المختلفة ضمن منظومة واحدة، بعد دراسة الأحمال وقدرات المولدات وإنتاج الطاقة الشمسية وطريقة التشغيل المناسبة لكل منشأة.</p>'+
+'<div class="q">لا تجعل مولدك يتحمّل كامل استهلاك منشأتك، عندما تستطيع الاستفادة من الطاقة الشمسية لتشارك في تغذية أحمالك وتخفيف تكاليف التشغيل.</div>'+
+'<div class="end"><b dir="ltr">PETRA POWER ENERGY</b><span>حلول هندسية متقدمة لإدارة الطاقة وتوفير الوقود.</span></div>'}};
+(function(){const st=document.createElement('style');st.textContent=
+'#pp249 .pp252c{cursor:pointer;position:relative;display:flex;flex-direction:column}#pp249 .pp252m{margin-top:6px;align-self:flex-end;font-size:12px;font-weight:800;color:#c98a00;display:flex;align-items:center;gap:3px}#pp249 .pp252m i{font-style:normal;font-size:16px;line-height:1}'+
+'#pp252{position:fixed;inset:0;z-index:2147482600;direction:rtl;font-family:inherit;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}'+
+'#pp252 .sh{width:100%;max-width:640px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px 22px;-webkit-overflow-scrolling:touch;animation:pp252u .22s ease-out}@keyframes pp252u{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}'+
+'#pp252 .gr{width:44px;height:5px;background:#ddd;border-radius:3px;margin:0 auto 10px}#pp252 .hd{display:flex;align-items:flex-start;gap:10px}#pp252 .hd em{font-style:normal;font-size:34px;line-height:1}'+
+'#pp252 .hd .t{font-size:18px;font-weight:800;line-height:1.35}#pp252 .hd .t span{display:block;font-size:13px;color:#b07d00;letter-spacing:.3px}#pp252 .hd button{margin-inline-start:auto;flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #c9a24a;background:none;color:#c9a24a;font-size:15px;font-weight:700;cursor:pointer}'+
+'#pp252 .tg{font-size:13px;color:#7a6a55;font-weight:700;margin:6px 0 10px}#pp252 p{font-size:14.5px;line-height:1.9;color:#333;margin:0 0 10px}#pp252 h3{font-size:16px;margin:16px 0 8px;display:flex;align-items:center;gap:7px}#pp252 h3:before{content:"";width:4px;height:17px;background:#f2a516;border-radius:2px;flex:none}'+
+'#pp252 .q{background:#faf5ea;border-inline-start:4px solid #f2a516;border-radius:10px;padding:9px 11px;font-weight:700;font-size:14.5px;line-height:1.8;margin:4px 0 10px}'+
+'#pp252 .ex{background:#111;color:#eee;border-radius:14px;padding:12px;font-size:14px;line-height:1.8;margin:4px 0 10px}#pp252 .ex .bx{display:flex;gap:8px;margin-top:9px}#pp252 .ex .bx div{flex:1;border-radius:10px;padding:8px;text-align:center}#pp252 .ex .g{background:#2a2a2a;border:1px solid #444}#pp252 .ex .s{background:#3a2c08;border:1px solid #f2a516}#pp252 .ex b{display:block;font-size:21px;color:#f2b632;line-height:1.25}#pp252 .ex small{font-size:12px;color:#ccc}'+
+'#pp252 ul{list-style:none;margin:0 0 6px;padding:0}#pp252 li{font-size:14.5px;line-height:1.8;color:#333;padding-inline-start:22px;position:relative;margin-bottom:6px}#pp252 li:before{content:"✓";position:absolute;inset-inline-start:0;top:0;color:#d99a00;font-weight:800}'+
+'#pp252 bdi{unicode-bidi:isolate;white-space:nowrap}#pp252 .end{margin-top:14px;text-align:center;border-top:1px solid #eee;padding-top:12px}#pp252 .end b{display:block;font-size:15px;letter-spacing:.5px}#pp252 .end span{font-size:13px;color:#7a6a55}';
+document.head.appendChild(st);})();
+function pp252Open(k){const d=PP252_INFO[k];if(!d)return;document.getElementById('pp252')?.remove();const w=document.createElement('div');w.id='pp252';
+  w.innerHTML=`<div class="sh" role="dialog" aria-modal="true"><div class="gr"></div><div class="hd"><em>${d.icon}</em><div class="t">${esc(d.t)}<span dir="ltr">${esc(d.en)}</span></div><button type="button" data-pp252x="1" aria-label="إغلاق">✕</button></div><div class="tg">${esc(d.tag)}</div>${d.html}</div>`;document.body.appendChild(w);}
+window.addEventListener('click',e=>{const t=e.target;if(!(t&&t.closest))return;const w=document.getElementById('pp252');
+  if(w&&w.contains(t)){if(t===w||t.closest('[data-pp252x]')){e.preventDefault();e.stopImmediatePropagation();w.remove();}return;}
+  const c=t.closest('#pp249 [data-pp252i]');if(c){e.preventDefault();pp252Open(c.dataset.pp252i);}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('pp252')){e.stopImmediatePropagation();document.getElementById('pp252').remove();}if(e.key==='Enter'){const c=document.activeElement;if(c&&c.matches&&c.matches('#pp249 [data-pp252i]'))pp252Open(c.dataset.pp252i);}});
 
 /* ===== V250: owner panel «واجهة الصفحة الرئيسية» — text, colour, size and slider photos for the Google home page (built by tools/build.py) ===== */
 const PP250_DEF={title:'Petra Power Energy',line2:'معدات كهربائية وطاقة شمسية',desc:'قواطع، كونتاكتورات، ATS، حمايات وأجهزة قياس — أسعار واضحة وطلب مباشر عبر واتساب.',btn:'🛒 تصفّح المتجر',color:'#1b1b1b',size:'s',slides:[{img:'/img/home-1.webp',alt:'شعار Petra Power Energy – طاقة شمسية ومعدات كهربائية'}]};
