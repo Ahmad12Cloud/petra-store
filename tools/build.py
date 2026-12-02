@@ -586,7 +586,7 @@ def build_home(rows, contact_list):
     slides = hc["slides"]
     slider = ""
     if slides:
-        imgs = "".join('<a href="%s" tabindex="-1"><img src="%s" alt="%s" width="1200" height="600"%s></a>' % (html.escape(STORE), 
+        imgs = "".join('<a href="%s" tabindex="-1"><img src="%s" alt="%s" width="1200" height="600"%s></a>' % (html.escape(STORE + ("#about" if x["img"].endswith("/home-1.webp") else "")), 
             html.escape(x["img"]), html.escape(x["alt"] or BRAND),
             ' fetchpriority="high"' if i == 0 else ' loading="lazy"') for i, x in enumerate(slides))
         dots = "".join('<i></i>' for _ in slides) if len(slides) > 1 else ""
