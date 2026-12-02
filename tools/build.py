@@ -128,7 +128,7 @@ def groups():
 HOME_DEFAULT = {"title": "Petra Power Energy", "line2": "معدات كهربائية وطاقة شمسية",
                 "desc": "قواطع، كونتاكتورات، ATS، حمايات وأجهزة قياس — أسعار واضحة وطلب مباشر عبر واتساب.",
                 "btn": "🛒 تصفّح المتجر", "color": "#1b1b1b", "size": "s",
-                "slides": [{"img": "/img/home-1.webp", "alt": "شعار Petra Power Energy – طاقة شمسية ومعدات كهربائية"}]}
+                "slides": [{"img": "/img/home-1.webp", "alt": "من نحن – لا نبيعك مجرد جهاز… نساعدك على بناء نظام يعمل بكفاءة ويحمي استثمارك – Petra Power Energy"}]}
 
 
 def home_cfg():
