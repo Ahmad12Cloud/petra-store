@@ -369,7 +369,7 @@ FUEL_CARD = ('<div class="pp252c pp256h" role="button" tabindex="0" data-pp252i=
     + '<g transform="translate(92,52) scale(.85)">' + inv3d(0, 0, '') + '</g>'
     + '<path d="M90 84 H82" stroke="#f2a516" stroke-width="1.2" stroke-dasharray="2 2"/></g>'
     + '<path d="M0 134 H200" stroke="#f2a516" stroke-width="1.2" stroke-dasharray="1.5 5" opacity=".8"/></svg>'
-    '<span class="pp256l">● محاكاة حيّة</span><span class="pp256in"><span class="pp256ti">Fuel Saver</span>'
+    '<span class="pp256l"><svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true" style="vertical-align:-1px;margin-inline-end:4px"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg>شرح تفاعلي</span><span class="pp256in"><span class="pp256ti">Fuel Saver</span>'
     '<span class="pp253t">تحكّم ذكي بالمولدات</span><span class="pp256k">مولداتك شغّالة على كامل الحمل؟</span>'
     '<span class="pp256p"><i>▶</i>شاهد كيف يعمل</span></span></div>')
 
