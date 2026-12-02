@@ -313,7 +313,7 @@ PAGE = """<!doctype html>
 <script type="application/ld+json">{ld}</script>
 <style>{css}</style>
 </head><body>
-<header class="top"><a class="brand" href="{store}" aria-label="{brand}"><img src="/pe-logo.webp" alt="{brand}" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="{store}">🛒 كل المنتجات</a></header>
+<header class="top"><a class="brand" href="{store}" aria-label="{brand}"><img src="/pe-logo.webp?v=2" alt="{brand}" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="{store}">🛒 كل المنتجات</a></header>
 <main class="wrap"><div class="note" id="was" hidden></div><script>(function(){{var m=/[?&]was=([A-Za-z0-9_-]{{2,40}})/.exec(location.search);if(m){{var e=document.getElementById("was");e.textContent="ℹ️ المنتج "+m[1]+" توقّف، وهيدا البديل:";e.hidden=false;}}}})()</script><article class="card">
 <img class="hero" src="{img}" alt="{title_attr}" width="800" height="800">
 <div class="in">
@@ -641,7 +641,7 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
 <script type="application/ld+json">{ld}</script>
 <style>{font}{css}</style>
 </head><body>
-<header class="top"><a class="brand" href="/" aria-label="{brand}"><img src="/pe-logo.webp" alt="{brand}" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="{store}">🛒 كل المنتجات</a></header>
+<header class="top"><a class="brand" href="/" aria-label="{brand}"><img src="/pe-logo.webp?v=2" alt="{brand}" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="{store}">🛒 كل المنتجات</a></header>
 {slider}{herotext}
 <main class="wrap">
 <h2>الأقسام</h2><div class="cats">{cats}</div>
@@ -738,7 +738,7 @@ def archived_page(code, a, by_cat, active_by_id, contact_list):
         html.escape(img), html.escape(name), html.escape(name), codes_html(code, None), "".join(wa), html.escape(STORE))
     return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s | %s</title><meta name="robots" content="noindex,follow"><link rel="icon" href="/icon-192.png"><style>%s</style></head><body>'
-            '<header class="top"><a class="brand" href="%s" aria-label="%s"><img src="/pe-logo.webp" alt="%s" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="%s">كل المنتجات</a></header>'
+            '<header class="top"><a class="brand" href="%s" aria-label="%s"><img src="/pe-logo.webp?v=2" alt="%s" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="%s">كل المنتجات</a></header>'
             '<main class="wrap"><article class="card">%s</article>%s</main><footer>%s · بيروت – لبنان · دمشق – سوريا</footer></body></html>') % (
         html.escape(name), BRAND, CSS, STORE, BRAND, BRAND, STORE, body, related, BRAND)
 
