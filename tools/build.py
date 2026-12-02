@@ -17,6 +17,7 @@ SITE = "https://petrapowerstore.com"
 BRAND = "Petra Power Energy"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOGO = SITE + "/icon-512.png"
+OG_IMG = SITE + "/img/og-petra-power.jpg"  # share-preview image (owner chose his official logo scene, Dec 2026)
 DEFAULT_CONTACTS = [{"name": "فرع لبنان", "phone": "+961 76 685 783", "where": {"elec": True}},
                     {"name": "فرع سوريا", "phone": "+963 957 320 372", "where": {"elec": True}}]
 
@@ -342,7 +343,7 @@ def build_page(p, by_cat, contact_list):
     desc = clean(p.get("description_ar") or "", 180) or BRAND
     imgs = imgs_of(p)
     hero = imgs[0] if imgs else LOGO
-    og = thumb_or_full(hero) if imgs else LOGO
+    og = thumb_or_full(hero) if imgs else OG_IMG
     lo = money(p.get("price"))
     hi = money(p.get("priceMax"))
     if lo and hi and hi != lo:
@@ -627,7 +628,7 @@ def build_home(rows, contact_list):
 <meta property="og:site_name" content="{brand}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{logo}">
+<meta property="og:image" content="{ogimg}">
 <meta property="og:url" content="{site}/">
 <link rel="canonical" href="{site}/">
 <link rel="icon" href="/icon-192.png">
@@ -654,7 +655,7 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
 </main>
 <footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}" dir="ltr">{lb}</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}" dir="ltr">{sy}</a></div></div><a href="{store}">petrapowerstore.com</a></footer>
 </body></html>
-""".format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, logo=LOGO, site=SITE, store=html.escape(STORE),
+""".format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, logo=LOGO, ogimg=OG_IMG, site=SITE, store=html.escape(STORE),
            ld=ldj, font=FONT_CSS, css=HOME_CSS, wa="".join(wa), cats=cat_html, secs="".join(secs),
            newsec=('<h2>وصل حديثاً</h2><div class="pr">%s</div>' % new_html) if new_html else "",
            slider=slider, herotext=herotext,
