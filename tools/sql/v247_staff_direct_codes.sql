@@ -1,4 +1,4 @@
--- V247 (pending — run once in Supabase → SQL Editor): staff-added products must not reuse a deleted store code.
+-- V247 (APPLIED 6 Dec 2026 by Claude): staff-added products must not reuse a deleted store code.
 -- Adds the codes kept in store_settings.data.pp247Gone to the «highest code + 1» calculation of staff_direct().
 -- Safe: changes no product; only rewrites that one line of the function.
 do $$
