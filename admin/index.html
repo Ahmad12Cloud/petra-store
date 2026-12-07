@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V278">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V279">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1467,7 +1467,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V278';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V279';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -9761,6 +9761,42 @@ new MutationObserver(()=>{try{const f=document.getElementById('product-form');if
       L[i]=[ins[0].value.trim()||'✅',ti.replace(/\|/g,' '),ins[2].value.trim().replace(/\|/g,' ')].join('|');commit(ta,L);}
   },true);
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('.pp230 .add')){e.preventDefault();const b=e.target.closest('.add').querySelector('button');b&&b.click();}});
+})();
+</script>
+<script>
+/* ===== V279: product page photos — swipe, arrows, dots and «1 من N» counter (Amazon/Noon style); thumbnails stay as they are ===== */
+(function(){
+  const st=document.createElement('style');
+  st.textContent=`.pp279-wrap{position:relative}
+.pp279-arr{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#ffffffd9;box-shadow:0 1px 6px #0003;color:#333;font:700 22px/34px Arial,sans-serif;padding:0;cursor:pointer;z-index:2}
+.pp279-arr.prev{inset-inline-start:8px}.pp279-arr.next{inset-inline-end:8px}
+.pp279-nav{display:flex;justify-content:center;align-items:center;gap:7px;margin:8px 0}
+.pp279-nav i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cfcfd5;transition:width .2s}
+.pp279-nav i.on{background:#c9971f;width:20px;border-radius:5px}
+.pp279-cnt{background:#16161a;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:12px;margin-inline-start:8px}
+.thumbs .thumb.pp279-on{outline:3px solid #c9971f;outline-offset:-3px}`;
+  document.head.appendChild(st);
+  const tr=(ar,en)=>{try{return typeof T==='function'?T(ar,en):ar}catch(_){return ar}};
+  function setup(ph){
+    ph.dataset.pp279='1';
+    const th=ph.parentElement&&ph.parentElement.querySelector('.thumbs');if(!th)return;
+    const btns=[...th.querySelectorAll('.thumb[data-index]')];const n=btns.length;if(n<2)return;
+    const wrap=document.createElement('div');wrap.className='pp279-wrap';ph.parentNode.insertBefore(wrap,ph);wrap.appendChild(ph);
+    wrap.insertAdjacentHTML('beforeend',`<button type="button" class="pp279-arr prev" aria-label="${tr('السابق','Previous')}">›</button><button type="button" class="pp279-arr next" aria-label="${tr('التالي','Next')}">‹</button>`);
+    const nav=document.createElement('div');nav.className='pp279-nav';nav.innerHTML=btns.map(()=>'<i></i>').join('')+'<b class="pp279-cnt"></b>';wrap.after(nav);
+    let cur=0;
+    const rtl=()=>getComputedStyle(ph).direction==='rtl';
+    const paint=()=>{wrap.querySelector('.prev').textContent=rtl()?'›':'‹';wrap.querySelector('.next').textContent=rtl()?'‹':'›';nav.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===cur));nav.querySelector('.pp279-cnt').textContent=tr(`${cur+1} من ${n}`,`${cur+1} / ${n}`);btns.forEach((b,k)=>b.classList.toggle('pp279-on',k===cur));};
+    const go=k=>{cur=((k%n)+n)%n;btns[cur].click();paint();};
+    btns.forEach((b,k)=>b.addEventListener('click',()=>{cur=k;paint();}));
+    wrap.querySelector('.prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(cur-1);});
+    wrap.querySelector('.next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(cur+1);});
+    let x0=null,y0=null;
+    ph.addEventListener('touchstart',e=>{if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}},{passive:true});
+    ph.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(cur+((dx<0)!==rtl()?1:-1));},{passive:true});
+    paint();
+  }
+  new MutationObserver(()=>{document.querySelectorAll('#detail-photo:not([data-pp279])').forEach(ph=>{try{setup(ph)}catch(err){console.error(err)}});}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
