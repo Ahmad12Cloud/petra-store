@@ -68,7 +68,7 @@
       let r=null;try{r=await anonRpc('pp_place_order',{p_branch:branch,p_lines:lines,p_note:note||'',p_name:c.name,p_company:c.company||'',p_phone:c.phone,p_offers:!!c.offers},5000)}catch(_){}
       let msg;
       if(r&&r.no){
-        msg=`*Petra Power Energy* · ${T('طلب جديد','New order')}\n${r.no} · $${m2(r.total)}${note?'\n'+T('ملاحظة','Note')+': '+note:''}${r.code?'\npetrapowerstore.com/i/?'+r.code:''}`;
+        msg=`🧾 ${T('طلب فاتورة جديد — يرجى المراجعة','New invoice request — please review')}\n${T('الزبون','Customer')}: ${c.name}${c.company?'\n'+T('الشركة','Company')+': '+c.company:''}\n${T('الهاتف','Phone')}: ${c.phone}\n${T('رقم الطلب','Order No.')}: ${r.no}\n${T('القيمة','Total')}: $${m2(r.total)}${note?'\n'+T('ملاحظة','Note')+': '+note:''}${r.code?'\nhttps://petrapowerstore.com/i/?'+r.code:''}`;
       }else{msg=text+'\n\n'+T('الاسم','Name')+': '+c.name+(c.company?' — '+c.company:'')+'\n'+T('الموبايل','Mobile')+': '+c.phone;}
       waOpen(w,phone,msg);
     }
@@ -278,7 +278,7 @@ ${v.status==='sent'?`<div class="mu" style="margin-top:8px;text-align:center">ب
     if(!c.phone){note('الزبون ما عنده رقم واتساب — عدّل الزبون وزيد رقمه');return;}
     const w=window.open('about:blank','_blank');
     try{await saveCur();const n=await rpc('pp_invoice_send',{p_id:v.id});v.number=n;v.status='sent';
-      const txt=`*Petra Power Energy*\n${v.kind==='quote'?'عرض سعر':'فاتورة'}${resend?' (معدّلة)':''} ${n} · $${m2(sum(v.items))}\npetrapowerstore.com/i/?${v.code}`;
+      const txt=`مرحباً ${c.name}،\n${v.kind==='quote'?'عرض السعر':'فاتورتكم'}${resend?' المعدّلة':''} من Petra Power Energy\n${v.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: ${n} · القيمة: $${m2(sum(v.items))}\nhttps://petrapowerstore.com/i/?${v.code}`;
       waOpen(w,c.phone,txt);note('انبعتت ✓');await load();S.tab='inv';home();}
     catch(err){try{w&&w.close()}catch(_){}note('ما انبعتت: '+err.message);}
   }
@@ -289,7 +289,7 @@ ${v.status==='sent'?`<div class="mu" style="margin-top:8px;text-align:center">ب
     d.addEventListener('click',async e=>{const t=e.target.closest('[data-y]');if(!t)return;
       if(t.dataset.y==='pdf'){window.open(url,'_blank');}
       if(t.dataset.y==='edit'){closePop();S.cur=JSON.parse(JSON.stringify(i));review();return;}
-      if(t.dataset.y==='wa'&&c){waOpen(window.open('about:blank','_blank'),c.phone,`*Petra Power Energy*\n${i.kind==='quote'?'عرض سعر':'فاتورة'} ${i.number} · $${m2(i.total)}\npetrapowerstore.com/i/?${i.code}`);}
+      if(t.dataset.y==='wa'&&c){waOpen(window.open('about:blank','_blank'),c.phone,`مرحباً ${c.name}،\n${i.kind==='quote'?'عرض السعر':'فاتورتكم'} من Petra Power Energy\n${i.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: ${i.number} · القيمة: $${m2(i.total)}\nhttps://petrapowerstore.com/i/?${i.code}`);}
       if(t.dataset.y==='void'){if(!confirm('أكيد بدك تلغي الفاتورة '+i.number+'؟ بتنشال من كشف الحساب.'))return;try{await api('/rest/v1/pp_invoices?id=eq.'+i.id,{method:'PATCH',body:JSON.stringify({status:'void'})});closePop();await load();home();note('انلغت');}catch(err){note(err.message)}}});
   }
   /* customer page */
@@ -330,7 +330,7 @@ ${v.status==='sent'?`<div class="mu" style="margin-top:8px;text-align:center">ب
       else if(x==='pay')addPayment(S.cust);
       else if(x==='delpay'){if(!confirm('حذف هالدفعة؟'))return;await api('/rest/v1/pp_payments?id=eq.'+t.dataset.id,{method:'DELETE'});await load();customerPage(S.cust.id);}
       else if(x==='stmt')window.open('/i/?s='+S.cust.code,'_blank');
-      else if(x==='stmtwa'){const c=S.cust;if(!c.phone){note('ما في رقم للزبون');return;}waOpen(window.open('about:blank','_blank'),c.phone,`مرحباً، هذا كشف حسابكم لدى Petra Power Energy — الرصيد المستحق $${m2(balOf(c.id))}\npetrapowerstore.com/i/?s=${c.code}`);}
+      else if(x==='stmtwa'){const c=S.cust;if(!c.phone){note('ما في رقم للزبون');return;}waOpen(window.open('about:blank','_blank'),c.phone,`مرحباً، هذا كشف حسابكم لدى Petra Power Energy — الرصيد المستحق $${m2(balOf(c.id))}\nhttps://petrapowerstore.com/i/?s=${c.code}`);}
       else if(x==='pickcust'){readInputs();pickCustomer(setCustomer,S.cur.branch);}
       else if(x==='kind'){readInputs();S.cur.kind=t.dataset.v;review();}
       else if(x==='fx'){readInputs();S.cur.fx=S.cur.fx||{};S.cur.fx.show=!S.cur.fx.show;if(S.cur.fx.show&&!S.cur.fx.rate)S.cur.fx.rate=Number(localStorage.getItem('pp280-rate-'+S.cur.branch))||0;review();}
