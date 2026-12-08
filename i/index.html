@@ -93,6 +93,10 @@ function hero(k,t1,t2,cells){return `<div class="hero"><div class="hd"><div><div
 function invoice(d){
   const b=BR[d.branch]||BR.LB,quote=d.kind==='quote';
   const rows=(d.items||[]).map(it=>{const t=Number(it.qty)*Number(it.price);return `<tr><td class="img">${it.img?`<img src="${esc(it.img)}" alt="">`:''}</td><td class="it"><b dir="rtl">${esc(it.name)}</b><span>${esc(it.spec||it.code||'')}</span></td><td class="c">${esc(it.qty)}</td><td class="r">${m2(it.price)}</td><td class="r"><b>${m2(t)}</b></td></tr>`;}).join('');
+  const sub=Math.round((d.items||[]).reduce((a,it)=>a+Number(it.qty)*Number(it.price),0)*100)/100,aj=d.adj||{},dv=Number(aj.dv)||0,vp=Number(aj.vat)||0;
+  let disc=0;if(dv>0)disc=aj.dt==='amt'?Math.min(Math.round(dv*100)/100,sub):Math.round(sub*Math.min(dv,100))/100;
+  const vatA=vp>0?Math.round(Math.round((sub-disc)*vp)/100*100)/100:0,hasAdj=disc>0||vatA>0;
+  const adjh=(disc>0?`<div class="row"><span>Discount${aj.dt==='amt'?'':' '+(+dv.toFixed(2))+'%'} / <span class="ar">حسم</span></span><b>−${m2(disc)}</b></div>`:'')+(vatA>0?`<div class="row"><span>TVA ${+vp.toFixed(2)}% / <span class="ar">ضريبة القيمة المضافة</span></span><b>${m2(vatA)}</b></div>`:'');
   const fx=d.fx||{};let fxh='';
   if(fx.show){const rate=Number(fx.rate||0);fxh=`<div class="fx"><b>Equivalent in ${b[2]}</b> / <span class="ar">ما يعادل ${b[3]}</span><br>Rate: 1 USD = ${rate?m0(rate):'______'} ${b[2]} &nbsp;·&nbsp; Total = ${rate?m0(rate*Number(d.total)):'______________'} ${b[2]}</div>`;}
   return `<div class="pg">${hero(d.order_no?'STORE ORDER':'PETRA POWER ENERGY',quote?'QUOTATION':'INVOICE',quote?'عرض سعر':'فاتورة',[['Bill to','فاتورة لـ',d.customer||'—',1],['Ref.','رقم الفاتورة',d.number||'—'],['Date','التاريخ',d.date||''],['Branch','الفرع',b[0]]])}
@@ -100,7 +104,7 @@ function invoice(d){
 <div><div class="ttl">ORDER | <span class="ar">معلومات الطلب</span></div><div class="f"><span class="l">Order No. / رقم الطلب</span><b>${d.order_no?esc(d.order_no)+' · petrapowerstore.com':'petrapowerstore.com'}</b></div><div class="f"><span class="l">Prepared by / إعداد</span><b>Eng. Ahmad Diaa · Eng. Ibrahim Al-Ali</b></div></div></div>
 <table><tr><th style="width:96px"><small>الصورة</small>Image</th><th><small>البند والمواصفات</small>Item &amp; Specification</th><th class="c" style="width:70px"><small>الكمية</small>Qty</th><th class="r" style="width:130px"><small>سعر الوحدة</small>Unit Price</th><th class="r" style="width:140px"><small>المجموع</small>Total</th></tr>${rows}</table>
 <div class="bot"><div><div class="ttl">TERMS &amp; CONDITIONS | <span class="ar">الشروط</span></div><ul class="terms2"><li><div class="en">Prices in USD, valid 24 hours from issue date.</div><div class="arl">الأسعار بالدولار، وصالحة 24 ساعة من تاريخ الإصدار.</div></li><li><div class="en">Payment terms: as agreed between both parties.</div><div class="arl">طريقة الدفع: حسب الاتفاق بين الطرفين.</div></li><li><div class="en">Warranty: as per manufacturer's warranty for each item.</div><div class="arl">الكفالة: حسب كفالة الشركة المصنّعة لكل بند.</div></li><li><div class="en">Returns: within 7 days, only if the item arrives damaged.</div><div class="arl">الإرجاع: خلال 7 أيام فقط إذا وصل المنتج تالفاً.</div></li><li><div class="en">Delivery time: ____________</div><div class="arl">مدة التسليم: ____________</div></li></ul></div>
-<div class="tot"><div class="row"><span>Subtotal / <span class="ar">المجموع</span></span><b>${m2(d.total)}</b></div><div class="gt"><span>GRAND TOTAL / <span class="ar">الإجمالي الكلي</span></span><b>$${m2(d.total)}</b></div><div class="words">${words(d.total)}</div>${fxh}</div></div>
+<div class="tot"><div class="row"><span>Subtotal / <span class="ar">المجموع</span></span><b>${m2(hasAdj?sub:d.total)}</b></div>${adjh}<div class="gt"><span>GRAND TOTAL / <span class="ar">الإجمالي الكلي</span></span><b>$${m2(d.total)}</b></div><div class="words">${words(d.total)}</div>${fxh}</div></div>
 <div class="sig"><div><div class="ln"></div><b>Eng. Ahmad Diaa</b><span>Executive Engineer</span></div><div style="text-align:center"><div class="stamp" style="margin:0 auto"><img src="${LOGO}" style="width:48px" alt=""></div></div><div><div class="ln"></div><b>Eng. Ibrahim Al-Ali</b><span>Head of Sales &amp; Procurement</span></div><div><div class="ln" style="width:150px"></div><b>Client</b><span>Accepted &amp; approved</span></div></div>
 ${FOOT}</div>`;}
 function statement(d){
@@ -135,7 +139,7 @@ async function ownerDraft(code){
   if(!r||!r.ok)return null;const a=await r.json();const i=a&&a[0];if(!i)return null;
   const c=i.pp_customers||{};OWN={id:i.id,code:i.code,kind:i.kind,phone:c.phone,total:i.total,name:c.name};
   document.title='طلب '+(i.order_no||'')+' — مسودة';
-  const d={number:i.number||i.order_no,kind:i.kind,branch:i.branch,order_no:i.order_no,items:i.items,total:i.total,fx:i.fx,customer:c.company||c.name,phone:c.phone,date:new Date(i.created_at).toLocaleDateString('en-GB')};
+  const d={number:i.number||i.order_no,kind:i.kind,branch:i.branch,order_no:i.order_no,items:i.items,total:i.total,adj:i.adj,fx:i.fx,customer:c.company||c.name,phone:c.phone,date:new Date(i.created_at).toLocaleDateString('en-GB')};
   document.body.style.paddingBottom='190px';
   return `<div class="own-flag">📝 مسودة — بانتظار موافقتك · ما وصلت للزبون بعد</div>${invoice(d)}<div class="own-act"><button class="e" type="button" id="own-edit">✏️ مراجعة وتعديل</button><button class="s" type="button" id="own-send">✅ موافق وإرسال للزبون</button></div>`;
 }
