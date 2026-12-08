@@ -1,0 +1,4 @@
+-- V282 (applied as migration v282_short_links): 6-char short codes (pp_invoices.code, pp_customers.code, pp_short_code());
+-- pp_public_invoice: sent invoices only (store drafts hidden until the owner approves), by code or old 32-char token;
+-- pp_place_order no longer returns a token (customer message has no link); pp_public_statement accepts code or token.
+-- Full SQL lives in the Supabase migration history.

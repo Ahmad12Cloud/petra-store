@@ -107,7 +107,7 @@ async function go(){
   try{
     let html='';
     if(q.get('preview')){const d=JSON.parse(localStorage.getItem('pp280-preview')||'null');if(!d)throw 0;html=d.statement?statement(d):invoice(d);document.title='معاينة — Petra Power Energy';}
-    else if(q.get('t')){const d=await rpc('pp_public_invoice',{p_token:q.get('t')});if(!d)throw 0;html=invoice(d);document.title=(d.kind==='quote'?'Quotation ':'Invoice ')+(d.number||'')+' — Petra Power Energy';}
+    else if(q.get('t')||/^[A-Za-z0-9]{6}$/.test(location.search.slice(1))){const d=await rpc('pp_public_invoice',{p_token:q.get('t')||location.search.slice(1)});if(!d)throw 0;html=invoice(d);document.title=(d.kind==='quote'?'Quotation ':'Invoice ')+(d.number||'')+' — Petra Power Energy';}
     else if(q.get('s')){const d=await rpc('pp_public_statement',{p_token:q.get('s')});if(!d)throw 0;html=statement(d);document.title='Statement — '+(d.customer||'')+' — Petra Power Energy';}
     else throw 0;
     app.innerHTML=html;
