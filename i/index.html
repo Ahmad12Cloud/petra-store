@@ -58,6 +58,19 @@ td.img{background:#13213f!important;text-align:center;width:96px}tr:nth-child(ev
 body{background:#e9e9ee}
 .st td{font-size:16px}.st .what{font-family:AR,Arial}
 @page{size:1080px 1527px;margin:0}
+.own-flag{background:#fff3cf;color:#8a5d00;font:800 30px AR,Arial,sans-serif;text-align:center;padding:22px;direction:rtl}
+.own-act{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#fff;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px;box-shadow:0 -10px 30px #0003;direction:rtl}
+.own-act button{font:800 34px AR,Arial,sans-serif;border-radius:24px;padding:30px;cursor:pointer;border:3px solid #13213f}
+.own-act .e{background:#fff;color:#13213f}.own-act .s{background:#13213f;color:#fff}
+.stp{max-width:460px;margin:0 auto;padding:50px 24px;text-align:center;direction:rtl;font-family:AR,Arial,sans-serif;color:#16161a}
+.stp img.lg{width:150px}.stp .ok{width:84px;height:84px;border-radius:50%;background:#e8f5e9;color:#2e7d32;font-size:46px;display:flex;align-items:center;justify-content:center;margin:24px auto 0}
+.stp h1{font-size:25px;margin:22px 0 8px}.stp p{color:#555;font-size:16px;line-height:1.9;margin:0}
+.stp .bx{border:1px solid #eadfc4;background:#fff;border-radius:16px;padding:6px 16px;margin:22px 0;text-align:right}
+.stp .ln{display:flex;align-items:center;justify-content:space-between;padding:12px 0}.stp .ln+.ln{border-top:1px solid #f1ead8}
+.stp .lb{font:800 14px Arial,sans-serif;letter-spacing:2px;color:#9a6f12;text-align:right}.stp .lb small{display:block;font:400 13px AR,Arial,sans-serif;letter-spacing:0;color:#888;margin-top:2px}
+.stp .ln b{font:800 19px Arial,sans-serif;direction:ltr}
+.stp a.wa{display:flex;align-items:center;justify-content:center;gap:12px;background:#f0f0f3;border:1px solid #dcdce2;border-radius:14px;padding:14px;margin-top:10px;color:#111;text-decoration:none;font-weight:800;font-size:17px}
+body.stb{background:#fffdf8}body.stb .tools{display:none}
 @media print{.tools{display:none}body{background:#fff}.pg{margin:0}}
 </style></head><body>
 <div class="tools"><button type="button" id="pdf">⬇️ PDF / طباعة</button></div>
@@ -102,12 +115,60 @@ function statement(d){
 <div class="bot"><div></div><div class="tot"><div class="row"><span>Total invoiced / <span class="ar">مجموع الفواتير</span></span><b>${m2(deb)}</b></div><div class="row"><span>Total paid / <span class="ar">مجموع الدفعات</span></span><b>${m2(cre)}</b></div><div class="gt"><span>BALANCE DUE / <span class="ar">الرصيد المستحق</span></span><b>$${m2(bal)}</b></div></div></div>
 ${FOOT}</div>`;}
 async function rpc(fn,arg){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(arg)});if(!r.ok)throw Error(r.status);return r.json();}
+
+const SKEY='pp53-session';
+function sessGet(){try{return JSON.parse(localStorage.getItem(SKEY)||'null')}catch(_){return null}}
+async function ownerToken(){
+  let s=sessGet();if(!s||!s.access_token)return null;
+  if((s.expires_at||0)-60<Date.now()/1000){
+    const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});
+    if(!r.ok)return null;const j=await r.json();
+    s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),email:s.email||''};
+    try{localStorage.setItem(SKEY,JSON.stringify(s))}catch(_){}
+  }
+  return s.access_token;
+}
+async function authFetch(path,opt){const tk=await ownerToken();if(!tk)return null;const o=opt||{};o.headers={apikey:KEY,Authorization:'Bearer '+tk,'Content-Type':'application/json',...(o.headers||{})};return fetch(SB+path,o);}
+let OWN=null;
+async function ownerDraft(code){
+  let r;try{r=await authFetch('/rest/v1/pp_invoices?code=eq.'+code+'&select=*,pp_customers(name,company,phone)')}catch(_){return null}
+  if(!r||!r.ok)return null;const a=await r.json();const i=a&&a[0];if(!i)return null;
+  const c=i.pp_customers||{};OWN={id:i.id,code:i.code,kind:i.kind,phone:c.phone,total:i.total};
+  document.title='طلب '+(i.order_no||'')+' — مسودة';
+  const d={number:i.number||i.order_no,kind:i.kind,branch:i.branch,order_no:i.order_no,items:i.items,total:i.total,fx:i.fx,customer:c.company||c.name,phone:c.phone,date:new Date(i.created_at).toLocaleDateString('en-GB')};
+  document.body.style.paddingBottom='190px';
+  return `<div class="own-flag">📝 مسودة — بانتظار موافقتك · ما وصلت للزبون بعد</div>${invoice(d)}<div class="own-act"><button class="e" type="button" id="own-edit">✏️ مراجعة وتعديل</button><button class="s" type="button" id="own-send">✅ موافق وإرسال للزبون</button></div>`;
+}
+function statusPage(o){
+  document.body.classList.add('stb');const vp=document.querySelector('meta[name=viewport]');if(vp)vp.content='width=device-width,initial-scale=1';
+  const wa=o.branch==='SY'?'963957320372':'96176685783';
+  document.title='ORDER '+o.order_no+' — Petra Power Energy';
+  return `<div class="stp"><img class="lg" src="${LOGO}" alt="Petra Power Energy"><div class="ok">✓</div><h1>${o.status==='sent'?'تم تأكيد طلبك':'وصل طلبك بنجاح'}</h1><p>${o.status==='sent'?'أرسلنا لك الفاتورة النهائية على واتساب.':'طلبك قيد المراجعة الآن.<br>سنرسل لك الفاتورة النهائية على واتساب بعد التأكيد.'}</p>
+<div class="bx"><div class="ln"><div class="lb">ORDER<small>رقم الطلب</small></div><b>${esc(o.order_no)}</b></div><div class="ln"><div class="lb">TOTAL<small>القيمة التقريبية</small></div><b>$${m2(o.total)}</b></div></div>
+<a class="wa" href="https://wa.me/${wa}" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25d366"/><path fill="#fff" d="M16 6.5a9.4 9.4 0 0 0-8.1 14.2L6.6 25.4l4.8-1.3A9.4 9.4 0 1 0 16 6.5z"/></svg>تواصل معنا</a></div>`;
+}
+document.addEventListener('click',async e=>{
+  if(!OWN)return;
+  if(e.target.closest('#own-edit')){location.href='/admin/#pp280='+OWN.id;}
+  if(e.target.closest('#own-send')){
+    if(!OWN.phone){alert('الزبون ما عنده رقم');return;}
+    const w=window.open('about:blank','_blank');
+    try{const r=await authFetch('/rest/v1/rpc/pp_invoice_send',{method:'POST',body:JSON.stringify({p_id:OWN.id})});if(!r||!r.ok)throw Error(r?r.status:'login');const n=await r.json();
+      const u='https://wa.me/'+String(OWN.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(`*Petra Power Energy*\n${OWN.kind==='quote'?'عرض سعر':'فاتورة'} ${n} · $${m2(OWN.total)}\npetrapowerstore.com/i/?${OWN.code}`);
+      if(w&&!w.closed)w.location.href=u;else location.href=u;setTimeout(()=>location.reload(),1500);}
+    catch(err){try{w&&w.close()}catch(_){}alert('ما انبعتت: '+err.message+'\nافتح Petra Admin وسجّل دخول المالك.');}
+  }
+});
 async function go(){
   const app=document.getElementById('app');
   try{
     let html='';
     if(q.get('preview')){const d=JSON.parse(localStorage.getItem('pp280-preview')||'null');if(!d)throw 0;html=d.statement?statement(d):invoice(d);document.title='معاينة — Petra Power Energy';}
-    else if(q.get('t')||/^[A-Za-z0-9]{6}$/.test(location.search.slice(1))){const d=await rpc('pp_public_invoice',{p_token:q.get('t')||location.search.slice(1)});if(!d)throw 0;html=invoice(d);document.title=(d.kind==='quote'?'Quotation ':'Invoice ')+(d.number||'')+' — Petra Power Energy';}
+    else if(/^[A-Za-z0-9]{6}$/.test(location.search.slice(1))){const code=location.search.slice(1).toUpperCase();
+      const d=await rpc('pp_public_invoice',{p_token:code});
+      if(d){html=invoice(d);document.title=(d.kind==='quote'?'Quotation ':'Invoice ')+(d.number||'')+' — Petra Power Energy';}
+      else{const own=await ownerDraft(code);if(own){html=own;}else{const o=await rpc('pp_public_order',{p_code:code});if(!o)throw 0;app.innerHTML=statusPage(o);return;}}}
+    else if(q.get('t')){const d=await rpc('pp_public_invoice',{p_token:q.get('t')});if(!d)throw 0;html=invoice(d);document.title=(d.kind==='quote'?'Quotation ':'Invoice ')+(d.number||'')+' — Petra Power Energy';}
     else if(q.get('s')){const d=await rpc('pp_public_statement',{p_token:q.get('s')});if(!d)throw 0;html=statement(d);document.title='Statement — '+(d.customer||'')+' — Petra Power Energy';}
     else throw 0;
     app.innerHTML=html;
