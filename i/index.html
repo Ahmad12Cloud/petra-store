@@ -133,7 +133,7 @@ let OWN=null;
 async function ownerDraft(code){
   let r;try{r=await authFetch('/rest/v1/pp_invoices?code=eq.'+code+'&select=*,pp_customers(name,company,phone)')}catch(_){return null}
   if(!r||!r.ok)return null;const a=await r.json();const i=a&&a[0];if(!i)return null;
-  const c=i.pp_customers||{};OWN={id:i.id,code:i.code,kind:i.kind,phone:c.phone,total:i.total};
+  const c=i.pp_customers||{};OWN={id:i.id,code:i.code,kind:i.kind,phone:c.phone,total:i.total,name:c.name};
   document.title='طلب '+(i.order_no||'')+' — مسودة';
   const d={number:i.number||i.order_no,kind:i.kind,branch:i.branch,order_no:i.order_no,items:i.items,total:i.total,fx:i.fx,customer:c.company||c.name,phone:c.phone,date:new Date(i.created_at).toLocaleDateString('en-GB')};
   document.body.style.paddingBottom='190px';
@@ -154,7 +154,7 @@ document.addEventListener('click',async e=>{
     if(!OWN.phone){alert('الزبون ما عنده رقم');return;}
     const w=window.open('about:blank','_blank');
     try{const r=await authFetch('/rest/v1/rpc/pp_invoice_send',{method:'POST',body:JSON.stringify({p_id:OWN.id})});if(!r||!r.ok)throw Error(r?r.status:'login');const n=await r.json();
-      const u='https://wa.me/'+String(OWN.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(`*Petra Power Energy*\n${OWN.kind==='quote'?'عرض سعر':'فاتورة'} ${n} · $${m2(OWN.total)}\npetrapowerstore.com/i/?${OWN.code}`);
+      const u='https://wa.me/'+String(OWN.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(`مرحباً ${OWN.name||''}،\n${OWN.kind==='quote'?'عرض السعر':'فاتورتكم'} من Petra Power Energy\n${OWN.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: ${n} · القيمة: $${m2(OWN.total)}\nhttps://petrapowerstore.com/i/?${OWN.code}`);
       if(w&&!w.closed)w.location.href=u;else location.href=u;setTimeout(()=>location.reload(),1500);}
     catch(err){try{w&&w.close()}catch(_){}alert('ما انبعتت: '+err.message+'\nافتح Petra Admin وسجّل دخول المالك.');}
   }
