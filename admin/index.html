@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V280">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V281">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1467,7 +1467,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V280';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V281';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -9644,21 +9644,76 @@ window.addEventListener('change',async e=>{const o=document.getElementById('pp25
   const rpc=(fn,arg)=>api('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(arg||{})});
   const waOpen=(w,phone,text)=>{const u='https://wa.me/'+String(phone||'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(text);if(w&&!w.closed){w.location.href=u}else{location.href=u}};
 
-  /* ---------- 1) customer store: every WhatsApp order also becomes a draft invoice ---------- */
+  /* ---------- 1) customer store: details box in the cart + every order is issued as an invoice (V281) ---------- */
   if(!isMgr()){
-    let lastLines=null;
+    let lastLines=null,lastNote='';
+    const CK='pp281-cust';
+    const getC=()=>{try{return JSON.parse(localStorage.getItem(CK)||'null')||{}}catch(_){return {}}};
+    const setC=c=>{try{localStorage.setItem(CK,JSON.stringify(c))}catch(_){}};
+    const FLAG={'961':'<svg width="28" height="19" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="5" fill="#e11"/><rect y="15" width="30" height="5" fill="#e11"/><path d="M15 6l3.6 7.4h-7.2z" fill="#0a8a3a"/><rect x="14.3" y="13" width="1.4" height="2" fill="#0a8a3a"/></svg>',
+      '963':'<svg width="28" height="19" viewBox="0 0 30 20"><rect width="30" height="20" fill="#000"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#007a3d"/><g fill="#ce1126"><path d="M8 8.4l.5 1.5h1.6l-1.3 1 .5 1.5-1.3-.9-1.3.9.5-1.5-1.3-1h1.6z"/><path d="M15 8.4l.5 1.5h1.6l-1.3 1 .5 1.5-1.3-.9-1.3.9.5-1.5-1.3-1h1.6z"/><path d="M22 8.4l.5 1.5h1.6l-1.3 1 .5 1.5-1.3-.9-1.3.9.5-1.5-1.3-1h1.6z"/></g></svg>',
+      '':'🌐'};
+    const cssC=document.createElement('style');cssC.textContent=`.pp281{background:#fff;border:1.5px solid #e8b53a;border-radius:18px;padding:16px;margin:12px 0;text-align:start}
+.pp281 h3{margin:0 0 4px;font-size:18px}.pp281 .h{color:#6a6a70;font-size:14px;margin:0 0 10px;line-height:1.6}
+.pp281 label{display:block;font-size:14px;font-weight:800;margin:10px 0 5px}.pp281 label i{font-style:normal;color:#999;font-weight:400}
+.pp281 input[type=text],.pp281 input[type=tel]{width:100%;box-sizing:border-box;border:1px solid #d8d8de;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;color:#222}
+.pp281 .tel{display:flex;gap:8px;direction:ltr}.pp281 .cc{display:flex;align-items:center;gap:6px;border:1px solid #d8d8de;border-radius:12px;padding:0 8px;background:#f6f6f8}
+.pp281 .cc select{border:0;background:none;font:inherit;font-weight:800;font-size:15px;color:#222;padding:10px 0}.pp281 .tel input{flex:1;min-width:0}
+.pp281 .sm{font-size:12.5px;color:#777;margin-top:6px}.pp281 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.6;font-weight:400}
+.pp281 .chk input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#c9971f}.pp281 .bad{border-color:#d32f2f!important;background:#fff6f6!important}
+.pp281 .prv{font-size:12px;color:#999;margin-top:10px}
+#pp281-m{position:fixed;inset:0;z-index:2147482000;background:#0008;display:flex;align-items:flex-end;justify-content:center}#pp281-m .bx{background:#f9f6ef;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:14px 14px max(14px,env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+#pp281-m .go{width:100%;border:0;border-radius:14px;background:#16161a;color:#fff;font:inherit;font-weight:800;font-size:17px;padding:15px;cursor:pointer}#pp281-m .no{width:100%;border:0;background:none;color:#666;font:inherit;padding:12px;cursor:pointer}`;
+    document.head.appendChild(cssC);
+    function boxHtml(){const c=getC();const cc=c.cc!=null?c.cc:'961';
+      return `<div class="pp281" id="pp281-box"><h3>${T('بياناتك لإرسال الفاتورة','Your details for the invoice')}</h3><p class="h">${T('نرجو كتابة الاسم ورقم الموبايل (واتساب) لنرسل لك الفاتورة وتأكيد الطلب.','Please enter your name and mobile (WhatsApp) number so we can send you the invoice and order confirmation.')}</p>
+<label>${T('الاسم الكامل','Full name')} *</label><input type="text" id="pp281-n" autocomplete="name" maxlength="80" value="${esc(c.n||'')}">
+<label>${T('اسم الشركة / المؤسسة','Company')} <i>(${T('اختياري','optional')})</i></label><input type="text" id="pp281-co" autocomplete="organization" maxlength="100" placeholder="${T('مثال: مؤسسة النور للكهرباء','e.g. Al-Nour Electric')}" value="${esc(c.co||'')}">
+<label>${T('رقم الموبايل (واتساب)','Mobile (WhatsApp)')} *</label><div class="tel"><div class="cc"><span id="pp281-fl">${FLAG[cc]||FLAG['']}</span><select id="pp281-cc" aria-label="${T('رمز البلد','Country code')}"><option value="961">+961</option><option value="963">+963</option><option value="">${T('أخرى +','Other +')}</option></select></div><input type="tel" id="pp281-p" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="${cc==='963'?'9xx xxx xxx':cc?'70 123 456':'+…'}" value="${esc(c.p||'')}"></div>
+<div class="sm">${T('الرمز بيتعبّى تلقائياً حسب الفرع — ويمكن تغييره.','Country code is filled by branch — you can change it.')}</div>
+<label class="chk"><input type="checkbox" id="pp281-o" ${c.o?'checked':''}><span>${T('أرغب باستلام العروض والخصومات على واتساب','I want to receive offers and discounts on WhatsApp')} <span style="color:#999">(${T('اختياري','optional')})</span></span></label>
+<div class="prv">🔒 ${T('بياناتك بتنحفظ على جهازك للطلب الجاي، وما منشاركها مع أي جهة.','Your details are saved on this device for next time and never shared.')}</div></div>`;}
+    function wire(root,branch){const s=root.querySelector('#pp281-cc');if(!s)return;const c=getC();s.value=c.cc!=null?c.cc:(branch==='SY'?'963':'961');const upd=()=>{root.querySelector('#pp281-fl').innerHTML=FLAG[s.value]||FLAG[''];root.querySelector('#pp281-p').placeholder=s.value==='963'?'9xx xxx xxx':s.value?'70 123 456':'+…';};s.onchange=()=>{c.cc=s.value;upd();};upd();
+      root.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{i.classList.remove('bad');save(root,false);}));}
+    function save(root,strict){
+      const g=id=>root.querySelector(id);const n=g('#pp281-n').value.trim(),co=g('#pp281-co').value.trim(),cc=g('#pp281-cc').value,p=g('#pp281-p').value.trim(),o=g('#pp281-o').checked;
+      setC({n,co,cc,p,o});
+      let d=p.replace(/\D/g,'');if(cc){d=d.replace(/^0+/,'');if(d.startsWith(cc)&&d.length>cc.length+6)d=d.slice(cc.length);d=cc+d;}
+      const okN=n.length>=2,okP=d.length>=(cc==='963'?12:cc==='961'?10:8)&&d.length<=15;
+      if(strict){g('#pp281-n').classList.toggle('bad',!okN);g('#pp281-p').classList.toggle('bad',!okP);if(!okN||!okP){(okN?g('#pp281-p'):g('#pp281-n')).focus();note(T('نرجو كتابة الاسم ورقم الموبايل بشكل صحيح','Please enter your name and a valid mobile number'));return null;}}
+      return {name:n,company:co,phone:'+'+d,offers:o};
+    }
+    /* cart: put the box above the notes */
+    const origDraw=drawCart;
+    drawCart=function(){const r=origDraw.apply(this,arguments);try{const nb=document.querySelector('#view .pp64-notebox');if(nb&&!document.getElementById('pp281-box')){nb.insertAdjacentHTML('beforebegin',boxHtml());wire(document.getElementById('pp281-box'),'');}}catch(err){console.error(err)}return r;};
+    /* sending from a product page (no box on screen): ask in a sheet */
+    function ask(branch,go){
+      document.getElementById('pp281-m')?.remove();const m=document.createElement('div');m.id='pp281-m';
+      m.innerHTML=`<div class="bx">${boxHtml()}<button class="go" type="button">${T('إرسال الطلب','Send order')}</button><button class="no" type="button">${T('رجوع','Back')}</button></div>`;
+      document.body.appendChild(m);wire(m,branch);
+      m.querySelector('.no').onclick=()=>m.remove();m.addEventListener('click',e=>{if(e.target===m)m.remove();});
+      m.querySelector('.go').onclick=()=>{const c=save(m,true);if(!c)return;m.remove();go(c);};
+    }
     const origText=ppOrderTextFor;
-    if(typeof origText==='function'){ppOrderTextFor=function(lines,n){try{lastLines=(lines||[]).filter(l=>l&&l.p).map(l=>({id:String(l.p.id),qty:Number(l.qty)||1,size:l.size||''}));}catch(_){lastLines=null}return origText.apply(this,arguments);};}
-    async function send(phoneRaw,text,branch){
+    ppOrderTextFor=function(lines,n){try{lastLines=(lines||[]).filter(l=>l&&l.p).map(l=>({id:String(l.p.id),qty:Number(l.qty)||1,size:l.size||''}));lastNote=String(n||'');}catch(_){lastLines=null}return origText.apply(this,arguments);};
+    async function place(phone,text,branch,lines,note,c){
+      const w=window.open('about:blank','_blank');
+      let r=null;try{r=await anonRpc('pp_place_order',{p_branch:branch,p_lines:lines,p_note:note||'',p_name:c.name,p_company:c.company||'',p_phone:c.phone,p_offers:!!c.offers},5000)}catch(_){}
+      let msg;
+      if(r&&r.no){
+        msg=`*${T('طلب جديد من متجر Petra Power Energy','New order — Petra Power Energy store')}*\n${T('الفاتورة رقم','Invoice No.')} ${r.no}\n${T('الاسم','Name')}: ${c.company?c.company+' — ':''}${c.name}\n${T('القيمة','Total')}: $${m2(r.total)}${note?'\n'+T('ملاحظة','Note')+': '+note:''}\n📄 https://petrapowerstore.com/i/?t=${r.token}`;
+      }else{msg=text+'\n\n'+T('الاسم','Name')+': '+c.name+(c.company?' — '+c.company:'')+'\n'+T('الموبايل','Mobile')+': '+c.phone;}
+      waOpen(w,phone,msg);
+    }
+    function send(phoneRaw,text,branch){
       if(!text)return;const phone=String(phoneRaw||'').replace(/[^0-9]/g,'');
       if(!phone){try{copyText(text)}catch(_){}note(T('رقم واتساب غير مضبوط. تم نسخ النص.','WhatsApp number missing. Order copied.'));return;}
-      try{pp88Save()}catch(_){}
-      const lines=lastLines;lastLines=null;
-      if(!lines||!lines.length){waOpen(null,phone,text);return;}
-      const w=window.open('about:blank','_blank');
-      let ono='';try{ono=await anonRpc('pp_submit_order',{p_branch:branch||(phone.startsWith('963')?'SY':'LB'),p_lines:lines,p_note:''},3500)}catch(_){}
-      if(ono)text+='\n\n'+T('رقم الطلب: ','Order No.: ')+ono;
-      waOpen(w,phone,text);
+      const br=branch||(phone.startsWith('963')?'SY':'LB');
+      const lines=lastLines,nt=lastNote;lastLines=null;
+      if(!lines||!lines.length){try{pp88Save()}catch(_){}waOpen(null,phone,text);return;}
+      const box=document.getElementById('pp281-box');
+      if(box&&box.offsetParent!==null){const c=save(box,true);if(!c)return;try{pp88Save()}catch(_){}place(phone,text,br,lines,nt,c);return;}
+      ask(br,c=>{try{pp88Save()}catch(_){}place(phone,text,br,lines,nt,c);});
     }
     ppSendWA=function(branch,text){send(state.settings[branch==='SY'?'phoneSY':'phoneLB']||'',text,branch==='SY'?'SY':'LB');};
     ppSendPhone=function(phoneRaw,text){send(phoneRaw,text,null);};
@@ -9767,7 +9822,7 @@ window.addEventListener('change',async e=>{const o=document.getElementById('pp25
     const nD=S.drafts.length;
     let list='';
     if(S.tab==='new'){
-      list=S.drafts.map(i=>{const c=custOf(i.customer_id);return `<div class="cd"><div class="row"><b style="font-size:17px">${$e(c?c.name:(i.source==='store'?'طلب من المتجر':'مسودة'))}</b><span class="sp"></span><span class="pill">${i.source==='store'?'طلب متجر':'مسودة'}</span></div><div class="mu" style="margin:6px 0 10px">${(i.items||[]).length} بنود · ${BRN[i.branch]} · ${ago(i.created_at)}${i.order_no?` · <span dir="ltr">${i.order_no}</span>`:''}</div><div class="row"><b style="font-size:20px;direction:ltr">$${m2(i.total)}</b><span class="sp"></span><button class="btn y" data-x="open" data-id="${i.id}">راجع وأرسل ←</button></div></div>`}).join('')||'<div class="mu" style="text-align:center;padding:30px">ما في طلبات جديدة.</div>';
+      list=S.drafts.map(i=>{const c=custOf(i.customer_id);return `<div class="cd"><div class="row"><b style="font-size:17px">${$e(c?c.name:(i.source==='store'?'طلب من المتجر':'مسودة'))}</b><span class="sp"></span><span class="pill">${i.source==='store'?'طلب متجر · وصلت للزبون':'مسودة'}</span></div><div class="mu" style="margin:6px 0 10px">${(i.items||[]).length} بنود · ${BRN[i.branch]} · ${ago(i.created_at)}${i.order_no?` · <span dir="ltr">${i.order_no}</span>`:''}</div><div class="row"><b style="font-size:20px;direction:ltr">$${m2(i.total)}</b><span class="sp"></span><button class="btn y" data-x="open" data-id="${i.id}">راجع وأرسل ←</button></div></div>`}).join('')||'<div class="mu" style="text-align:center;padding:30px">ما في طلبات جديدة.</div>';
       list+='<div class="mu" style="text-align:center;margin-top:8px">طلبات الزبائن من المتجر بتوصل هون لحالها، محسوبة وجاهزة.</div>';
     }else if(S.tab==='inv'){
       list=S.sent.map(i=>{const c=custOf(i.customer_id);return `<div class="cd pick" data-x="sentinv" data-id="${i.id}"><div class="row"><b dir="ltr">${$e(i.number)}</b><span class="mu">${i.kind==='quote'?' · عرض سعر':''}</span><span class="sp"></span><b dir="ltr">$${m2(i.total)}</b></div><div class="mu">${$e(c?c.name:'—')} · ${new Date(i.sent_at).toLocaleDateString('en-GB')}</div></div>`}).join('')||'<div class="mu" style="text-align:center;padding:30px">ما في فواتير بعد.</div>';
@@ -9775,7 +9830,7 @@ window.addEventListener('change',async e=>{const o=document.getElementById('pp25
       list=`<input id="pp280-cq" placeholder="🔍 بحث بالاسم أو الرقم" style="width:100%;margin-bottom:10px"><div id="pp280-cl"></div><button class="btn o" data-x="newcust" style="width:100%">＋ زبون جديد</button>`;
     }
     const el=shell('الفواتير',`<div class="tabs"><button data-x="tab" data-t="new" class="${S.tab==='new'?'on':''}">طلبات جديدة${nD?`<span class="bd">${nD}</span>`:''}</button><button data-x="tab" data-t="inv" class="${S.tab==='inv'?'on':''}">الفواتير</button><button data-x="tab" data-t="cus" class="${S.tab==='cus'?'on':''}">الزبائن</button></div><div class="sc">${list}</div><button class="btn fab" data-x="newinv">＋ فاتورة جديدة</button>`);
-    if(S.tab==='cus'){const q=el.querySelector('#pp280-cq');const draw=()=>{const s=q.value.trim().toLowerCase();el.querySelector('#pp280-cl').innerHTML=S.customers.filter(c=>!s||(c.name+' '+(c.phone||'')).toLowerCase().includes(s)).map(c=>{const b=balOf(c.id);return `<div class="cd pick" data-x="cust" data-id="${c.id}"><div class="row"><b>${$e(c.name)}</b><span class="sp"></span><b dir="ltr" class="${b>0.004?'neg':''}">$${m2(b)}</b></div><div class="mu"><span dir="ltr">${$e(c.phone||'')}</span> · ${BRN[c.branch]}</div></div>`}).join('')||'<div class="mu" style="text-align:center;padding:20px">ما في زبائن.</div>';};q.oninput=draw;draw();}
+    if(S.tab==='cus'){const q=el.querySelector('#pp280-cq');const draw=()=>{const s=q.value.trim().toLowerCase();el.querySelector('#pp280-cl').innerHTML=S.customers.filter(c=>!s||(c.name+' '+(c.phone||'')).toLowerCase().includes(s)).map(c=>{const b=balOf(c.id);return `<div class="cd pick" data-x="cust" data-id="${c.id}"><div class="row"><b>${$e(c.name)}</b><span class="sp"></span><b dir="ltr" class="${b>0.004?'neg':''}">$${m2(b)}</b></div><div class="mu">${c.company?$e(c.company)+' · ':''}<span dir="ltr">${$e(c.phone||'')}</span> · ${BRN[c.branch]}${c.offers?' · 📣 عروض':''}${c.source==='store'?' · من المتجر':''}</div></div>`}).join('')||'<div class="mu" style="text-align:center;padding:20px">ما في زبائن.</div>';};q.oninput=draw;draw();}
   }
   async function openHome(){shell('الفواتير','<div class="sc"><div class="mu" style="text-align:center;padding:40px">جاري التحميل…</div></div>');try{await load();home();}catch(err){shell('الفواتير',`<div class="sc"><div class="cd">تعذّر التحميل: ${$e(err.message)}<br><br>تأكد إنك داخل بحساب المالك.</div></div>`);}}
 
@@ -9875,7 +9930,7 @@ window.addEventListener('change',async e=>{const o=document.getElementById('pp25
     const inv=S.sent.filter(i=>i.customer_id===id);const pays=S.payments.filter(p=>p.customer_id===id);
     const rows=[...inv.map(i=>({t:i.sent_at,h:`<span dir="ltr">${$e(i.number)}</span>${i.kind==='quote'?' <span class="mu">(عرض سعر)</span>':''}`,a:'$'+m2(i.total)})),...pays.map(p=>({t:p.created_at,h:'دفعة'+(p.note?' · '+$e(p.note):''),a:'− $'+m2(p.amount),cls:'pos',pid:p.id}))].sort((x,y)=>new Date(y.t)-new Date(x.t));
     const last=inv[0];
-    shell($e(c.name),`<div class="sc"><div class="cd" style="text-align:center"><div class="mu">الباقي عليه</div><div class="bal ${b>0.004?'neg':''}">$${m2(b)}</div><div class="mu">${last?'آخر فاتورة: <span dir="ltr">'+$e(last.number)+'</span> · '+new Date(last.sent_at).toLocaleDateString('en-GB'):'ما في فواتير بعد'}</div><div class="mu" style="margin-top:4px"><span dir="ltr">${$e(c.phone||'')}</span> · ${BRN[c.branch]}${Number(c.discount)>0?` · 🔒 حسم ${c.discount}%`:''}</div></div>
+    shell($e(c.name),`<div class="sc"><div class="cd" style="text-align:center"><div class="mu">الباقي عليه</div><div class="bal ${b>0.004?'neg':''}">$${m2(b)}</div><div class="mu">${last?'آخر فاتورة: <span dir="ltr">'+$e(last.number)+'</span> · '+new Date(last.sent_at).toLocaleDateString('en-GB'):'ما في فواتير بعد'}</div><div class="mu" style="margin-top:4px">${c.company?$e(c.company)+' · ':''}<span dir="ltr">${$e(c.phone||'')}</span> · ${BRN[c.branch]}${Number(c.discount)>0?` · 🔒 حسم ${c.discount}%`:''}${c.offers?' · 📣 مشترك بالعروض':''}</div></div>
 <div class="grid2"><button class="btn" data-x="pay">💵 تسجيل دفعة</button><button class="btn o" data-x="stmt">📄 كشف حساب</button></div>
 <div class="grid2" style="margin-top:8px"><button class="btn o" data-x="stmtwa">💬 إرسال الكشف واتساب</button><button class="btn o" data-x="editcust">✏️ تعديل الزبون</button></div>
 <div class="cd" style="margin-top:10px">${rows.map(r=>`<div class="row" style="padding:9px 0;border-bottom:1px solid #f2efe6"><span class="sp">${r.h}<br><span class="mu">${new Date(r.t).toLocaleDateString('en-GB')}</span></span><b dir="ltr" class="${r.cls||''}">${r.a}</b>${r.pid?`<button class="ic" data-x="delpay" data-id="${r.pid}" style="background:#fdecec;margin-inline-start:6px">✕</button>`:''}</div>`).join('')||'<div class="mu">ما في حركات.</div>'}</div>
