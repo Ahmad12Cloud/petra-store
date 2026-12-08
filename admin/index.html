@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V287">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V288">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1467,7 +1467,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V287';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V288';const PP_IMG_RE=/^https:\/\/akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -2456,7 +2456,7 @@ function edit(p){
       ${input('nameEn','اسم المنتج بالإنجليزي','English name',p?.nameEn,'maxlength="180"')}
       ${input('barcode','الباركود','Barcode',p?.barcode,'maxlength="120"')}
       <label class="stack">🗂 القسم${p?'':' (إجباري)'}<select class="field" name="category" ${p?'':'required'}>${p?'':'<option value="">— اختر القسم —</option>'}<option value="" ${p&&!p.category?'selected':''}>بدون قسم</option>${[...new Set([...allCategories(),p?.category].filter(Boolean))].map(c=>`<option value="${esc(c)}" ${p?.category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
-      <label class="stack full">📏 القياسات / الخيارات المتاحة (اختياري)<textarea class="field" name="sizes" rows="2" placeholder="مثلاً: 2A, 4A, 6A, 10A, 16A, 20A, 25A, 32A, 40A, 50A, 63A">${esc((p?.sizes||[]).join(', '))}</textarea><small>افصل بفاصلة أو سطر جديد. الزبون لازم يختار واحد منها قبل الطلب، وبيظهر بالطلب اللي بينبعتلك على واتساب.</small><button type="button" class="btn small" data-action="pp64-breaker">⚡ تعبئة قياسات القواطع 2→63 أمبير</button></label>
+      <label class="stack full">📏 القياسات / الخيارات المتاحة (اختياري)<textarea class="field" name="sizes" rows="2" placeholder="مثلاً: 2A, 4A, 6A, 10A, 16A, 20A, 25A, 32A, 40A, 50A, 63A">${esc((p?.sizes||[]).join(', '))}</textarea><input type="hidden" name="sizesOff" value="${esc((p?.sizesOff||[]).join(', '))}"><small>افصل بفاصلة أو سطر جديد. الزبون لازم يختار واحد منها قبل الطلب، وبيظهر بالطلب اللي بينبعتلك على واتساب.</small><button type="button" class="btn small" data-action="pp64-breaker">⚡ تعبئة قياسات القواطع 2→63 أمبير</button></label>
       <label class="stack">اسم الخيار (اختياري)<input class="field" name="sizeLabel" value="${esc(p?.sizeLabel||'')}" placeholder="القياس (الافتراضي)"></label><input type="hidden" name="sizePrices" value="${esc(JSON.stringify(p?.sizePrices||{}))}">
       <label class="stack full">🏷 سطر مواصفات قصير يظهر على البطاقة<input class="field" name="specLine" maxlength="120" value="${esc(p?.specLine||'')}" placeholder="مثلاً: 1P · 2–63A · 6kA · 230/400V"></label>
       <label class="stack full">📋 جدول المواصفات (سطر لكل مواصفة بالشكل: الاسم: القيمة)<textarea class="field" name="specTable" rows="5" placeholder="عدد الأقطاب: 1P&#10;التيار المقنن: 2 - 63 A&#10;قدرة القطع: 6 kA">${esc(p?.specTable||'')}</textarea></label>
@@ -2506,7 +2506,7 @@ async function saveProduct(){
  if((price!==''&&(!Number.isFinite(+price)||+price<0))||(stock!==''&&!/^\d+$/.test(stock))){note('راجع السعر والكمية');return;}
  const visibility={showName:fd.has('showName'),showPrice:fd.has('showPrice'),showDesc:fd.has('showDesc'),showCode:fd.has('showCode'),showCategory:fd.has('showCategory'),showBrandModel:fd.has('showBrandModel'),showSpecs:fd.has('showSpecs')};
  const p={id:old?.id||id(),demoOnly:old?.demoOnly===true,createdAt:old?.createdAt||Date.now(),
- nameAr:v('nameAr'),nameEn:v('nameEn'),sku,productCode,pp49CodeMode:mode,pp49CodePrefix:prefix,code2:fd.has('pp247code2')?v('pp247code2'):(old?.code2||''),...(old&&old.pp247Seen?{pp247Seen:true}:{}),...(old&&old.pp247HiddenAt?{pp247HiddenAt:old.pp247HiddenAt}:{}),barcode:v('barcode'),category:v('category'),sizes:ppParseSizes(v('sizes')),sizePrices:ppCleanSP(v('sizePrices'),ppParseSizes(v('sizes'))),sizeLabel:v('sizeLabel'),...ppEnSave(old,v),blocks:pp96Take(old),...(old&&old.optDetails?{optDetails:old.optDetails}:{}),specLine:v('specLine'),specTable:v('specTable'),datasheet:v('datasheet'),brand:v('brand'),model:v('model'),
+ nameAr:v('nameAr'),nameEn:v('nameEn'),sku,productCode,pp49CodeMode:mode,pp49CodePrefix:prefix,code2:fd.has('pp247code2')?v('pp247code2'):(old?.code2||''),...(old&&old.pp247Seen?{pp247Seen:true}:{}),...(old&&old.pp247HiddenAt?{pp247HiddenAt:old.pp247HiddenAt}:{}),barcode:v('barcode'),category:v('category'),sizes:ppParseSizes(v('sizes')),sizesOff:ppParseSizes(v('sizesOff')),sizePrices:ppCleanSP(v('sizePrices'),ppParseSizes(v('sizes'))),sizeLabel:v('sizeLabel'),...ppEnSave(old,v),blocks:pp96Take(old),...(old&&old.optDetails?{optDetails:old.optDetails}:{}),specLine:v('specLine'),specTable:v('specTable'),datasheet:v('datasheet'),brand:v('brand'),model:v('model'),
  currency:v('currency')||'USD',price:price===''?null:((v('priceMax')!==''&&Number(v('priceMax'))>=0&&Number(v('priceMax'))<Number(price))?Number(v('priceMax')):Number(price)),priceMax:(v('priceMax')===''||price===''||Number(v('priceMax'))===Number(price))?null:Math.max(Number(v('priceMax')),Number(price)),stock:stock===''?null:Number(stock),specs:v('specs'),
  descriptionAr:v('descriptionAr'),descriptionEn:v('descriptionEn'),images:[...formImages],
  photoBg:fd.has('customPhotoBg')?safeColor(fd.get('photoBg'),safeColor(state.settings.productPhotoBg,'#ffffff')):'',
@@ -5429,6 +5429,7 @@ function pp69MarkOut(p){
 `;document.head.appendChild(st);})();
 function pp69Pills(list,attr){return list.map((s,i)=>`<span class="pp69-pill">${esc(s)}<button type="button" ${attr}="${i}" aria-label="حذف">✕</button></span>`).join('')||'<small>لا توجد قياسات</small>';}
 /* 1) product edit form: chip editor kept in sync with the sizes textarea */
+function pp69Off(ta,add,rm){const h=ta.closest('form')?.querySelector('[name="sizesOff"]');if(!h)return;const k=x=>String(x).replace(/\s+/g,'').toUpperCase();let l=ppParseSizes(h.value).filter(x=>k(x)!==k(add||rm||''));if(add)l.push(add);h.value=l.join(', ');}
 function pp69FormSync(ta){
   const box=ta.parentElement.querySelector('.pp69-form');if(!box)return;
   box.querySelector('.pp69-list').innerHTML=pp69Pills(ppParseSizes(ta.value),'data-pp69-fdel');
@@ -5446,8 +5447,8 @@ document.addEventListener('click',e=>{
   e.preventDefault();e.stopImmediatePropagation();
   const ta=(d||a).closest('label,div.pp69-form')?.closest('form')?.querySelector('textarea[name="sizes"]');if(!ta)return;
   const list=ppParseSizes(ta.value);
-  if(d)list.splice(+d.dataset.pp69Fdel,1);
-  else{const inp=a.parentElement.querySelector('[data-pp69-fin]');const v=(inp.value||'').trim();if(!v)return;if(!list.includes(v))list.push(v);inp.value='';}
+  if(d){const gone=list.splice(+d.dataset.pp69Fdel,1)[0];pp69Off(ta,gone,null);}
+  else{const inp=a.parentElement.querySelector('[data-pp69-fin]');const v=(inp.value||'').trim();if(!v)return;if(!list.includes(v))list.push(v);pp69Off(ta,null,v);inp.value='';}
   ta.value=list.join(', ');ta.dispatchEvent(new Event('input',{bubbles:true}));
 },true);
 /* 2) product page, owner only: delete / add sizes directly, saved immediately */
@@ -5468,9 +5469,10 @@ document.addEventListener('click',async e=>{
   e.preventDefault();e.stopImmediatePropagation();
   const own=e.target.closest('#pp69-own');const p=state.products.find(x=>x.id===own?.dataset.id);if(!p||!visibleAdmin())return;
   const list=ppSizes(p).slice();
-  if(d)list.splice(+d.dataset.pp69Ddel,1);
-  else{const inp=own.querySelector('[data-pp69-din]');const v=(inp.value||'').trim();if(!v)return;if(!list.includes(v))list.push(v);}
-  p.sizes=list;await changed();detail(p);note('✓ '+T('تم حفظ القياسات','Sizes saved'));
+  const kk=x=>String(x).replace(/\s+/g,'').toUpperCase();let off=(Array.isArray(p.sizesOff)?p.sizesOff:[]).slice();
+  if(d){const gone=list.splice(+d.dataset.pp69Ddel,1)[0];if(gone)off=off.filter(x=>kk(x)!==kk(gone)).concat(gone);}
+  else{const inp=own.querySelector('[data-pp69-din]');const v=(inp.value||'').trim();if(!v)return;if(!list.includes(v))list.push(v);off=off.filter(x=>kk(x)!==kk(v));}
+  p.sizesOff=off;p.sizes=list;await changed();detail(p);note('✓ '+T('تم حفظ القياسات','Sizes saved'));
 },true);
 
 document.addEventListener('change',async e=>{
@@ -7030,6 +7032,7 @@ try{(function(){
 .pp115 .c{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:flex-end}
 .pp115 .c button{font:800 13px/1.2 inherit;font-family:inherit;border-radius:999px;padding:7px 11px;border:1.5px dashed #c8962e;background:#fff;color:#5a3b00;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pp115 .c button.ok{border:1.5px solid #9bc59b;background:#eef8ee;color:#2f6b2f}
+.pp115 .c button.dx{border:1.5px solid #e3b4b0;background:#fdeceb;color:#b00;padding:7px 9px;margin-inline-start:-4px}
 .pp115 .c button:active{transform:scale(.94)}
 .pp115 .c button:disabled{opacity:.5}
 .pp115 button.f{margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(#f9d978,#e2ad3e);font:800 15px/1.3 inherit;font-family:inherit;color:#2a1d0a}
@@ -7045,9 +7048,9 @@ try{(function(){
   const amp=s=>{const m=key(s).match(/^(\d+(?:\.\d+)?)A$/);return m?+m[1]:null;};
   /* V228: the «📐 read from name» size helper is for breakers only (its size series stops at 125A) */
   const pp228Brk=t=>/قاطع|قواطع|ديجونكتور|ديجنتير|mcb|mccb|rcbo|rccb|breaker/i.test(String(t||''));
-  function plan(name,have){
-    const r=range(name);if(!r)return null;
-    const sug=SER.filter(v=>v>=r[0]&&v<=r[1]).map(v=>v+'A');if(!sug.length)return null;
+  function plan(name,have,off){
+    const r=range(name);if(!r)return null;const ok=new Set((off||[]).map(key));
+    const sug=SER.filter(v=>v>=r[0]&&v<=r[1]).map(v=>v+'A').filter(x=>!ok.has(key(x))||have.some(h=>key(h)===key(x)));if(!sug.length)return null;
     const hk=new Set(have.map(key));const miss=sug.filter(x=>!hk.has(key(x)));
     return {r,sug,hk,miss};
   }
@@ -7058,7 +7061,7 @@ try{(function(){
   function html(pl,attr){
     return '<div class="h">📐 قريت من اسم المنتج: <span>'+pl.r[0]+'A → '+pl.r[1]+'A</span></div>'+
       '<div class="s">اضغط على أي قياس: ✓ = موجود (اضغط لتشيله) · ＋ = ناقص (اضغط لتضيفه)</div>'+
-      '<div class="c">'+pl.sug.map(x=>pl.hk.has(key(x))?'<button type="button" class="ok" data-pp116-tog="'+esc(x)+'">✓ '+esc(x)+'</button>':'<button type="button" data-pp116-tog="'+esc(x)+'">＋ '+esc(x)+'</button>').join('')+'</div>'+
+      '<div class="c">'+pl.sug.map(x=>pl.hk.has(key(x))?'<button type="button" class="ok" data-pp116-tog="'+esc(x)+'">✓ '+esc(x)+'</button>':'<button type="button" data-pp116-tog="'+esc(x)+'">＋ '+esc(x)+'</button><button type="button" class="dx" data-pp116-off="'+esc(x)+'" title="إخفاء هذا القياس">✕</button>').join('')+'</div>'+
       (pl.miss.length?'<button type="button" class="f" '+attr+'>⚡ عبّي القياسات الناقصة ('+pl.miss.length+') بكبسة</button>':'<button type="button" class="f" disabled>✓ كل القياسات موجودة</button>')+
       '<div class="n">ما بيمسح شي موجود، وما بيغيّر علامات «نفد» ولا الأسعار</div>';
   }
@@ -7066,7 +7069,7 @@ try{(function(){
   function sync(){
     const own=document.getElementById('pp69-own');
     if(own){const p=state.products.find(x=>x.id===own.dataset.id);
-      if(p){const pl=pp228Brk((p.category||'')+' '+(p.nameAr||'')+' '+(p.nameEn||''))?(plan(p.nameAr,ppSizes(p))||plan(p.nameEn,ppSizes(p))):null,sig=pl?JSON.stringify([pl.r,pl.miss,ppSizes(p)]):'';
+      if(p){const pl=pp228Brk((p.category||'')+' '+(p.nameAr||'')+' '+(p.nameEn||''))?(plan(p.nameAr,ppSizes(p),p.sizesOff)||plan(p.nameEn,ppSizes(p),p.sizesOff)):null,sig=pl?JSON.stringify([pl.r,pl.miss,ppSizes(p),p.sizesOff||[]]):'';
         let b=own.querySelector(':scope > .pp115');const pre=own.querySelector('[data-pp69-preset]');
         if(pre)pre.style.display=pl?'none':'';
         if(!pl){b?.remove();}
@@ -7075,7 +7078,7 @@ try{(function(){
     /* 2) add / edit product form */
     document.querySelectorAll('form textarea[name="sizes"]').forEach(ta=>{
       const f=ta.closest('form'),nm=f&&f.querySelector('[name="nameAr"]'),en=f&&f.querySelector('[name="nameEn"]');if(!f)return;
-      const have=ppParseSizes(ta.value),ct=f.querySelector('[name="category"]'),pl=pp228Brk((ct?.value||'')+' '+(nm?.value||'')+' '+(en?.value||''))?(plan(nm?.value,have)||plan(en?.value,have)):null,sig=pl?JSON.stringify([pl.r,pl.miss,have]):'';
+      const have=ppParseSizes(ta.value),ct=f.querySelector('[name="category"]'),pl=pp228Brk((ct?.value||'')+' '+(nm?.value||'')+' '+(en?.value||''))?(plan(nm?.value,have,ppParseSizes(f.querySelector('[name="sizesOff"]')?.value))||plan(en?.value,have,ppParseSizes(f.querySelector('[name="sizesOff"]')?.value))):null,sig=pl?JSON.stringify([pl.r,pl.miss,have,f.querySelector('[name="sizesOff"]')?.value||'']):'';
       const anchor=f.querySelector('.pp69-form')||ta;let b=f.querySelector('.pp115');
       const pre=f.querySelector('[data-action="pp64-breaker"]');if(pre)pre.style.display=pl?'none':'';
       if(!pl){b?.remove();return;}
@@ -7088,29 +7091,37 @@ try{(function(){
   document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('form [name="nameAr"],form [name="nameEn"],form textarea[name="sizes"]'))q();},true);
   q();
   document.addEventListener('click',async e=>{
+    const dx=e.target.closest&&e.target.closest('.pp115 [data-pp116-off]');
+    if(dx){e.preventDefault();e.stopImmediatePropagation();if(!visibleAdmin())return;
+      const x=dx.dataset.pp116Off,own=dx.closest('#pp69-own');
+      if(own){const p=state.products.find(y=>y.id===own.dataset.id);if(!p)return;p.sizesOff=(Array.isArray(p.sizesOff)?p.sizesOff:[]).filter(y=>key(y)!==key(x)).concat(x);
+        try{await changed();}catch(err){try{pp97Err('إخفاء قياس',err)}catch(_){}}
+        detail(p);note('✕ انشال '+x+' — محفوظ');return;}
+      const ta=dx.closest('form')?.querySelector('textarea[name="sizes"]');if(!ta)return;
+      pp69Off(ta,x,null);ta.dispatchEvent(new Event('input',{bubbles:true}));note('✕ انشال '+x);return;}
     const tg=e.target.closest&&e.target.closest('.pp115 [data-pp116-tog]');
     if(tg){e.preventDefault();e.stopImmediatePropagation();if(!visibleAdmin()||tg.disabled)return;
       const x=tg.dataset.pp116Tog,k=key(x),own=tg.closest('#pp69-own');
       const flip=list=>{const has=list.some(v=>key(v)===k);return {has,next:has?list.filter(v=>key(v)!==k):merge(list,[x])};};
       if(own){const p=state.products.find(y=>y.id===own.dataset.id);if(!p)return;
         own.querySelectorAll('.pp115 [data-pp116-tog]').forEach(z=>z.disabled=true);
-        const r=flip(ppSizes(p));p.sizes=r.next;
+        const r=flip(ppSizes(p));p.sizes=r.next;{let o=(Array.isArray(p.sizesOff)?p.sizesOff:[]).filter(y=>key(y)!==k);if(r.has)o.push(x);p.sizesOff=o;}
         try{await changed();}catch(err){try{pp97Err('تعديل القياسات',err)}catch(_){}}
         detail(p);note(r.has?'✕ انشال '+x+' — محفوظ':'✅ انضاف '+x+' — محفوظ');return;}
       const ta=tg.closest('form')?.querySelector('textarea[name="sizes"]');if(!ta)return;
-      const r=flip(ppParseSizes(ta.value));ta.value=r.next.join(', ');ta.dispatchEvent(new Event('input',{bubbles:true}));
+      const r=flip(ppParseSizes(ta.value));ta.value=r.next.join(', ');pp69Off(ta,r.has?x:null,r.has?null:x);ta.dispatchEvent(new Event('input',{bubbles:true}));
       note(r.has?'✕ انشال '+x:'✅ انضاف '+x);return;}
     const b=e.target.closest&&e.target.closest('[data-pp115-fill],[data-pp115-form]');if(!b)return;
     e.preventDefault();e.stopImmediatePropagation();if(!visibleAdmin())return;
     if(b.hasAttribute('data-pp115-fill')){
       const own=b.closest('#pp69-own'),p=state.products.find(x=>x.id===own?.dataset.id);if(!p)return;
-      const have=ppSizes(p),pl=plan(p.nameAr,have)||plan(p.nameEn,have);if(!pl||!pl.miss.length)return;
+      const have=ppSizes(p),pl=plan(p.nameAr,have,p.sizesOff)||plan(p.nameEn,have,p.sizesOff);if(!pl||!pl.miss.length)return;
       b.disabled=true;p.sizes=merge(have,pl.miss);
       try{await changed();}catch(err){try{pp97Err('تعبئة القياسات',err)}catch(_){}}
       detail(p);note('✅ انضاف '+pl.miss.length+' قياس — محفوظ');return;
     }
     const f=b.closest('form'),ta=f?.querySelector('textarea[name="sizes"]');if(!ta)return;
-    const have=ppParseSizes(ta.value),pl=plan(f.querySelector('[name="nameAr"]')?.value,have)||plan(f.querySelector('[name="nameEn"]')?.value,have);if(!pl||!pl.miss.length)return;
+    const have=ppParseSizes(ta.value),off=ppParseSizes(f.querySelector('[name="sizesOff"]')?.value),pl=plan(f.querySelector('[name="nameAr"]')?.value,have,off)||plan(f.querySelector('[name="nameEn"]')?.value,have,off);if(!pl||!pl.miss.length)return;
     ta.value=merge(have,pl.miss).join(', ');ta.dispatchEvent(new Event('input',{bubbles:true}));note('✅ انضاف '+pl.miss.length+' قياس — كمّل واحفظ المنتج');
   },true);
 })();}catch(e){try{console.error('V115',e)}catch(_){}}
@@ -7528,7 +7539,7 @@ function pp123Hash(){
 }
 const PP123_GROUP=(()=>{const m={};
   ['images'].forEach(k=>m[k]='images');
-  ['sizes','soldOut','soldOutText','sizeLabel'].forEach(k=>m[k]='sizes');
+  ['sizes','sizesOff','soldOut','soldOutText','sizeLabel'].forEach(k=>m[k]='sizes');
   ['price','priceMax','sizePrices','currency','stock'].forEach(k=>m[k]='prices');
   ['active'].forEach(k=>m[k]='vis');['is_demo','demoOnly'].forEach(k=>m[k]='never'); /* V207: staff may show/hide their department's products */
   return k=>m[k]||'text';})();
