@@ -294,7 +294,7 @@ ${v.status==='sent'?`<div class="mu" style="margin-top:8px;text-align:center">ب
     if(!c.phone){note('الزبون ما عنده رقم واتساب — عدّل الزبون وزيد رقمه');return;}
     const w=window.open('about:blank','_blank');
     try{await saveCur();const n=await rpc('pp_invoice_send',{p_id:v.id});v.number=n;v.status='sent';
-      const txt=`مرحباً ${c.name}،\n${v.kind==='quote'?'عرض السعر':'فاتورتكم'}${resend?' المعدّلة':''} من Petra Power Energy\n${v.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: ${n} · القيمة: $${m2(calc(v).total)}\nhttps://petrapowerstore.com/i/?${v.code}`;
+      const txt=`مرحباً \u2068${c.name}\u2069،\n${v.kind==='quote'?'عرض السعر':'فاتورتكم'}${resend?' المعدّلة':''} من \u2066Petra\u00A0Power\u00A0Energy\u2069\n${v.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: \u2066${n}\u2069\nالقيمة: \u2066$${m2(calc(v).total)}\u2069\nhttps://petrapowerstore.com/i/?${v.code}`;
       waOpen(w,c.phone,txt);note('انبعتت ✓');await load();S.tab='inv';home();}
     catch(err){try{w&&w.close()}catch(_){}note('ما انبعتت: '+err.message);}
   }
@@ -305,7 +305,7 @@ ${v.status==='sent'?`<div class="mu" style="margin-top:8px;text-align:center">ب
     d.addEventListener('click',async e=>{const t=e.target.closest('[data-y]');if(!t)return;
       if(t.dataset.y==='pdf'){window.open(url,'_blank');}
       if(t.dataset.y==='edit'){closePop();S.cur=JSON.parse(JSON.stringify(i));review();return;}
-      if(t.dataset.y==='wa'&&c){waOpen(window.open('about:blank','_blank'),c.phone,`مرحباً ${c.name}،\n${i.kind==='quote'?'عرض السعر':'فاتورتكم'} من Petra Power Energy\n${i.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: ${i.number} · القيمة: $${m2(i.total)}\nhttps://petrapowerstore.com/i/?${i.code}`);}
+      if(t.dataset.y==='wa'&&c){waOpen(window.open('about:blank','_blank'),c.phone,`مرحباً \u2068${c.name}\u2069،\n${i.kind==='quote'?'عرض السعر':'فاتورتكم'} من \u2066Petra\u00A0Power\u00A0Energy\u2069\n${i.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: \u2066${i.number}\u2069\nالقيمة: \u2066$${m2(i.total)}\u2069\nhttps://petrapowerstore.com/i/?${i.code}`);}
       if(t.dataset.y==='void'){if(!confirm('أكيد بدك تلغي الفاتورة '+i.number+'؟ بتنشال من كشف الحساب.'))return;try{await api('/rest/v1/pp_invoices?id=eq.'+i.id,{method:'PATCH',body:JSON.stringify({status:'void'})});closePop();await load();home();note('انلغت');}catch(err){note(err.message)}}});
   }
   /* customer page */
