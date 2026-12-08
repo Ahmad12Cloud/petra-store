@@ -68,7 +68,7 @@
       let r=null;try{r=await anonRpc('pp_place_order',{p_branch:branch,p_lines:lines,p_note:note||'',p_name:c.name,p_company:c.company||'',p_phone:c.phone,p_offers:!!c.offers},5000)}catch(_){}
       let msg;
       if(r&&r.no){
-        msg=`*${T('طلب جديد من متجر Petra Power Energy','New order — Petra Power Energy store')}*\n${T('الفاتورة رقم','Invoice No.')} ${r.no}\n${T('الاسم','Name')}: ${c.company?c.company+' — ':''}${c.name}\n${T('القيمة','Total')}: $${m2(r.total)}${note?'\n'+T('ملاحظة','Note')+': '+note:''}\n📄 https://petrapowerstore.com/i/?t=${r.token}`;
+        msg=`*Petra Power Energy* · ${T('طلب جديد','New order')}\n${r.no} · $${m2(r.total)}${note?'\n'+T('ملاحظة','Note')+': '+note:''}`;
       }else{msg=text+'\n\n'+T('الاسم','Name')+': '+c.name+(c.company?' — '+c.company:'')+'\n'+T('الموبايل','Mobile')+': '+c.phone;}
       waOpen(w,phone,msg);
     }
@@ -189,7 +189,7 @@
     const nD=S.drafts.length;
     let list='';
     if(S.tab==='new'){
-      list=S.drafts.map(i=>{const c=custOf(i.customer_id);return `<div class="cd"><div class="row"><b style="font-size:17px">${$e(c?c.name:(i.source==='store'?'طلب من المتجر':'مسودة'))}</b><span class="sp"></span><span class="pill">${i.source==='store'?'طلب متجر · وصلت للزبون':'مسودة'}</span></div><div class="mu" style="margin:6px 0 10px">${(i.items||[]).length} بنود · ${BRN[i.branch]} · ${ago(i.created_at)}${i.order_no?` · <span dir="ltr">${i.order_no}</span>`:''}</div><div class="row"><b style="font-size:20px;direction:ltr">$${m2(i.total)}</b><span class="sp"></span><button class="btn y" data-x="open" data-id="${i.id}">راجع وأرسل ←</button></div></div>`}).join('')||'<div class="mu" style="text-align:center;padding:30px">ما في طلبات جديدة.</div>';
+      list=S.drafts.map(i=>{const c=custOf(i.customer_id);return `<div class="cd"><div class="row"><b style="font-size:17px">${$e(c?c.name:(i.source==='store'?'طلب من المتجر':'مسودة'))}</b><span class="sp"></span><span class="pill">${i.source==='store'?'طلب متجر':'مسودة'}</span></div><div class="mu" style="margin:6px 0 10px">${(i.items||[]).length} بنود · ${BRN[i.branch]} · ${ago(i.created_at)}${i.order_no?` · <span dir="ltr">${i.order_no}</span>`:''}</div><div class="row"><b style="font-size:20px;direction:ltr">$${m2(i.total)}</b><span class="sp"></span><button class="btn y" data-x="open" data-id="${i.id}">راجع وأرسل ←</button></div></div>`}).join('')||'<div class="mu" style="text-align:center;padding:30px">ما في طلبات جديدة.</div>';
       list+='<div class="mu" style="text-align:center;margin-top:8px">طلبات الزبائن من المتجر بتوصل هون لحالها، محسوبة وجاهزة.</div>';
     }else if(S.tab==='inv'){
       list=S.sent.map(i=>{const c=custOf(i.customer_id);return `<div class="cd pick" data-x="sentinv" data-id="${i.id}"><div class="row"><b dir="ltr">${$e(i.number)}</b><span class="mu">${i.kind==='quote'?' · عرض سعر':''}</span><span class="sp"></span><b dir="ltr">$${m2(i.total)}</b></div><div class="mu">${$e(c?c.name:'—')} · ${new Date(i.sent_at).toLocaleDateString('en-GB')}</div></div>`}).join('')||'<div class="mu" style="text-align:center;padding:30px">ما في فواتير بعد.</div>';
@@ -220,8 +220,8 @@
 <div class="cd" style="padding:4px 12px">${items||'<div class="mu" style="padding:14px;text-align:center">ما في بنود.</div>'}<button class="btn o" data-x="additem" style="width:100%;margin:10px 0">＋ إضافة بند</button></div>
 <div class="cd"><div class="row"><span>إظهار ما يعادل ${v.branch==='SY'?'بالليرة السورية':'بالليرة اللبنانية'}</span><span class="sp"></span><button class="sw ${v.fx.show?'on':''}" data-x="fx" aria-label="إظهار"><i></i></button></div>${v.fx.show?`<div class="row" style="margin-top:10px"><span class="mu">سعر الصرف اليوم: 1 USD =</span><input id="pp280-rate" type="number" inputmode="numeric" value="${v.fx.rate||''}" style="width:110px;direction:ltr"><span class="mu">${cur}</span></div>${localStorage.getItem('pp280-rate-'+v.branch)?`<div class="mu" style="margin-top:4px">آخر سعر كتبته: ${$e(localStorage.getItem('pp280-rate-'+v.branch))}</div>`:''}`:''}</div>
 <div class="tot"><span>الإجمالي</span><b>$${m2(sum(v.items))}</b></div>
-<div class="grid2"><button class="btn o" data-x="preview">👁 معاينة PDF</button><button class="btn" data-x="send">✅ موافق وإرسال</button></div>
-<div class="grid2" style="margin-top:8px"><button class="btn o" data-x="save">💾 حفظ مسودة</button>${v.id?'<button class="btn r" data-x="del">🗑️ حذف المسودة</button>':'<span></span>'}</div>
+<div class="grid2"><button class="btn o" data-x="preview">👁 معاينة PDF</button><button class="btn" data-x="send">${v.status==='sent'?'✅ حفظ وإعادة إرسال':'✅ موافق وإرسال'}</button></div>
+${v.status==='sent'?`<div class="mu" style="margin-top:8px;text-align:center">بيضل نفس الرقم <b dir="ltr">${$e(v.number)}</b> ونفس الرابط — الزبون بيشوف النسخة المعدّلة.</div>`:`<div class="grid2" style="margin-top:8px"><button class="btn o" data-x="save">💾 حفظ مسودة</button>${v.id?'<button class="btn r" data-x="del">🗑️ حذف المسودة</button>':'<span></span>'}</div>`}
 <div class="mu" style="margin-top:12px;text-align:center">الحسم ما بيبين للزبون — بيبين بس السعر النهائي لكل بند.</div></div>`,true);
   }
   function readInputs(){const el=document.getElementById('pp280');if(!el||!S.cur)return;el.querySelectorAll('.it input').forEach(i=>{const it=S.cur.items[+i.dataset.k];if(!it)return;const n=Number(i.value);it[i.dataset.f]=i.dataset.f==='qty'?Math.max(1,Math.round(n||1)):Math.max(0,Math.round((n||0)*100)/100);});const r=el.querySelector('#pp280-rate');if(r&&S.cur.fx){S.cur.fx.rate=Number(r.value)||0;}}
@@ -229,7 +229,7 @@
     readInputs();const v=S.cur;const row={branch:v.branch,kind:v.kind||'invoice',customer_id:v.customer_id||null,items:v.items||[],total:sum(v.items),fx:v.fx||{show:false},note:v.note||''};
     if(v.fx&&v.fx.show&&v.fx.rate)localStorage.setItem('pp280-rate-'+v.branch,String(v.fx.rate));
     if(v.id){await api('/rest/v1/pp_invoices?id=eq.'+v.id,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});}
-    else{const r=await api('/rest/v1/pp_invoices',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({...row,status:'draft',source:'admin'})});v.id=r[0].id;v.token=r[0].token;v.created_at=r[0].created_at;}
+    else{const r=await api('/rest/v1/pp_invoices',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({...row,status:'draft',source:'admin'})});v.id=r[0].id;v.token=r[0].token;v.code=r[0].code;v.created_at=r[0].created_at;}
     v.total=row.total;
   }
   function previewData(v){const c=custOf(v.customer_id);return {number:v.number||'— مسودة —',kind:v.kind,branch:v.branch,order_no:v.order_no,customer:c?c.name:'—',phone:c?c.phone:'',date:new Date().toLocaleDateString('en-GB'),items:v.items,total:sum(v.items),fx:v.fx};}
@@ -273,22 +273,23 @@
   }
   /* approve & send */
   async function approveSend(){
-    readInputs();const v=S.cur,c=custOf(v.customer_id);
+    readInputs();const v=S.cur,c=custOf(v.customer_id);const resend=v.status==='sent';
     if(!c){note('اختر الزبون أول');return;}if(!(v.items||[]).length){note('ما في بنود');return;}
     if(!c.phone){note('الزبون ما عنده رقم واتساب — عدّل الزبون وزيد رقمه');return;}
     const w=window.open('about:blank','_blank');
     try{await saveCur();const n=await rpc('pp_invoice_send',{p_id:v.id});v.number=n;v.status='sent';
-      const txt=`مرحباً، هذه ${v.kind==='quote'?'عرض السعر':'فاتورتكم'} رقم ${n} من Petra Power Energy بقيمة $${m2(sum(v.items))}\n📄 https://petrapowerstore.com/i/?t=${v.token}`;
+      const txt=`*Petra Power Energy*\n${v.kind==='quote'?'عرض سعر':'فاتورة'}${resend?' (معدّلة)':''} ${n} · $${m2(sum(v.items))}\npetrapowerstore.com/i/?${v.code}`;
       waOpen(w,c.phone,txt);note('انبعتت ✓');await load();S.tab='inv';home();}
     catch(err){try{w&&w.close()}catch(_){}note('ما انبعتت: '+err.message);}
   }
   /* sent invoice actions */
   function sentInvoice(id){
-    const i=S.sent.find(x=>x.id===id);if(!i)return;const c=custOf(i.customer_id);const url='https://petrapowerstore.com/i/?t='+i.token;
-    const d=pop(`<h3 dir="ltr" style="text-align:right">${$e(i.number)}</h3><div class="mu">${$e(c?c.name:'')} · $${m2(i.total)} · ${new Date(i.sent_at).toLocaleDateString('en-GB')}</div><div style="display:grid;gap:8px;margin-top:12px"><button class="btn" data-y="pdf">📄 فتح الفاتورة / PDF</button><button class="btn o" data-y="wa">💬 إعادة إرسال واتساب</button><button class="btn o" data-y="void" style="color:#c62828;border-color:#e9b4b4">✖ إلغاء الفاتورة</button></div>`);
+    const i=S.sent.find(x=>x.id===id);if(!i)return;const c=custOf(i.customer_id);const url='https://petrapowerstore.com/i/?'+i.code;
+    const d=pop(`<h3 dir="ltr" style="text-align:right">${$e(i.number)}</h3><div class="mu">${$e(c?c.name:'')} · $${m2(i.total)} · ${new Date(i.sent_at).toLocaleDateString('en-GB')}</div><div style="display:grid;gap:8px;margin-top:12px"><button class="btn" data-y="pdf">📄 فتح الفاتورة / PDF</button><button class="btn o" data-y="edit">✏️ تعديل الفاتورة (سعر / حسم / بنود)</button><button class="btn o" data-y="wa">💬 إعادة إرسال واتساب</button><button class="btn o" data-y="void" style="color:#c62828;border-color:#e9b4b4">✖ إلغاء الفاتورة</button></div>`);
     d.addEventListener('click',async e=>{const t=e.target.closest('[data-y]');if(!t)return;
       if(t.dataset.y==='pdf'){window.open(url,'_blank');}
-      if(t.dataset.y==='wa'&&c){waOpen(window.open('about:blank','_blank'),c.phone,`مرحباً، هذه ${i.kind==='quote'?'عرض السعر':'فاتورتكم'} رقم ${i.number} من Petra Power Energy بقيمة $${m2(i.total)}\n📄 ${url}`);}
+      if(t.dataset.y==='edit'){closePop();S.cur=JSON.parse(JSON.stringify(i));review();return;}
+      if(t.dataset.y==='wa'&&c){waOpen(window.open('about:blank','_blank'),c.phone,`*Petra Power Energy*\n${i.kind==='quote'?'عرض سعر':'فاتورة'} ${i.number} · $${m2(i.total)}\npetrapowerstore.com/i/?${i.code}`);}
       if(t.dataset.y==='void'){if(!confirm('أكيد بدك تلغي الفاتورة '+i.number+'؟ بتنشال من كشف الحساب.'))return;try{await api('/rest/v1/pp_invoices?id=eq.'+i.id,{method:'PATCH',body:JSON.stringify({status:'void'})});closePop();await load();home();note('انلغت');}catch(err){note(err.message)}}});
   }
   /* customer page */
@@ -328,8 +329,8 @@
       else if(x==='editcust')editCustomer(S.cust,c=>customerPage(c.id));
       else if(x==='pay')addPayment(S.cust);
       else if(x==='delpay'){if(!confirm('حذف هالدفعة؟'))return;await api('/rest/v1/pp_payments?id=eq.'+t.dataset.id,{method:'DELETE'});await load();customerPage(S.cust.id);}
-      else if(x==='stmt')window.open('/i/?s='+S.cust.token,'_blank');
-      else if(x==='stmtwa'){const c=S.cust;if(!c.phone){note('ما في رقم للزبون');return;}waOpen(window.open('about:blank','_blank'),c.phone,`مرحباً، هذا كشف حسابكم لدى Petra Power Energy — الرصيد المستحق $${m2(balOf(c.id))}\n📄 https://petrapowerstore.com/i/?s=${c.token}`);}
+      else if(x==='stmt')window.open('/i/?s='+S.cust.code,'_blank');
+      else if(x==='stmtwa'){const c=S.cust;if(!c.phone){note('ما في رقم للزبون');return;}waOpen(window.open('about:blank','_blank'),c.phone,`مرحباً، هذا كشف حسابكم لدى Petra Power Energy — الرصيد المستحق $${m2(balOf(c.id))}\npetrapowerstore.com/i/?s=${c.code}`);}
       else if(x==='pickcust'){readInputs();pickCustomer(setCustomer,S.cur.branch);}
       else if(x==='kind'){readInputs();S.cur.kind=t.dataset.v;review();}
       else if(x==='fx'){readInputs();S.cur.fx=S.cur.fx||{};S.cur.fx.show=!S.cur.fx.show;if(S.cur.fx.show&&!S.cur.fx.rate)S.cur.fx.rate=Number(localStorage.getItem('pp280-rate-'+S.cur.branch))||0;review();}
