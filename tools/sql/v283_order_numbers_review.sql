@@ -1,0 +1,4 @@
+-- V283 (applied as migration v283_order_numbers_review):
+-- pp_next_no: ORDER-0002 / LB-0002 / SY-0001 (no year; counters ORDER, LB, SY never reset) so WhatsApp doesn't link them as phone numbers.
+-- pp_public_order(code): customer sees status only ("قيد المراجعة") until the owner approves.
+-- pp_place_order returns {no, code, total}. Test drafts ORD-2026-0002..0004 deleted at the owner's request.

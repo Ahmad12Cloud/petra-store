@@ -68,7 +68,7 @@
       let r=null;try{r=await anonRpc('pp_place_order',{p_branch:branch,p_lines:lines,p_note:note||'',p_name:c.name,p_company:c.company||'',p_phone:c.phone,p_offers:!!c.offers},5000)}catch(_){}
       let msg;
       if(r&&r.no){
-        msg=`*Petra Power Energy* · ${T('طلب جديد','New order')}\n${r.no} · $${m2(r.total)}${note?'\n'+T('ملاحظة','Note')+': '+note:''}`;
+        msg=`*Petra Power Energy* · ${T('طلب جديد','New order')}\n${r.no} · $${m2(r.total)}${note?'\n'+T('ملاحظة','Note')+': '+note:''}${r.code?'\npetrapowerstore.com/i/?'+r.code:''}`;
       }else{msg=text+'\n\n'+T('الاسم','Name')+': '+c.name+(c.company?' — '+c.company:'')+'\n'+T('الموبايل','Mobile')+': '+c.phone;}
       waOpen(w,phone,msg);
     }
@@ -366,6 +366,13 @@ ${v.status==='sent'?`<div class="mu" style="margin-top:8px;text-align:center">ب
     if(M.on&&!confirm('أكيد بدك تخفي المتجر عن الزبائن؟ رح يشوفوا صفحة «قيد التحديث».'))return;
     try{await api('/rest/v1/pp_site_flags?id=eq.1',{method:'PATCH',body:JSON.stringify({maintenance:M,updated_at:now.toISOString()})});note(M.on?'🔴 المتجر مخفي عن الزبائن':'🟢 المتجر ظاهر للزبائن');maintPanel();}catch(err){note('ما انحفظ: '+err.message);}
   }
+
+  /* link from the order page: /admin/#pp280=<invoice id> opens it for review */
+  (function(){const m=/^#pp280=([0-9a-f-]{36})$/.exec(location.hash||'');if(!m)return;let n=0;
+    const tryOpen=async()=>{if(!(own()&&sess())){if(++n<40)return setTimeout(tryOpen,500);note('سجّل دخول المالك لتفتح الطلب');return;}
+      try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}
+      try{await load();const i=S.drafts.find(d=>d.id===m[1])||S.sent.find(d=>d.id===m[1]);if(!i){note('الطلب مش موجود');return;}S.cur=JSON.parse(JSON.stringify(i));review();}catch(err){note(err.message)}};
+    setTimeout(tryOpen,800);})();
 
   /* menu buttons (owner only) */
   new MutationObserver(()=>{const l=document.querySelector('#v12-menu .v12-menu-list');if(!l||l.querySelector('[data-pp280]')||!own())return;
