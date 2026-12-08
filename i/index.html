@@ -57,6 +57,30 @@ td.img{background:#13213f!important;text-align:center;width:96px}tr:nth-child(ev
 .msg{font:700 28px AR,Arial,sans-serif;text-align:center;color:#13213f;padding:120px 20px}
 body{background:#e9e9ee}
 .st td{font-size:16px}.st .what{font-family:AR,Arial}
+/* V285/V286 look */
+.ar{font-family:AR,Arial,sans-serif!important}
+td.img{padding:6px 0!important;text-align:center!important;vertical-align:middle!important}
+td.img img{display:block!important;margin:0 auto!important}
+th:first-child{text-align:center!important}
+.tot .row{border:0!important;border-left:6px solid #13213f!important;margin-bottom:6px;padding:9px 14px!important;font-size:17px!important;align-items:center}
+.tot .row b{font-size:19px}
+.tot .row.disc{background:#e8b53a!important;color:#13213f;font-weight:700}
+.tot .row.vat{background:#e3e8f2!important;color:#13213f}
+.strip>div:first-child b{font-size:23px!important;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;color:#13213f}
+.info .f.cl .l{display:block}
+.info .f.cl b{display:inline-block;font-size:19px;color:#13213f;background:#fbf3df;border-left:5px solid #e8b53a;padding:5px 12px;margin-top:5px}
+.bot{align-items:start!important}
+.tot .row{padding:5px 12px!important;font-size:14px!important;margin-bottom:4px!important;border-left-width:5px!important}
+.tot .row b{font-size:16px!important}
+.tot .row .ar{font-size:13px!important}
+.tot .row.sub{background:#f3eedf!important;color:#13213f}
+.gt{padding:8px 12px!important;margin-top:4px!important;font-size:15px}.gt b{font-size:22px!important}
+.bot{align-items:start!important}
+
+.tot .row{padding-right:8px!important}
+.tot .row.sub{background:transparent!important;border-left:0!important;border-bottom:1.5px solid #13213f!important;padding:5px 8px 6px 12px!important;margin-bottom:6px!important}
+.tot .row.sub b{font-size:17px!important}
+.gt{padding-right:8px!important}
 @page{size:1080px 1527px;margin:0}
 .own-flag{background:#fff3cf;color:#8a5d00;font:800 30px AR,Arial,sans-serif;text-align:center;padding:22px;direction:rtl}
 .own-act{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#fff;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px;box-shadow:0 -10px 30px #0003;direction:rtl}
@@ -96,16 +120,18 @@ function invoice(d){
   const sub=Math.round((d.items||[]).reduce((a,it)=>a+Number(it.qty)*Number(it.price),0)*100)/100,aj=d.adj||{},dv=Number(aj.dv)||0,vp=Number(aj.vat)||0;
   let disc=0;if(dv>0)disc=aj.dt==='amt'?Math.min(Math.round(dv*100)/100,sub):Math.round(sub*Math.min(dv,100))/100;
   const vatA=vp>0?Math.round(Math.round((sub-disc)*vp)/100*100)/100:0,hasAdj=disc>0||vatA>0;
-  const adjh=(disc>0?`<div class="row"><span>Discount${aj.dt==='amt'?'':' '+(+dv.toFixed(2))+'%'} / <span class="ar">حسم</span></span><b>−${m2(disc)}</b></div>`:'')+(vatA>0?`<div class="row"><span>TVA ${+vp.toFixed(2)}% / <span class="ar">ضريبة القيمة المضافة</span></span><b>${m2(vatA)}</b></div>`:'');
+  const adjh=(disc>0?`<div class="row disc"><span>Discount${aj.dt==='amt'?'':' '+(+dv.toFixed(2))+'%'} / <span class="ar">حسم</span></span><b>−${m2(disc)}</b></div>`:'')+(vatA>0?`<div class="row vat"><span>TVA ${+vp.toFixed(2)}% / <span class="ar">ضريبة القيمة المضافة</span></span><b>${m2(vatA)}</b></div>`:'');
+  const SIGA='<div><div class="ln"></div><b>Eng. Ahmad Diaa</b><span>Executive Engineer</span></div>',SIGI='<div><div class="ln"></div><b>Eng. Ibrahim Al-Ali</b><span>Head of Sales &amp; Procurement</span></div>',sk=d.sign==='ibrahim'||d.sign==='both'?d.sign:'ahmad';
+  const sg={a:(sk==='ahmad'||sk==='both')?SIGA:'',i:(sk==='ibrahim'||sk==='both')?SIGI:'',by:sk==='both'?'Eng. Ahmad Diaa · Eng. Ibrahim Al-Ali':(sk==='ibrahim'?'Eng. Ibrahim Al-Ali':'Eng. Ahmad Diaa')};
   const fx=d.fx||{};let fxh='';
   if(fx.show){const rate=Number(fx.rate||0);fxh=`<div class="fx"><b>Equivalent in ${b[2]}</b> / <span class="ar">ما يعادل ${b[3]}</span><br>Rate: 1 USD = ${rate?m0(rate):'______'} ${b[2]} &nbsp;·&nbsp; Total = ${rate?m0(rate*Number(d.total)):'______________'} ${b[2]}</div>`;}
   return `<div class="pg">${hero(d.order_no?'STORE ORDER':'PETRA POWER ENERGY',quote?'QUOTATION':'INVOICE',quote?'عرض سعر':'فاتورة',[['Bill to','فاتورة لـ',d.customer||'—',1],['Ref.','رقم الفاتورة',d.number||'—'],['Date','التاريخ',d.date||''],['Branch','الفرع',b[0]]])}
-<div class="info"><div><div class="ttl">CLIENT | <span class="ar">معلومات الزبون</span></div><div class="f"><span class="l">Company / الشركة</span><b class="ar" style="text-align:left">${esc(d.customer||'—')}</b></div><div class="f"><span class="l">Mobile / الموبايل</span><b>${esc(d.phone||'—')}</b></div></div>
-<div><div class="ttl">ORDER | <span class="ar">معلومات الطلب</span></div><div class="f"><span class="l">Order No. / رقم الطلب</span><b>${d.order_no?esc(d.order_no)+' · petrapowerstore.com':'petrapowerstore.com'}</b></div><div class="f"><span class="l">Prepared by / إعداد</span><b>Eng. Ahmad Diaa · Eng. Ibrahim Al-Ali</b></div></div></div>
+<div class="info"><div><div class="ttl">CLIENT | <span class="ar">معلومات الزبون</span></div><div class="f cl"><span class="l">Company / الشركة</span><b class="ar" style="text-align:left">${esc(d.customer||'—')}</b></div><div class="f"><span class="l">Mobile / الموبايل</span><b>${esc(d.phone||'—')}</b></div></div>
+<div><div class="ttl">ORDER | <span class="ar">معلومات الطلب</span></div><div class="f"><span class="l">Order No. / رقم الطلب</span><b>${d.order_no?esc(d.order_no)+' · petrapowerstore.com':'petrapowerstore.com'}</b></div><div class="f"><span class="l">Prepared by / إعداد</span><b>${sg.by}</b></div></div></div>
 <table><tr><th style="width:96px"><small>الصورة</small>Image</th><th><small>البند والمواصفات</small>Item &amp; Specification</th><th class="c" style="width:70px"><small>الكمية</small>Qty</th><th class="r" style="width:130px"><small>سعر الوحدة</small>Unit Price</th><th class="r" style="width:140px"><small>المجموع</small>Total</th></tr>${rows}</table>
 <div class="bot"><div><div class="ttl">TERMS &amp; CONDITIONS | <span class="ar">الشروط</span></div><ul class="terms2"><li><div class="en">Prices in USD, valid 24 hours from issue date.</div><div class="arl">الأسعار بالدولار، وصالحة 24 ساعة من تاريخ الإصدار.</div></li><li><div class="en">Payment terms: as agreed between both parties.</div><div class="arl">طريقة الدفع: حسب الاتفاق بين الطرفين.</div></li><li><div class="en">Warranty: as per manufacturer's warranty for each item.</div><div class="arl">الكفالة: حسب كفالة الشركة المصنّعة لكل بند.</div></li><li><div class="en">Returns: within 7 days, only if the item arrives damaged.</div><div class="arl">الإرجاع: خلال 7 أيام فقط إذا وصل المنتج تالفاً.</div></li><li><div class="en">Delivery time: ____________</div><div class="arl">مدة التسليم: ____________</div></li></ul></div>
-<div class="tot"><div class="row"><span>Subtotal / <span class="ar">المجموع</span></span><b>${m2(hasAdj?sub:d.total)}</b></div>${adjh}<div class="gt"><span>GRAND TOTAL / <span class="ar">الإجمالي الكلي</span></span><b>$${m2(d.total)}</b></div><div class="words">${words(d.total)}</div>${fxh}</div></div>
-<div class="sig"><div><div class="ln"></div><b>Eng. Ahmad Diaa</b><span>Executive Engineer</span></div><div style="text-align:center"><div class="stamp" style="margin:0 auto"><img src="${LOGO}" style="width:48px" alt=""></div></div><div><div class="ln"></div><b>Eng. Ibrahim Al-Ali</b><span>Head of Sales &amp; Procurement</span></div><div><div class="ln" style="width:150px"></div><b>Client</b><span>Accepted &amp; approved</span></div></div>
+<div class="tot"><div class="row sub"><span>Subtotal / <span class="ar">المجموع</span></span><b>${m2(hasAdj?sub:d.total)}</b></div>${adjh}<div class="gt"><span>GRAND TOTAL / <span class="ar">الإجمالي الكلي</span></span><b>$${m2(d.total)}</b></div><div class="words">${words(d.total)}</div>${fxh}</div></div>
+<div class="sig">${sg.a}<div style="text-align:center"><div class="stamp" style="margin:0 auto"><img src="${LOGO}" style="width:48px" alt=""></div></div>${sg.i}<div><div class="ln" style="width:150px"></div><b>Client</b><span>Accepted &amp; approved</span></div></div>
 ${FOOT}</div>`;}
 function statement(d){
   const b=BR[d.branch]||BR.LB;let bal=0,deb=0,cre=0;
@@ -139,7 +165,7 @@ async function ownerDraft(code){
   if(!r||!r.ok)return null;const a=await r.json();const i=a&&a[0];if(!i)return null;
   const c=i.pp_customers||{};OWN={id:i.id,code:i.code,kind:i.kind,phone:c.phone,total:i.total,name:c.name};
   document.title='طلب '+(i.order_no||'')+' — مسودة';
-  const d={number:i.number||i.order_no,kind:i.kind,branch:i.branch,order_no:i.order_no,items:i.items,total:i.total,adj:i.adj,fx:i.fx,customer:c.company||c.name,phone:c.phone,date:new Date(i.created_at).toLocaleDateString('en-GB')};
+  const d={number:i.number||i.order_no,kind:i.kind,branch:i.branch,order_no:i.order_no,items:i.items,total:i.total,adj:i.adj,sign:i.sign,fx:i.fx,customer:c.company||c.name,phone:c.phone,date:new Date(i.created_at).toLocaleDateString('en-GB')};
   document.body.style.paddingBottom='190px';
   return `<div class="own-flag">📝 مسودة — بانتظار موافقتك · ما وصلت للزبون بعد</div>${invoice(d)}<div class="own-act"><button class="e" type="button" id="own-edit">✏️ مراجعة وتعديل</button><button class="s" type="button" id="own-send">✅ موافق وإرسال للزبون</button></div>`;
 }
