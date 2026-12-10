@@ -384,7 +384,7 @@ def build_page(p, by_cat, contact_list):
     if (p.get("description_en") or "").strip():
         endesc = '<details><summary>English</summary><div class="d">%s</div></details>' % desc_html(p["description_en"])
     cat = p.get("category_name") or ""
-    catlink = ('<a class="cat" href="%s">%s</a>' % (html.escape(STORE), html.escape(cat))) if cat else ""
+    catlink = ('<a class="cat" href="%s">%s</a>' % (html.escape(CAT_URL.get(cat) or STORE), html.escape(cat))) if cat else ""
     rel = [q for q in by_cat.get(cat, []) if q["code"] != code][:6] if cat else []
     related = ""
     if rel:
@@ -533,7 +533,7 @@ def build_home(rows, contact_list):
         img = own if ok else next((imgs_of(p)[0] for p in ps if imgs_of(p)), None)
         alt = name + ((" – " + " · ".join(subs)) if len(subs) > 1 else "")
         return '<a class="ct" href="%s"><img src="%s" alt="%s" width="150" height="150" loading="lazy"><b>%s</b><span>%s</span></a>' % (
-            html.escape(STORE), html.escape(thumb_or_full(img) if img else LOGO), html.escape(alt), html.escape(name), arabic_count(len(ps)))
+            html.escape(CAT_URL.get(name) or STORE), html.escape(thumb_or_full(img) if img else LOGO), html.escape(alt), html.escape(name), arabic_count(len(ps)))
 
     def mini(p):
         name = clean(p.get("name_ar") or p["code"], 140)
@@ -546,7 +546,7 @@ def build_home(rows, contact_list):
         ps = sorted([p for p in ps if money(p.get("price")) and imgs_of(p)], key=lambda p: p.get("code") or "")
         if ps:
             secs.append('<div class="sh"><h3>%s</h3><a href="%s">عرض الكل ←</a></div><div class="p3">%s</div>' % (
-                html.escape(name), html.escape(STORE), "".join(mini(p) for p in ps[:12])))
+                html.escape(name), html.escape(CAT_URL.get(name) or STORE), "".join(mini(p) for p in ps[:12])))
     for gname, gcats in groups():
         subs = [c for c in gcats if c in cats]
         used.update(subs)
@@ -781,6 +781,168 @@ def old_links(rows, by_cat, contact_list, pdir):
 
 
 
+# ---------------------------------------------------------------- V291: category pages for Google (/c/<slug>/)
+# One page per main section (القواطع, الكونتاكتورات...) and per sub-section, built from the same data as the home page.
+# The store (/shop/) is untouched; home tiles, «عرض الكل» and the product-page category link now open these pages.
+CAT_SLUGS = {
+    "القواطع": "breakers", "الكونتاكتورات": "contactors", "الحمايات والتحكّم": "protection-control",
+    "مفاتيح التحويل والعزل": "isolators-ats", "القياس والعدادات": "meters", "الفيوزات": "fuses",
+    "الكوسات والأدوات": "lugs-tools",
+    "قواطع صغيرة MCB – AC": "mcb-ac", "قواطع صغيرة MCB – DC": "mcb-dc", "قواطع صناعية MCCB – DC": "mccb-dc",
+    "قواطع ذكية Smart MCB – AC / DC": "smart-mcb", "كونتاكتور مودولار (Contactor)": "modular-contactors",
+    "كونتاكتورات تحكّم · صناعي": "industrial-contactors", "حساسات ضوئية (فوتوسيل)": "photocell",
+    "بروتكشن 3 فاز · سنجل فاز – حماية فولتاج": "voltage-protectors",
+    "ريليه حماية 3 فاز – مع نيوترال · بدون نيوترال": "phase-protection-relays", "تايمرات – ريليه وقت": "timers",
+    "أيزوليتر DC (مفاتيح عزل)": "dc-isolators", "ATS تلقائي / يدوي": "ats",
+    "أجهزة القياس والفحص – أفوميتر · كلامب ميتر": "testers-multimeters",
+    "عدادات تابلو – فولتميتر · أمبيرميتر · ملتيميتر": "panel-meters", "بورد فيوز 1000V_DC": "dc-fuse-boards",
+    "بورد فيوز AC": "ac-fuse-boards", "فيوزات DC": "dc-fuses",
+    "كوسات وأطراف كابلات – أنبوبي بلاستيك · نحاس · ألمنيوم": "cable-lugs",
+    "كبّاسات وأدوات تركيب – MC4 · كوسات أنبوبي · مشكّل": "crimping-tools",
+}
+SHIP = "التوصيل لكل لبنان وسوريا."
+CAT_INFO = {  # main section -> (Latin tag line, intro written with the words customers search for)
+    "القواطع": ("MCB · MCCB · Smart MCB",
+               "قواطع كهربائية (دجنتير) أصلية من GEYA لحماية التابلوهات المنزلية والتجارية وأنظمة الطاقة الشمسية: قواطع AC للكهربا العادية، وقواطع DC للألواح الشمسية، مفرد · مجوز · ثلاثي · رباعي، من 6A لـ 63A، وقواطع صناعية MCCB وقواطع ذكية WiFi."),
+    "الكونتاكتورات": ("Modular · Control · Industrial Contactors",
+                      "كونتاكتورات (كونتكتير) أصلية: كونتاكتور مودولار على السكة للتابلوهات المنزلية وأنظمة الطاقة الشمسية، وكونتاكتورات تحكّم وصناعية للمحركات والمضخات، بتلامسات NO و NC."),
+    "الحمايات والتحكّم": ("Voltage Protector · Phase Relay · Timer · Photocell",
+                          "حمايات فولتاج (بروتكشن، ساعة حماية فولتاج، أوفرلود) سنجل فاز و3 فاز، وريليه حماية فازات مع نيوترال وبدون نيوترال، وتايمرات (ريليه وقت)، وحساسات ضوئية (فوتوسيل) لحماية الأجهزة والتحكّم بالإنارة."),
+    "مفاتيح التحويل والعزل": ("DC Isolator · ATS",
+                              "مفاتيح عزل DC (أيزوليتر) للألواح الشمسية، ومفاتيح تحويل ATS تلقائية ويدوية بين الكهربا والمولّد والطاقة الشمسية."),
+    "القياس والعدادات": ("Multimeter · Clamp Meter · Panel Meters",
+                         "أجهزة قياس وفحص (أفوميتر، كلامب ميتر)، وعدادات تابلو على السكة (ساعة فولت، ساعة أمبير، ملتيميتر) سنجل فاز و3 فاز."),
+    "الفيوزات": ("DC Fuse · Fuse Holder 1000V DC",
+                 "فيوزات DC وبورد فيوز (قاعدة فيوز) 1000V DC لأنظمة الطاقة الشمسية، وبورد فيوز AC للتابلوهات."),
+    "الكوسات والأدوات": ("Cable Lugs · Ferrules · Crimping Tools",
+                         "كوسات وأطراف كابلات (أنبوبي بلاستيك، نحاس، ألمنيوم)، وكبّاسات وأدوات تركيب (كبّاس MC4، كبّاس كوسات أنبوبي) للتابلوهات والطاقة الشمسية."),
+}
+CAT_URL = {}  # category / main-section name -> page URL (only names that got a page)
+
+CAT_CSS = """.bc{font-size:13px;color:#7a6a45;margin:12px 2px 2px}.bc a{color:#9a7b2c}
+h1.cp{font-size:22px;line-height:1.5;margin:4px 2px 2px;font-weight:800}.tg{direction:ltr;text-align:right;font-weight:700;color:#9a7b2c;margin:0 2px 6px;font-size:14px}
+.intro{font-size:14px;color:#444;margin:0 2px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.chips a{background:#fff;border:1.5px solid #d9c38a;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:700}.chips a.on{background:#c9a23a;color:#fff;border-color:#c9a23a}
+.pc i.ask{color:#7a6a45;font-style:normal;font-weight:700}"""
+
+
+def cat_slug(name):
+    import hashlib
+    return CAT_SLUGS.get(name) or ("c" + hashlib.md5(name.encode("utf-8")).hexdigest()[:8])
+
+
+def cat_card(p):
+    name = clean(p.get("name_ar") or p["code"], 140)
+    a, _, b = name.partition(" – ")
+    m = money(p.get("price"))
+    return '<a class="pc" href="/p/%s/"><img src="%s" alt="%s" width="150" height="150" loading="lazy"><b>%s</b><small dir="ltr">%s</small>%s</a>' % (
+        html.escape(p["code"]), html.escape(thumb_or_full(imgs_of(p)[0])), html.escape(name), html.escape(a),
+        html.escape(b or p["code"]), ('<i>%s $</i>' % m) if m else '<i class="ask">اطلب السعر</i>')
+
+
+def build_categories(pub, contact_list):
+    """writes /c/<slug>/ pages; returns their URLs for the sitemap"""
+    elec = [p for p in pub if not is_ac(p) and imgs_of(p)]
+    cats = {}
+    for p in elec:
+        c = p.get("category_name") or ""
+        if c:
+            cats.setdefault(c, []).append(p)
+    pages, used = [], set()   # (name, products, parent name or None, sibling names)
+    for gname, gcats in groups():
+        subs = [c for c in gcats if c in cats]
+        used.update(subs)
+        if not subs:
+            continue
+        if len(subs) == 1:
+            pages.append((gname, cats[subs[0]], None, [], subs[0]))
+        else:
+            pages.append((gname, [p for c in subs for p in cats[c]], None, subs, None))
+            for c in subs:
+                pages.append((c, cats[c], gname, subs, None))
+    for c, ps in cats.items():
+        if c not in used:
+            pages.append((c, ps, None, [], None))
+    CAT_URL.clear()
+    for name, _, _, _, alias in pages:
+        CAT_URL[name] = SITE + "/c/" + cat_slug(name) + "/"
+        if alias:
+            CAT_URL[alias] = CAT_URL[name]
+    lb = phone_for(contact_list, "961", "+961 76 685 783")
+    sy = phone_for(contact_list, "963", "+963 957 320 372")
+    lbn, syn = re.sub(r"\D", "", lb), re.sub(r"\D", "", sy)
+    cdir = os.path.join(ROOT, "c")
+    shutil.rmtree(cdir, ignore_errors=True)
+    urls = []
+    for name, ps, parent, sibs, alias in pages:
+        ps = sorted(ps, key=lambda p: p.get("code") or "")
+        url = CAT_URL[name]
+        top = parent or name
+        tag, intro = CAT_INFO.get(top, ("", ""))
+        if parent:
+            intro = "%s من %s: %s، بأسعار واضحة وطلب مباشر عبر واتساب." % (name, BRAND, arabic_count(len(ps)))
+        elif not intro:
+            intro = "%s من %s: %s، بأسعار واضحة وطلب مباشر عبر واتساب." % (name, BRAND, arabic_count(len(ps)))
+        intro = intro + " " + SHIP
+        crumbs = [("الرئيسية", SITE + "/")] + ([(parent, CAT_URL[parent])] if parent else []) + [(name, url)]
+        bc = " › ".join(('<a href="%s">%s</a>' % (html.escape(u), html.escape(n))) if u != url else html.escape(n) for n, u in crumbs)
+        chips = ""
+        if sibs:
+            allu = CAT_URL[top]
+            chips = '<div class="chips">%s%s</div>' % (
+                '<a%s href="%s">الكل (%d)</a>' % (' class="on"' if not parent else "", html.escape(allu), sum(len(cats[c]) for c in sibs)),
+                "".join('<a%s href="%s">%s</a>' % (' class="on"' if c == name else "", html.escape(CAT_URL[c]), html.escape(c)) for c in sibs))
+        title = "%s%s – %s" % (name, (" " + tag) if tag and not parent else "", BRAND)
+        desc = clean(intro, 160)
+        msg = urllib.parse.quote("مرحبا، بدي استفسر عن %s\n%s" % (name, url))
+        ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]},
+              {"@context": "https://schema.org", "@type": "CollectionPage", "name": name, "url": url, "description": desc,
+               "inLanguage": "ar", "isPartOf": {"@type": "WebSite", "name": BRAND, "url": SITE + "/"},
+               "mainEntity": {"@type": "ItemList", "numberOfItems": len(ps), "itemListElement": [
+                   {"@type": "ListItem", "position": i + 1, "url": SITE + "/p/" + p["code"] + "/"} for i, p in enumerate(ps)]}}]
+        ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+        page = """<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{brand}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{ogimg}">
+<meta property="og:url" content="{url}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/icon-192.png">
+<link rel="preload" href="/fonts/noto-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{ld}</script>
+<style>{font}{css}{ccss}</style>
+</head><body>
+<header class="top"><a class="brand" href="/" aria-label="{brand}"><img src="/pe-logo.webp?v=2" alt="{brand}" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="{store}">🛒 كل المنتجات</a></header>
+<main class="wrap">
+<div class="bc">{bc}</div>
+<h1 class="cp">{h1}</h1>{tag}
+<p class="intro">{intro}</p>
+{chips}<div class="p3">{grid}</div>
+<div class="more"><a class="go" href="{store}">🛒 اكتشف منتجات أكثر</a></div>
+</main>
+<footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}" dir="ltr">{lb}</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}" dir="ltr">{sy}</a></div></div><a href="{store}">petrapowerstore.com</a></footer>
+</body></html>
+""".format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, ogimg=OG_IMG, url=html.escape(url), ld=ldj,
+               font=FONT_CSS, css=HOME_CSS, ccss=CAT_CSS, store=html.escape(STORE), bc=bc, h1=html.escape(name),
+               tag=('<div class="tg">%s</div>' % html.escape(tag)) if tag and not parent else "", intro=html.escape(intro),
+               chips=chips, grid="".join(cat_card(p) for p in ps), lbn=lbn, syn=syn, lb=html.escape(lb), sy=html.escape(sy),
+               msg=msg, wasvg=WA_SVG)
+        d = os.path.join(cdir, cat_slug(name))
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page)
+        urls.append((url, max((p.get("updated_at") or "")[:10] for p in ps) or None))
+    return urls
+
+
 def main():
     rows = [p for p in products() if re.fullmatch(r"[A-Za-z0-9_-]{2,40}", (p.get("code") or "").strip())]
     for p in rows:
@@ -793,9 +955,10 @@ def main():
     by_cat = {}
     for p in pub:
         by_cat.setdefault(p.get("category_name") or "", []).append(p)
+    cat_urls = build_categories(pub, contact_list)  # V291 (fills CAT_URL used by product pages + home)
     pdir = os.path.join(ROOT, "p")
     shutil.rmtree(pdir, ignore_errors=True)
-    urls = [(SITE + "/", None), (STORE, None)]
+    urls = [(SITE + "/", None), (STORE, None)] + cat_urls
     for p in rows:
         d = os.path.join(pdir, p["code"])
         os.makedirs(d, exist_ok=True)
