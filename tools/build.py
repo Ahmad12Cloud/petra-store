@@ -15,6 +15,8 @@ SB_KEY = os.environ.get("SB_ANON_KEY", "").strip()
 STORE = "https://petrapowerstore.com/shop/"
 SITE = "https://petrapowerstore.com"
 BRAND = "Petra Power Energy"
+EMAIL = "info@petrapowerstore.com"  # V292: public company email (forwards to petrapowerstore@gmail.com)
+MAIL_LINK = '<a class="ml" href="mailto:%s" dir="ltr">✉️ %s</a>' % (EMAIL, EMAIL)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOGO = SITE + "/icon-512.png"
 OG_IMG = SITE + "/img/og-petra-power.jpg"  # share-preview image (owner chose his official logo scene, Dec 2026)
@@ -329,7 +331,7 @@ PAGE = """<!doctype html>
 {reviews}
 {related}
 </main>
-<footer>{brand} · بيروت – لبنان · دمشق – سوريا<br><a href="{store}">petrapowerstore.com</a></footer>
+<footer>{brand} · بيروت – لبنان · دمشق – سوريا<br><a href="mailto:info@petrapowerstore.com" dir="ltr">✉️ info@petrapowerstore.com</a><br><a href="{store}">petrapowerstore.com</a></footer>
 </body></html>
 """
 
@@ -485,7 +487,8 @@ a{color:inherit;text-decoration:none}.top{background:#000;display:flex;align-ite
 details{margin-top:12px;background:#faf6ea;border-radius:12px;padding:8px 12px;font-size:13.5px}summary{font-weight:800;cursor:pointer}
 .soc{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.soc a{background:#fff;border-radius:16px;padding:10px 12px;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.07);display:flex;align-items:center;gap:10px;min-width:0}
 .soc svg{width:38px;height:38px;border-radius:50%;padding:7px;flex:none}.soc b{display:block;font-size:15px;line-height:1.3}.soc small{display:block;color:#777;font-size:11px;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-footer{background:#000;color:#bbb;text-align:center;font-size:12.5px;padding:18px 10px;margin-top:20px}footer b{color:#d4af37}.hero{padding:16px 16px 18px}.hero h1{font-size:19px;margin:0 0 4px}.hero h1 em{display:block;font-size:16px}.hero p{font-size:13.5px;margin:0 auto 12px}.act{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.act .cta{padding:8px 20px;font-size:15px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hs{position:relative;max-width:760px;margin:12px auto 0;padding:0 12px}.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.18);background:#111}.sl::-webkit-scrollbar{display:none}.sl a{flex:0 0 100%;scroll-snap-align:center}.sl img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;scroll-snap-align:center;display:block}.dt{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:5px;justify-content:center}.dt i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.6);transition:width .3s}.dt i.on{width:18px;background:#ffcf5a}.hs+.hero{background:none;color:#1b1b1b;padding:12px 16px 4px;display:flex;flex-direction:column;align-items:center}.hs+.hero h1{margin:0}.hs+.hero h1 em{color:#b8860b;font-size:15px}.hs+.hero p{color:#555;font-size:13px;margin:4px auto 10px}.fw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.fb{border:1px solid #2f5a3d;border-radius:14px;padding:5px 12px;display:flex;flex-direction:column;align-items:center}.fb a{display:inline-flex;align-items:center;gap:5px;color:#ddd;font-size:12.5px}.fb .tl{color:#9a9a9a;font-size:11.5px}.fw svg{width:15px;height:15px}.hero .cta{padding:8px 22px;font-size:15px}.ab p{margin:0 0 10px;font-size:14.5px}.ab .rm{display:block;text-align:center;margin-top:10px;border:1.5px solid #e3d6b5;border-radius:12px;padding:9px;font-weight:800;color:#7a5200}"""
+footer{background:#000;color:#bbb;text-align:center;font-size:12.5px;padding:18px 10px;margin-top:20px}footer b{color:#d4af37}.hero{padding:16px 16px 18px}.hero h1{font-size:19px;margin:0 0 4px}.hero h1 em{display:block;font-size:16px}.hero p{font-size:13.5px;margin:0 auto 12px}.act{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.act .cta{padding:8px 20px;font-size:15px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hs{position:relative;max-width:760px;margin:12px auto 0;padding:0 12px}.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.18);background:#111}.sl::-webkit-scrollbar{display:none}.sl a{flex:0 0 100%;scroll-snap-align:center}.sl img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;scroll-snap-align:center;display:block}.dt{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:5px;justify-content:center}.dt i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.6);transition:width .3s}.dt i.on{width:18px;background:#ffcf5a}.hs+.hero{background:none;color:#1b1b1b;padding:12px 16px 4px;display:flex;flex-direction:column;align-items:center}.hs+.hero h1{margin:0}.hs+.hero h1 em{color:#b8860b;font-size:15px}.hs+.hero p{color:#555;font-size:13px;margin:4px auto 10px}.fw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}footer .ml{display:table;margin:8px auto 2px;color:#e8d9a8;font-size:14.5px;font-weight:700}
+.fb{border:1px solid #2f5a3d;border-radius:14px;padding:5px 12px;display:flex;flex-direction:column;align-items:center}.fb a{display:inline-flex;align-items:center;gap:5px;color:#ddd;font-size:12.5px}.fb .tl{color:#9a9a9a;font-size:11.5px}.fw svg{width:15px;height:15px}.hero .cta{padding:8px 22px;font-size:15px}.ab p{margin:0 0 10px;font-size:14.5px}.ab .rm{display:block;text-align:center;margin-top:10px;border:1.5px solid #e3d6b5;border-radius:12px;padding:9px;font-weight:800;color:#7a5200}"""
 
 
 # official social pages (clean links, no tracking parameters)
@@ -610,7 +613,7 @@ def build_home(rows, contact_list):
             "قواطع MCB و MCCB، كونتاكتورات، ATS، حمايات فولتاج وفازات، أيزوليتر DC وأجهزة قياس، مع طلب مباشر عبر واتساب.")
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "inLanguage": ["ar", "en"]},
           {"@context": "https://schema.org", "@type": "Store", "name": BRAND, "alternateName": "Petra Power",
-           "url": SITE + "/", "logo": LOGO, "image": LOGO, "description": desc, "telephone": lb,
+           "url": SITE + "/", "logo": LOGO, "image": LOGO, "description": desc, "telephone": lb, "email": EMAIL,
            "address": {"@type": "PostalAddress", "addressLocality": "Beirut", "addressCountry": "LB"},
            "areaServed": [{"@type": "Country", "name": "Lebanon"}, {"@type": "Country", "name": "Syria"}],
            "department": [{"@type": "Store", "name": BRAND + " – Damascus", "telephone": sy,
@@ -653,13 +656,13 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
 <div class="sv"><div>☀️ تصميم وتنفيذ أنظمة شمسية<small>On-Grid · Off-Grid</small></div><div>🎛️ تابلوهات تحكّم<small>Control Panels</small></div><div>⛽ توفير وقود المولدات<small>Fuel Save</small></div><div>🔌 معدات كهربائية أصلية<small>MCB · MCCB · ATS</small></div></div><a class="rm" href="/shop/#about">📖 اقرأ المزيد عنّا</a></div>
 <h2>تابع مشاريعنا</h2><div class="soc">{social}</div>
 </main>
-<footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}" dir="ltr">{lb}</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}" dir="ltr">{sy}</a></div></div><a href="{store}">petrapowerstore.com</a></footer>
+<footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}" dir="ltr">{lb}</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}" dir="ltr">{sy}</a></div></div>{mail}<a href="{store}">petrapowerstore.com</a></footer>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, logo=LOGO, ogimg=OG_IMG, site=SITE, store=html.escape(STORE),
            ld=ldj, font=FONT_CSS, css=HOME_CSS, wa="".join(wa), cats=cat_html, secs="".join(secs),
            newsec=('<h2>وصل حديثاً</h2><div class="pr">%s</div>' % new_html) if new_html else "",
            slider=slider, herotext=herotext,
-           lb=html.escape(lb), sy=html.escape(sy), lbn=re.sub(r"\D", "", lb), syn=re.sub(r"\D", "", sy), msg=msg, wasvg=WA_SVG,
+           lb=html.escape(lb), sy=html.escape(sy), lbn=re.sub(r"\D", "", lb), syn=re.sub(r"\D", "", sy), msg=msg, wasvg=WA_SVG, mail=MAIL_LINK,
            social="".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s"><svg viewBox="0 0 24 24" style="background:%s" aria-hidden="true">%s</svg><b>%s</b></a>' % (
                html.escape(u), n, bg, ic, n) for n, u, h, bg, ic in SOCIAL))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
@@ -928,13 +931,13 @@ def build_categories(pub, contact_list):
 {chips}<div class="p3">{grid}</div>
 <div class="more"><a class="go" href="{store}">🛒 اكتشف منتجات أكثر</a></div>
 </main>
-<footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}" dir="ltr">{lb}</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}" dir="ltr">{sy}</a></div></div><a href="{store}">petrapowerstore.com</a></footer>
+<footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}" dir="ltr">{lb}</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}" dir="ltr">{sy}</a></div></div>{mail}<a href="{store}">petrapowerstore.com</a></footer>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, ogimg=OG_IMG, url=html.escape(url), ld=ldj,
                font=FONT_CSS, css=HOME_CSS, ccss=CAT_CSS, store=html.escape(STORE), bc=bc, h1=html.escape(name),
                tag=('<div class="tg">%s</div>' % html.escape(tag)) if tag and not parent else "", intro=html.escape(intro),
                chips=chips, grid="".join(cat_card(p) for p in ps), lbn=lbn, syn=syn, lb=html.escape(lb), sy=html.escape(sy),
-               msg=msg, wasvg=WA_SVG)
+               msg=msg, wasvg=WA_SVG, mail=MAIL_LINK)
         d = os.path.join(cdir, cat_slug(name))
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
