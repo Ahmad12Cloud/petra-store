@@ -112,7 +112,7 @@ function w(n){if(n<20)return ONES[n];if(n<100)return TENS[Math.floor(n/10)]+(n%1
 function words(x){const c=Math.round(Number(x||0)*100),d=Math.floor(c/100),r=c%100;return w(d)+' US Dollars'+(r?' and '+w(r)+' Cents':'')+' Only';}
 const BR={LB:['Lebanon – Beirut','لبنان – بيروت','LBP','بالليرة اللبنانية'],SY:['Syria – Damascus','سوريا – دمشق','SYP','بالليرة السورية']};
 const LOGO='/brand/petra-logo-flat.png';
-const FOOT=`<div class="ft"><div><div class="k">LEBANON · BEIRUT</div><b>+961 76 685 783</b><b>+961 3 745 935</b><small>لبنان – بيروت</small></div><div><div class="k">SYRIA · DAMASCUS – AL-QAZZAZ</div><b>+963 957 320 372</b><small>سوريا – دمشق – القزاز</small><b style="font-size:16px">petrapowerstore.com</b></div><img src="/img/invoice-qr.png" alt="QR"></div>`;
+const FOOT=`<div class="ft"><div><div class="k">LEBANON · BEIRUT</div><b>+961 76 685 783</b><b>+961 3 745 935</b><small>لبنان – بيروت</small></div><div><div class="k">SYRIA · DAMASCUS – AL-QAZZAZ</div><b>+963 957 320 372</b><small>سوريا – دمشق – القزاز</small><b style="font-size:16px">petrapowerstore.com</b><b style="font-size:13px">info@petrapowerstore.com</b></div><img src="/img/invoice-qr.png" alt="QR"></div>`;
 function hero(k,t1,t2,cells){return `<div class="hero"><div class="hd"><div><div class="k">${k}</div><h1>${t1}</h1><div class="t2 ar" style="text-align:left">${t2}</div><div class="s">Solar · Storage · Control · Fuel Save</div></div><img src="${LOGO}" alt="Petra Power Energy"></div><div class="strip">${cells.map(c=>`<div><span class="l">${c[0]} / <span class="ar">${c[1]}</span></span><b${c[3]?' class="ar" style="text-align:left"':''}>${esc(c[2])}</b></div>`).join('')}</div></div>`;}
 function invoice(d){
   const b=BR[d.branch]||BR.LB,quote=d.kind==='quote';
