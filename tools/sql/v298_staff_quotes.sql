@@ -1,0 +1,6 @@
+-- V298 (APPLIED 11 Dec 2026 via Supabase migration "v298_staff_quotes"):
+-- pp_invoices: created_by, prepared_by, prepared_role, notes; pp_customers: created_by
+-- functions: pp_q_perm(k), pp_me(), pp_who(), pp_inv_stamp() trigger, pp_cust_stamp() trigger
+-- policies: staff_q_sel/ins/upd on pp_invoices (perm quotes; own rows unless quotes_all), staff_c_sel/ins/upd on pp_customers
+-- pp_invoice_send: owner or staff owner of the row; fills prepared_by/role
+-- pp_public_invoice: + prepared_by, prepared_role, notes
