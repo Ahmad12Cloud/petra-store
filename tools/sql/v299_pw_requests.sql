@@ -1,0 +1,2 @@
+-- V299 (APPLIED 12 Dec 2026, migration v299_pw_requests): table pp_pw_requests(email pk,name,at) RLS owner-only;
+-- rpc pp_pw_request(p_phone) security definer (anon): records a request only for an active staff phone, max once per 5 minutes.
