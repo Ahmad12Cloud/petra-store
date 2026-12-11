@@ -205,7 +205,80 @@ async function go(){
     app.innerHTML=html;
   }catch(e){app.innerHTML='<div class="msg">الرابط غير صالح أو انتهت صلاحيته.<br><span style="font-size:20px;color:#666">Link not found.</span></div>';document.getElementById('pdf').style.display='none';}
 }
+const PP299_DICT=[['إنفرتر هايبرد','Hybrid Inverter'],['إنفرتر هايبريد','Hybrid Inverter'],['انفرتر هايبريد','Hybrid Inverter'],['هايبريد','Hybrid'],['هايبرد','Hybrid'],['انفرتر هايبرد','Hybrid Inverter'],['إنفرتر أون جريد','On-Grid Inverter'],['إنفرتر أوف جريد','Off-Grid Inverter'],['إنفرتر','Inverter'],['انفرتر','Inverter'],['بطارية ليثيوم','Lithium Battery'],['بطاريات ليثيوم','Lithium Batteries'],['بطارية جل','Gel Battery'],['بطارية أسيد','Lead-Acid Battery'],['بطارية','Battery'],['بطاريات','Batteries'],['لوح شمسي','Solar Panel'],['ألواح شمسية','Solar Panels'],['الواح شمسية','Solar Panels'],['لوح','Panel'],['ألواح','Panels'],['ستاند ألواح','PV Mounting Structure'],['ستاند الواح','PV Mounting Structure'],['ستاند','Mounting Structure'],['هيكل حديد','Steel Structure'],['هيكل ألمنيوم','Aluminium Structure'],['تابلو AC/DC','AC/DC Panel'],['تابلو AC','AC Panel'],['تابلو DC','DC Panel'],['تابلو توزيع','Distribution Board'],['تابلو تحكم','Control Panel'],['تابلو','Electrical Panel'],['علبة توزيع','Distribution Box'],['كابل سولار','Solar Cable'],['كابلات سولار','Solar Cables'],['كابل نحاس','Copper Cable'],['كابل ألمنيوم','Aluminium Cable'],['كابل','Cable'],['كابلات','Cables'],['شريط','Wire'],['اكسسوارات','Accessories'],['إكسسوارات','Accessories'],['ملحقات','Accessories'],['قاطع','Circuit Breaker'],['قواطع','Circuit Breakers'],['قاطع DC','DC Circuit Breaker'],['قاطع AC','AC Circuit Breaker'],['عازل DC','DC Isolator'],['عازل','Isolator'],['فيوز','Fuse'],['فيوزات','Fuses'],['حامل فيوز','Fuse Holder'],['مانعة صواعق','Surge Protector (SPD)'],['حماية صواعق','Surge Protection (SPD)'],['حماية فولتاج','Voltage Protector'],['كونتاكتور','Contactor'],['ريليه','Relay'],['تايمر','Timer'],['ATS','ATS'],['مبدل تلقائي','Automatic Transfer Switch (ATS)'],['عداد','Meter'],['عداد طاقة','Energy Meter'],['منظم شحن','Charge Controller'],['مولد','Generator'],['مولدة','Generator'],['فيول سيف','Fuel Saver'],['كوسات','Cable Lugs'],['كوس','Cable Lug'],['مشترك','Busbar'],['بسبار','Busbar'],['تأريض','Earthing'],['أرضي','Earthing'],['قضيب تأريض','Earthing Rod'],['مواسير','Conduits'],['ماسورة','Conduit'],['داكت','Cable Trunking'],['مجرى كابلات','Cable Tray'],['براغي','Bolts'],['نقل','Transportation'],['تركيب','Installation'],['تركيب وتشغيل','Installation & Commissioning'],['تشغيل','Commissioning'],['صيانة','Maintenance'],['كشف','Site Survey'],['دراسة','Engineering Study'],['تصميم','Design'],['شحن','Shipping'],['يد عاملة','Labour'],['أحادي الطور','Single-Phase'],['سنجل فاز','Single-Phase'],['ثلاثي الطور','Three-Phase'],['3 فاز','Three-Phase'],['تري فاز','Three-Phase'],['أون جريد','On-Grid'],['أوف جريد','Off-Grid'],['هايبرد','Hybrid'],['ليثيوم','Lithium'],['شمسي','Solar'],['سولار','Solar'],['كيلو واط ساعة','kWh'],['كيلوواط ساعة','kWh'],['كيلو واط','kW'],['كيلوواط','kW'],['كيلو','kW'],['واط','W'],['أمبير ساعة','Ah'],['أمبير','A'],['امبير','A'],['فولت','V'],['ملم','mm²'],['مم','mm²'],['متر','m'],['ألمنيوم','Aluminium'],['نحاس','Copper'],['حديد','Steel'],['مجلفن','Galvanized'],['خط','Way'],['خطوط','Ways'],['قطب','Pole'],['أقطاب','Poles']];
+function pp299Tr(ar){let s=' '+String(ar||'').trim()+' ';if(!s.trim())return '';const L=[...PP299_DICT].sort((a,b)=>b[0].length-a[0].length);const out=[];let rest=s;
+  /* tokenize greedily left-to-right on Arabic text, keep numbers/latin */
+  let i=0;const t=s.trim();const words=[];let buf=t;
+  while(buf.length){let hit=null;for(const [a,e] of L){if(buf.startsWith(a)&&(buf.length===a.length||/[\s\d\/\-()]/.test(buf[a.length]))){hit=[a,e];break;}}
+    if(hit){words.push(hit[1]);buf=buf.slice(hit[0].length).trimStart();continue;}
+    const m=buf.match(/^[0-9A-Za-z.\/\-+×x]+/);if(m){words.push(m[0]);buf=buf.slice(m[0].length).trimStart();continue;}
+    const w=buf.match(/^\S+/);buf=buf.slice(w[0].length).trimStart();words.push('['+w[0]+']');}
+  return words.join(' ').replace(/(\d)\s+(kWh|kW|W|Ah|A|V|m)\b/g,'$1$2').replace(/(\d)\s+mm²/g,'$1mm²').replace(/\s+/g,' ').trim();}
+
+/* V300: edit mode — the quotation itself is the editor (opened by Petra Admin in an iframe) */
+function edInit(){
+  const app=document.getElementById('app'),tools=document.querySelector('.tools');
+  document.body.classList.add('ed');let D=null,tm=0;
+  const st=document.createElement('style');st.textContent=`body.ed{background:#e9e8ec;padding:0!important}body.ed .tools{position:sticky;top:0;z-index:20;padding:8px 10px;gap:8px}body.ed .tools button{font:800 15px Arial,AR,sans-serif;padding:10px 16px;border-radius:10px}body.ed .tools button.o{background:#26375e;color:#fff}body.ed #app{transform-origin:top left}
+body.ed [contenteditable]{outline:1px dashed #d8cfb6;outline-offset:-3px;cursor:text;min-height:1em}body.ed [contenteditable]:focus{outline:3px solid #e8b53a;background:#fff8e3}
+body.ed [contenteditable]:empty:before{content:attr(data-ph);color:#c2bba9;font-weight:400}
+body.ed td.it span[contenteditable]{display:block;direction:ltr}body.ed td.no .ex{display:block;margin:6px auto 0;width:24px;height:24px;border-radius:50%;border:1.5px solid #e5b1aa;background:#fff;color:#c0392b;font:900 13px Arial;cursor:pointer;padding:0}
+body.ed .sg{display:block;margin:5px auto 0;border:0;background:#e6f2e8;color:#2d6a3e;border-radius:6px;padding:2px 12px;font:600 13px Arial;direction:ltr;cursor:pointer}
+body.ed tr.ad td{text-align:center;padding:14px;border:2px dashed #a8791a;background:#fffdf8}body.ed tr.ad button{border:0;background:none;color:#a8791a;font:800 17px Arial,AR,sans-serif;margin:0 16px;cursor:pointer}
+body.ed .qnote{position:relative}body.ed .qnote .nd{display:flex;gap:6px;margin-bottom:6px}body.ed .qnote .nd button{width:22px;height:22px;border-radius:5px;border:1.5px solid #c9c2b0;cursor:pointer;padding:0}body.ed .qnote .nd button.on{outline:3px solid #13213f}
+body.ed .qnote .nx{position:absolute;top:-11px;left:-11px;width:24px;height:24px;border-radius:50%;border:0;background:#c0392b;color:#fff;font:900 13px Arial;cursor:pointer}body.ed .qnote [contenteditable]{display:block;min-height:40px}
+body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.ed .tot{cursor:pointer}`;document.head.appendChild(st);
+  const post=m=>parent.postMessage(Object.assign({pp300:1},m),location.origin);
+  const NC={w:'#fffdf8',y:'#fff4c2',g:'#e3f4e1',b:'#e1eefb',r:'#fde4e1',k:'#eeeeee'};
+  const num=s=>Number(String(s||'').replace(/[^\d.]/g,''))||0;
+  function totals(){const it=D.items||[];const sub=Math.round(it.reduce((a,x)=>a+Number(x.qty||0)*Number(x.price||0),0)*100)/100,aj=D.adj||{},dv=Number(aj.dv)||0,vp=Number(aj.vat)||0;let disc=0;if(dv>0)disc=aj.dt==='amt'?Math.min(Math.round(dv*100)/100,sub):Math.round(sub*Math.min(dv,100))/100;const after=Math.round((sub-disc)*100)/100;const vat=vp>0?Math.round(Math.round(after*vp)/100*100)/100:0;D.total=Math.round((after+vat)*100)/100;}
+  function view(){const v=Object.assign({},D,{notes:[]});if(!D.hasCust)v.customer='👤 اختر الزبون';return v;}
+  function fit(){const z=Math.min(1,innerWidth/1100);app.style.zoom=z;}
+  function trOf(t){if(!/[؀-ۿ]/.test(t||''))return '';const r=pp299Tr(t);return r&&!/\[/.test(r)?r:'';}
+  function render(focus){totals();app.innerHTML=invoice(view());
+    const sent=D.status==='sent';tools.innerHTML=`<button type="button" data-a="send">${sent?'✅ حفظ وإعادة إرسال':'📤 إرسال'}</button>${sent?'':'<button type="button" class="o" data-a="save">💾 حفظ</button>'}<button type="button" class="o" data-a="more">⚙️</button>`;
+    const rows=[...app.querySelectorAll('table tr')].slice(1);
+    rows.forEach((r,k)=>{const it=D.items[k];if(!it)return;const td=r.cells;
+      td[0].insertAdjacentHTML('beforeend',`<button class="ex" data-a="rm" data-k="${k}" title="حذف">✕</button>`);
+      const c=r.querySelector('td.it');c.innerHTML=`<b dir="auto" contenteditable="true" data-k="${k}" data-f="name" data-ph="اكتب البند…">${esc(it.name||'')}</b><span contenteditable="true" data-k="${k}" data-f="spec" data-ph="English / الموديل (اختياري)">${esc(it.spec||'')}</span>`;
+      const tr=!it.spec&&trOf(it.name);if(tr)c.insertAdjacentHTML('beforeend',`<button class="sg" data-a="tr" data-k="${k}">↵ ${esc(tr)}</button>`);
+      td[2].setAttribute('contenteditable','true');td[2].dataset.k=k;td[2].dataset.f='qty';td[2].inputMode='numeric';td[2].textContent=it.qty;
+      td[3].setAttribute('contenteditable','true');td[3].dataset.k=k;td[3].dataset.f='price';td[3].inputMode='decimal';td[3].textContent=Number(it.price)?it.price:'';td[3].dataset.ph='0';});
+    app.querySelector('table').insertAdjacentHTML('beforeend','<tr class="ad"><td colspan="5"><button data-a="add">＋ سطر جديد</button><button data-a="store">🛒 من المتجر</button><button data-a="note">📝 نوت</button><button data-a="adj">🏷️ حسم</button></td></tr>');
+    app.querySelector('table').insertAdjacentHTML('afterend',(D.notes||[]).map((n,k)=>`<div class="qnote" style="background:${NC[n.c]||NC.w}"><button class="nx" data-a="rmnote" data-k="${k}">✕</button><div class="nd">${Object.keys(NC).map(c=>`<button data-a="col" data-k="${k}" data-c="${c}" class="${(n.c||'w')===c?'on':''}" style="background:${NC[c]}"></button>`).join('')}</div><b>Note / <span class="ar">ملاحظة</span>:</b><span contenteditable="true" data-n="${k}" data-ph="اكتب الملاحظة…">${esc(n.t||'').replace(/\n/g,'<br>')}</span></div>`).join(''));
+    app.querySelectorAll('.strip > div:first-child b, .info .cl b').forEach(b=>{b.classList.add('pick');b.dataset.a='cust';});
+    fit();
+    if(focus){const el=app.querySelector(focus);if(el){el.focus();const s=getSelection(),rg=document.createRange();rg.selectNodeContents(el);rg.collapse(false);s.removeAllRanges();s.addRange(rg);el.scrollIntoView({block:'center'});}}}
+  function chg(){clearTimeout(tm);tm=setTimeout(()=>post({t:'chg',items:D.items,notes:D.notes}),250);}
+  function retot(){totals();const tmp=document.createElement('div');tmp.innerHTML=invoice(view());const a=app.querySelector('.tot'),b=tmp.querySelector('.tot');if(a&&b)a.innerHTML=b.innerHTML;}
+  app.addEventListener('input',e=>{const el=e.target.closest('[contenteditable]');if(!el)return;
+    if(el.dataset.n!=null){const n=D.notes[+el.dataset.n];if(n)n.t=el.innerText.replace(/\n+$/,'');chg();return;}
+    const k=+el.dataset.k,f=el.dataset.f,it=D.items[k];if(!it)return;const tx=el.innerText.replace(/\n/g,' ').trim();
+    if(f==='qty')it.qty=Math.max(0,Math.round(num(tx)));else if(f==='price')it.price=Math.round(num(tx)*100)/100;else{it[f]=tx;if(it.custom&&f==='spec'){it.name_en=tx;it.brand='';}}
+    if(f==='qty'||f==='price'){const r=el.closest('tr');r.cells[4].innerHTML=`<b>${m2(Number(it.qty)*Number(it.price))}</b>`;retot();}
+    if(f==='name'||f==='spec'){const c=el.closest('td');c.querySelector('.sg')?.remove();const tr=!it.spec&&trOf(it.name);if(tr)c.insertAdjacentHTML('beforeend',`<button class="sg" data-a="tr" data-k="${k}">↵ ${esc(tr)}</button>`);}
+    chg();});
+  app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const el=e.target.closest('[contenteditable]');if(!el||el.dataset.n!=null)return;e.preventDefault();
+    const order=['name','spec','qty','price'],k=+el.dataset.k,i=order.indexOf(el.dataset.f);
+    if(i<3){app.querySelector(`[data-k="${k}"][data-f="${order[i+1]}"]`)?.focus();return;}
+    if(k+1<D.items.length){app.querySelector(`[data-k="${k+1}"][data-f="name"]`)?.focus();return;}
+    addRow();});
+  function addRow(){D.items.push({custom:true,name:'',name_en:'',brand:'',spec:'',code:'',img:'',qty:1,price:0});render(`[data-k="${D.items.length-1}"][data-f="name"]`);chg();}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=+b.dataset.k;
+    if(a==='rm'){D.items.splice(k,1);render();chg();}
+    else if(a==='add')addRow();
+    else if(a==='tr'){const it=D.items[k];it.spec=trOf(it.name);if(it.custom)it.name_en=it.spec;render(`[data-k="${k}"][data-f="qty"]`);chg();}
+    else if(a==='note'){(D.notes=D.notes||[]).push({t:'',c:'y',h:80});render(`[data-n="${D.notes.length-1}"]`);chg();}
+    else if(a==='rmnote'){D.notes.splice(k,1);render();chg();}
+    else if(a==='col'){D.notes[k].c=b.dataset.c;render();chg();}
+    else{clearTimeout(tm);post({t:'chg',items:D.items,notes:D.notes});post({t:a});}});
+  app.addEventListener('click',e=>{if(e.target.closest('.tot')&&!e.target.closest('[data-a]'))post({t:'adj'});});
+  addEventListener('resize',fit);
+  addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.pp300!=='load')return;D=e.data.d;D.items=D.items||[];D.notes=D.notes||[];render();});
+  app.innerHTML='<div class="msg">…</div>';post({t:'ready'});
+}
+
 document.getElementById('pdf').onclick=()=>window.print();
-go();
+if(q.get('edit'))edInit();else go();
 })();
 </script></body></html>

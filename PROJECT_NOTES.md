@@ -287,3 +287,7 @@
 - DB: all old docs (LB-2026-0001, LB-0002..0006) set kind='quote'.
 - /q/ iframe cache-busted so phones load the latest admin.
 - Checkout sheet: 'بياناتك لإرسال عرض الأسعار'.
+
+## V301
+- Quotation editor = the quotation itself: /i/?edit=1 in an iframe inside the admin quotes screen (postMessage). Type in cells, ✕ per row, ＋ سطر جديد / 🛒 من المتجر / 📝 نوت / 🏷️ حسم, Enter moves to next cell, EN suggestion chip, coloured notes. ⚙️ opens the classic screen (reviewOld).
+- Dictionary: هايبريد variants.
