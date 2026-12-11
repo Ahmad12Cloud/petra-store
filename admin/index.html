@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V301">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V302">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1467,7 +1467,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V301';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V302';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -9857,7 +9857,7 @@ window.addEventListener('change',async e=>{const o=document.getElementById('pp25
     const el=shell('عروض الأسعار',`<div class="tabs"><button data-x="tab" data-t="new" class="${S.tab==='new'?'on':''}">طلبات جديدة${nD?`<span class="bd">${nD}</span>`:''}</button><button data-x="tab" data-t="inv" class="${S.tab==='inv'?'on':''}">عروض الأسعار</button><button data-x="tab" data-t="cus" class="${S.tab==='cus'?'on':''}">الزبائن</button></div><div class="sc">${list}</div><button class="btn fab" data-x="newinv">＋ عرض أسعار جديد</button>`);
     if(S.tab==='cus'){const q=el.querySelector('#pp280-cq');const draw=()=>{const s=q.value.trim().toLowerCase();el.querySelector('#pp280-cl').innerHTML=S.customers.filter(c=>!s||(c.name+' '+(c.phone||'')).toLowerCase().includes(s)).map(c=>{const b=balOf(c.id);return `<div class="cd pick" data-x="cust" data-id="${c.id}"><div class="row"><b>${$e(c.name)}</b><span class="sp"></span><span class="mu">${(n=>n?n+' عروض':'')(S.sent.filter(i=>i.customer_id===c.id).length)}</span></div><div class="mu">${c.company?$e(c.company)+' · ':''}<span dir="ltr">${$e(c.phone||'')}</span> · ${BRN[c.branch]}${c.offers?' · 📣 عروض':''}${c.source==='store'?' · من المتجر':''}</div></div>`}).join('')||'<div class="mu" style="text-align:center;padding:20px">ما في زبائن.</div>';};q.oninput=draw;draw();}
   }
-  async function openHome(){shell('عروض الأسعار','<div class="sc"><div class="mu" style="text-align:center;padding:40px">جاري التحميل…</div></div>');try{await load();home();const pr=await pwReqs();const sc=document.querySelector('#pp280 .sc');if(pr.length&&sc)sc.insertAdjacentHTML('afterbegin',pr.map(r=>`<div class="cd" style="border:2px solid #e8b53a"><div class="row"><b>🔑 ${$e(r.name||'')} نسي كلمة السر</b><span class="sp"></span><button class="btn y" data-x="pwreset" data-e="${$e(r.email)}" data-n="${$e(r.name||'')}">كلمة سر جديدة</button></div><div class="mu">${ago(r.at)}</div></div>`).join(''));}catch(err){shell('عروض الأسعار',`<div class="sc"><div class="cd">تعذّر التحميل: ${$e(err.message)}<br><br>تأكد إنك داخل بحسابك.</div></div>`);}}
+  async function openHome(){shell('عروض الأسعار','<div class="sc"><div class="mu" style="text-align:center;padding:40px">جاري التحميل…</div></div>');try{await load();home();const w300=wipGet();if(w300){const sc0=document.querySelector('#pp280 .sc');const c=custOf(w300.v.customer_id);if(sc0)sc0.insertAdjacentHTML('afterbegin',`<div class="cd" style="border:2px solid #e8b53a;background:#fff8e3"><div class="row"><b>📝 عرض أسعار ما كمّلته</b><span class="sp"></span><button class="ic" data-x="wipdel" title="مسح" style="background:#fdecec">✕</button></div><div class="mu" style="margin:6px 0 10px">${$e(c?c.name:'بلا زبون')} · ${(w300.v.items||[]).length} بنود · ${ago(w300.at)}</div><button class="btn y" data-x="wipgo" style="width:100%">✏️ كمّل الكتابة</button></div>`);}const pr=await pwReqs();const sc=document.querySelector('#pp280 .sc');if(pr.length&&sc)sc.insertAdjacentHTML('afterbegin',pr.map(r=>`<div class="cd" style="border:2px solid #e8b53a"><div class="row"><b>🔑 ${$e(r.name||'')} نسي كلمة السر</b><span class="sp"></span><button class="btn y" data-x="pwreset" data-e="${$e(r.email)}" data-n="${$e(r.name||'')}">كلمة سر جديدة</button></div><div class="mu">${ago(r.at)}</div></div>`).join(''));}catch(err){shell('عروض الأسعار',`<div class="sc"><div class="cd">تعذّر التحميل: ${$e(err.message)}<br><br>تأكد إنك داخل بحسابك.</div></div>`);}}
 
   /* product helpers */
   function prodItem(p,size){
@@ -9872,7 +9872,15 @@ window.addEventListener('change',async e=>{const o=document.getElementById('pp25
   /* V300: the editor IS the quotation — /i/?edit=1 in an iframe, talking by postMessage */
   function review(){if(S.oldUi){reviewOld();return;}if(document.getElementById('pp300-f')){pushDoc();return;}
     const v=S.cur;shell(v.number?'عرض أسعار '+v.number:(v.order_no?'طلب '+v.order_no:'عرض أسعار جديد'),`<iframe id="pp300-f" src="/i/?edit=1&v=${Date.now()}" title="عرض الأسعار" style="border:0;flex:1;min-height:0;width:100%;display:block;background:#e9e8ec"></iframe>`,true);}
-  function pushDoc(){const f=document.getElementById('pp300-f');if(!f||!f.contentWindow||!S.cur)return;const d=previewData(S.cur);d.items=S.cur.items||[];d.notes=S.cur.notes||[];d.status=S.cur.status;d.hasCust=!!custOf(S.cur.customer_id);f.contentWindow.postMessage({pp300:'load',d:JSON.parse(JSON.stringify(d))},location.origin);}
+
+  /* V302: never lose a quotation — local copy on every change + server autosave of drafts */
+  let as300=0,asBusy=false;
+  function wip(){try{if(S.cur)localStorage.setItem('pp301-wip',JSON.stringify({at:Date.now(),v:S.cur}));}catch(_){}clearTimeout(as300);if(S.cur&&S.cur.status!=='sent')as300=setTimeout(autoSave,2500);}
+  async function autoSave(){const v=S.cur;if(asBusy||!v||v.status==='sent'||!document.getElementById('pp300-f'))return;if(!(v.items||[]).some(it=>String(it.name||'').trim()||String(it.spec||'').trim()))return;asBusy=true;try{await saveCur();try{localStorage.setItem('pp301-wip',JSON.stringify({at:Date.now(),v}))}catch(_){}}catch(_){}finally{asBusy=false;}}
+  function wipGet(){try{const w=JSON.parse(localStorage.getItem('pp301-wip')||'null');return w&&w.v&&(w.v.items||[]).length?w:null;}catch(_){return null}}
+  function wipDel(){try{localStorage.removeItem('pp301-wip')}catch(_){}}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&document.getElementById('pp300-f')){clearTimeout(as300);autoSave();}});
+  function pushDoc(){const f=document.getElementById('pp300-f');if(!f||!f.contentWindow||!S.cur)return;const d=previewData(S.cur);d.items=S.cur.items||[];d.notes=S.cur.notes||[];d.status=S.cur.status;d.hasCust=!!custOf(S.cur.customer_id);f.contentWindow.postMessage({pp300:'load',d:JSON.parse(JSON.stringify(d))},location.origin);wip();}
   const clean300=()=>{if(S.cur)S.cur.items=(S.cur.items||[]).filter(it=>String(it.name||'').trim()||String(it.spec||'').trim());};
   function fire300(x){const el=document.getElementById('pp280');if(!el)return;const b=document.createElement('button');b.dataset.x=x;b.style.display='none';el.appendChild(b);b.click();b.remove();}
   function adjPop(){const a=adjOf(S.cur);const d=pop(`<h3>🏷️ حسم و TVA</h3><div class="row" style="display:flex;gap:8px;align-items:center"><span class="tg"><button data-y="dt" data-v="pct" class="${a.dt==='pct'?'on':''}">%</button><button data-y="dt" data-v="amt" class="${a.dt==='amt'?'on':''}">$</button></span><input id="a-dv" type="number" inputmode="decimal" min="0" step="0.01" value="${a.dv||''}" placeholder="الحسم" style="flex:1"></div><input id="a-vt" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="${a.vat||''}" placeholder="TVA % (فاضي = ما بيظهر)" style="margin-top:8px"><div class="mu" style="margin:6px 0">الحسم ما بينحفظ على الزبون.</div><div style="display:flex;gap:8px"><button class="btn" data-y="ok" style="flex:1">✓ تمام</button><button class="btn o" data-y="no" style="flex:1">إلغاء</button></div>`);let dt=a.dt;
@@ -9880,7 +9888,7 @@ window.addEventListener('change',async e=>{const o=document.getElementById('pp25
       S.cur.adj={dt,dv:Math.max(0,Number(d.querySelector('#a-dv').value)||0),vat:Math.max(0,Math.min(100,Number(d.querySelector('#a-vt').value)||0))};closePop();review();});}
   window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.pp300!==1||!S.cur||!document.getElementById('pp300-f'))return;const m=e.data;
     if(m.t==='ready')pushDoc();
-    else if(m.t==='chg'){S.cur.items=m.items||[];S.cur.notes=m.notes||[];}
+    else if(m.t==='chg'){S.cur.items=m.items||[];S.cur.notes=m.notes||[];wip();}
     else if(m.t==='store')addItem();
     else if(m.t==='cust')pickCustomer(setCustomer,S.cur.branch);
     else if(m.t==='adj')adjPop();
@@ -10009,7 +10017,7 @@ function pp299Tr(ar){let s=' '+String(ar||'').trim()+' ';if(!s.trim())return '';
     const w=window.open('about:blank','_blank');
     try{await saveCur();const n=await rpc('pp_invoice_send',{p_id:v.id});v.number=n;v.status='sent';
       const txt=`مرحباً \u2068${c.name}\u2069،\n${v.kind==='quote'?'عرض الأسعار':'فاتورتكم'}${resend?' المعدّلة':''} من \u2066Petra\u00A0Power\u00A0Energy\u2069\n${v.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: \u2066${n}\u2069\nالقيمة: \u2066$${m2(calc(v).total)}\u2069\nhttps://petrapowerstore.com/i/?${v.code}`;
-      waOpen(w,c.phone,txt);note('انبعتت ✓');await load();S.tab='inv';home();}
+      waOpen(w,c.phone,txt);wipDel();note('انبعتت ✓');await load();S.tab='inv';home();}
     catch(err){try{w&&w.close()}catch(_){}note('ما انبعتت: '+err.message);}
   }
   /* sent invoice actions */
@@ -10059,8 +10067,10 @@ ${body}</div>`,true);
     const t=e.target.closest('#pp280 [data-x]');if(!t)return;e.preventDefault();const x=t.dataset.x;
     try{
       if(x==='close')close();
-      else if(x==='back'){readInputs();S.cur=null;S.cust=null;await load();home();}
+      else if(x==='back'){if(document.getElementById('pp300-f')){clearTimeout(as300);await autoSave();}wipDel();readInputs();S.cur=null;S.cust=null;await load();home();}
       else if(x==='tab'){S.tab=t.dataset.t;home();}
+      else if(x==='wipgo'){const w=wipGet();if(w){S.cur=w.v;S.oldUi=false;review();}}
+      else if(x==='wipdel'){wipDel();t.closest('.cd')?.remove();}
       else if(x==='open'){const i=S.drafts.find(d=>d.id===t.dataset.id);S.cur=JSON.parse(JSON.stringify(i));review();}
       else if(x==='newinv')newInvoice(null);
       else if(x==='invfor')newInvoice(S.cust);
