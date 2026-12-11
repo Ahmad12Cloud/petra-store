@@ -21,7 +21,7 @@ body{margin:0;background:#fff;font-family:Arial,Helvetica,'Liberation Sans',Robo
 .hd h1{color:#fff;font-size:46px;letter-spacing:3px;margin:2px 0 0}
 .hd .t2{color:#e0a92e;font-size:24px}
 .hd .s{color:#c9cfdb;font-size:12px;letter-spacing:2px;margin-top:4px}
-.hd img{height:132px}
+.hero{overflow:hidden}.hd img{height:138px;filter:drop-shadow(0 0 1px rgba(0,0,0,.55)) drop-shadow(0 3px 14px rgba(0,0,0,.7))}
 .strip{background:#e8b53a;display:grid;grid-template-columns:2.2fr 1.3fr 1fr 1.2fr;padding:6px 16px 8px}
 .strip .l{font-size:12px;color:#5b4410}.strip b{font-size:18px;display:block;margin-top:2px}
 .info{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin:22px 2px 14px}
@@ -131,7 +131,7 @@ function invoice(d){
 <table><tr><th style="width:96px"><small>الصورة</small>Image</th><th><small>البند والمواصفات</small>Item &amp; Specification</th><th class="c" style="width:70px"><small>الكمية</small>Qty</th><th class="r" style="width:130px"><small>سعر الوحدة</small>Unit Price</th><th class="r" style="width:140px"><small>المجموع</small>Total</th></tr>${rows}</table>
 <div class="bot"><div><div class="ttl">TERMS &amp; CONDITIONS | <span class="ar">الشروط</span></div><ul class="terms2"><li><div class="en">Prices in USD, valid 24 hours from issue date.</div><div class="arl">الأسعار بالدولار، وصالحة 24 ساعة من تاريخ الإصدار.</div></li><li><div class="en">Payment terms: as agreed between both parties.</div><div class="arl">طريقة الدفع: حسب الاتفاق بين الطرفين.</div></li><li><div class="en">Warranty: as per manufacturer's warranty for each item.</div><div class="arl">الكفالة: حسب كفالة الشركة المصنّعة لكل بند.</div></li><li><div class="en">Returns: within 7 days, only if the item arrives damaged.</div><div class="arl">الإرجاع: خلال 7 أيام فقط إذا وصل المنتج تالفاً.</div></li><li><div class="en">Delivery time: ____________</div><div class="arl">مدة التسليم: ____________</div></li></ul></div>
 <div class="tot"><div class="row sub"><span>Subtotal / <span class="ar">المجموع</span></span><b>${m2(hasAdj?sub:d.total)}</b></div>${adjh}<div class="gt"><span>GRAND TOTAL / <span class="ar">الإجمالي الكلي</span></span><b>$${m2(d.total)}</b></div><div class="words">${words(d.total)}</div>${fxh}</div></div>
-<div class="sig">${sg.a}<div style="text-align:center"><div class="stamp" style="margin:0 auto"><img src="${LOGO}" style="width:48px" alt=""></div></div>${sg.i}<div><div class="ln" style="width:150px"></div><b>Client</b><span>Accepted &amp; approved</span></div></div>
+<div class="sig">${sg.a}<div style="text-align:center"><svg class="seal" viewBox="0 0 120 120" width="66" height="66" style="display:block;margin:0 auto" aria-label="Petra Power Energy"><circle cx="60" cy="60" r="57" fill="none" stroke="#13213f" stroke-width="5.2"/><image href="/brand/petra-logo-flat.png" x="20" y="22.4" width="80" height="76.2"/></svg></div>${sg.i}<div><div class="ln" style="width:150px"></div><b>Client</b><span>Accepted &amp; approved</span></div></div>
 ${FOOT}</div>`;}
 function statement(d){
   const b=BR[d.branch]||BR.LB;let bal=0,deb=0,cre=0;
