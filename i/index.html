@@ -2,11 +2,11 @@
 <html lang="ar"><head><meta charset="utf-8">
 <meta name="viewport" content="width=1100">
 <meta name="robots" content="noindex,nofollow">
-<title>Petra Power Energy — Invoice</title>
+<title>Petra Power Energy — Quotation</title>
 <link rel="icon" href="/icon-192.png">
-<meta property="og:title" content="Invoice — Petra Power Energy">
-<meta property="og:description" content="فاتورة / Invoice · petrapowerstore.com">
-<meta property="og:image" content="https://petrapowerstore.com/img/invoice-og.jpg">
+<meta property="og:title" content="Quotation — Petra Power Energy">
+<meta property="og:description" content="عرض أسعار / Quotation · petrapowerstore.com">
+<meta property="og:image" content="https://petrapowerstore.com/img/quotation-og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <style>
@@ -125,7 +125,7 @@ function invoice(d){
   const sg={a:(sk==='ahmad'||sk==='both')?SIGA:'',i:(sk==='ibrahim'||sk==='both')?SIGI:'',by:sk==='both'?'Eng. Ahmad Diaa · Eng. Ibrahim Al-Ali':(sk==='ibrahim'?'Eng. Ibrahim Al-Ali':'Eng. Ahmad Diaa')};
   const fx=d.fx||{};let fxh='';
   if(fx.show){const rate=Number(fx.rate||0);fxh=`<div class="fx"><b>Equivalent in ${b[2]}</b> / <span class="ar">ما يعادل ${b[3]}</span><br>Rate: 1 USD = ${rate?m0(rate):'______'} ${b[2]} &nbsp;·&nbsp; Total = ${rate?m0(rate*Number(d.total)):'______________'} ${b[2]}</div>`;}
-  return `<div class="pg">${hero(d.order_no?'STORE ORDER':'PETRA POWER ENERGY',quote?'QUOTATION':'INVOICE',quote?'عرض سعر':'فاتورة',[['Bill to','فاتورة لـ',d.customer||'—',1],['Ref.','رقم الفاتورة',d.number||'—'],['Date','التاريخ',d.date||''],['Branch','الفرع',b[0]]])}
+  return `<div class="pg">${hero(d.order_no?'STORE ORDER':'PETRA POWER ENERGY',quote?'QUOTATION':'INVOICE',quote?'عرض أسعار':'فاتورة',[[quote?'Quotation for':'Bill to',quote?'عرض أسعار لـ':'فاتورة لـ',d.customer||'—',1],['Ref.',quote?'رقم العرض':'رقم الفاتورة',d.number||'—'],['Date','التاريخ',d.date||''],['Branch','الفرع',b[0]]])}
 <div class="info"><div><div class="ttl">CLIENT | <span class="ar">معلومات الزبون</span></div><div class="f cl"><span class="l">Company / الشركة</span><b class="ar" style="text-align:left">${esc(d.customer||'—')}</b></div><div class="f"><span class="l">Mobile / الموبايل</span><b>${esc(d.phone||'—')}</b></div></div>
 <div><div class="ttl">ORDER | <span class="ar">معلومات الطلب</span></div><div class="f"><span class="l">Order No. / رقم الطلب</span><b>${d.order_no?esc(d.order_no)+' · petrapowerstore.com':'petrapowerstore.com'}</b></div><div class="f"><span class="l">Prepared by / إعداد</span><b>${sg.by}</b></div></div></div>
 <table><tr><th style="width:96px"><small>الصورة</small>Image</th><th><small>البند والمواصفات</small>Item &amp; Specification</th><th class="c" style="width:70px"><small>الكمية</small>Qty</th><th class="r" style="width:130px"><small>سعر الوحدة</small>Unit Price</th><th class="r" style="width:140px"><small>المجموع</small>Total</th></tr>${rows}</table>
@@ -173,7 +173,7 @@ function statusPage(o){
   document.body.classList.add('stb');const vp=document.querySelector('meta[name=viewport]');if(vp)vp.content='width=device-width,initial-scale=1';
   const wa=o.branch==='SY'?'963957320372':'96176685783';
   document.title='ORDER '+o.order_no+' — Petra Power Energy';
-  return `<div class="stp"><img class="lg" src="${LOGO}" alt="Petra Power Energy"><div class="ok">✓</div><h1>${o.status==='sent'?'تم تأكيد طلبك':'وصل طلبك بنجاح'}</h1><p>${o.status==='sent'?'أرسلنا لك الفاتورة النهائية على واتساب.':'طلبك قيد المراجعة الآن.<br>سنرسل لك الفاتورة النهائية على واتساب بعد التأكيد.'}</p>
+  return `<div class="stp"><img class="lg" src="${LOGO}" alt="Petra Power Energy"><div class="ok">✓</div><h1>${o.status==='sent'?'تم تأكيد طلبك':'وصل طلبك بنجاح'}</h1><p>${o.status==='sent'?'أرسلنا لك عرض الأسعار النهائي على واتساب.':'طلبك قيد المراجعة الآن.<br>سنرسل لك الفاتورة النهائية على واتساب بعد التأكيد.'}</p>
 <div class="bx"><div class="ln"><div class="lb">ORDER<small>رقم الطلب</small></div><b>${esc(o.order_no)}</b></div><div class="ln"><div class="lb">TOTAL<small>القيمة التقريبية</small></div><b>$${m2(o.total)}</b></div></div>
 <a class="wa" href="https://wa.me/${wa}" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25d366"/><path fill="#fff" d="M16 6.5a9.4 9.4 0 0 0-8.1 14.2L6.6 25.4l4.8-1.3A9.4 9.4 0 1 0 16 6.5z"/></svg>تواصل معنا</a></div>`;
 }
@@ -184,7 +184,7 @@ document.addEventListener('click',async e=>{
     if(!OWN.phone){alert('الزبون ما عنده رقم');return;}
     const w=window.open('about:blank','_blank');
     try{const r=await authFetch('/rest/v1/rpc/pp_invoice_send',{method:'POST',body:JSON.stringify({p_id:OWN.id})});if(!r||!r.ok)throw Error(r?r.status:'login');const n=await r.json();
-      const u='https://wa.me/'+String(OWN.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(`مرحباً ${OWN.name||''}،\n${OWN.kind==='quote'?'عرض السعر':'فاتورتكم'} من Petra Power Energy\n${OWN.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: ${n} · القيمة: $${m2(OWN.total)}\nhttps://petrapowerstore.com/i/?${OWN.code}`);
+      const u='https://wa.me/'+String(OWN.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(`مرحباً ${OWN.name||''}،\n${OWN.kind==='quote'?'عرض الأسعار':'فاتورتكم'} من Petra Power Energy\n${OWN.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: ${n} · القيمة: $${m2(OWN.total)}\nhttps://petrapowerstore.com/i/?${OWN.code}`);
       if(w&&!w.closed)w.location.href=u;else location.href=u;setTimeout(()=>location.reload(),1500);}
     catch(err){try{w&&w.close()}catch(_){}alert('ما انبعتت: '+err.message+'\nافتح Petra Admin وسجّل دخول المالك.');}
   }
