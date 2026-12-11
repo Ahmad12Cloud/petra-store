@@ -115,8 +115,8 @@ const LOGO='/brand/petra-logo-flat.png';
 const FOOT=`<div class="ft"><div><div class="k">LEBANON · BEIRUT</div><b>+961 76 685 783</b><b>+961 3 745 935</b><small>لبنان – بيروت</small></div><div><div class="k">SYRIA · DAMASCUS – AL-QAZZAZ</div><b>+963 957 320 372</b><small>سوريا – دمشق – القزاز</small><b style="font-size:16px">petrapowerstore.com</b><b style="font-size:13px">info@petrapowerstore.com</b></div><img src="/img/invoice-qr.png" alt="QR"></div>`;
 function hero(k,t1,t2,cells){return `<div class="hero"><div class="hd"><div><div class="k">${k}</div><h1>${t1}</h1><div class="t2 ar" style="text-align:left">${t2}</div><div class="s">Solar · Storage · Control · Fuel Save</div></div><img src="${LOGO}" alt="Petra Power Energy"></div><div class="strip">${cells.map(c=>`<div><span class="l">${c[0]} / <span class="ar">${c[1]}</span></span><b${c[3]?' class="ar" style="text-align:left"':''}>${esc(c[2])}</b></div>`).join('')}</div></div>`;}
 function invoice(d){
-  const b=BR[d.branch]||BR.LB,quote=d.kind==='quote';
-  const hasImg=(d.items||[]).some(it=>it.img);
+  const b=BR[d.branch]||BR.LB,quote=true;
+  const hasImg=false;
   const rows=(d.items||[]).map((it,ix)=>{const t=Number(it.qty)*Number(it.price);return `<tr><td class="no">${ix+1}</td>${hasImg?`<td class="img">${it.img?`<img src="${esc(it.img)}" alt="">`:''}</td>`:''}<td class="it"><b dir="auto">${esc(it.name)}</b>${(it.spec||it.code)?`<span>${esc(it.spec||it.code)}</span>`:''}</td><td class="c">${esc(it.qty)}</td><td class="r">${m2(it.price)}</td><td class="r"><b>${m2(t)}</b></td></tr>`;}).join('');
   const sub=Math.round((d.items||[]).reduce((a,it)=>a+Number(it.qty)*Number(it.price),0)*100)/100,aj=d.adj||{},dv=Number(aj.dv)||0,vp=Number(aj.vat)||0;
   let disc=0;if(dv>0)disc=aj.dt==='amt'?Math.min(Math.round(dv*100)/100,sub):Math.round(sub*Math.min(dv,100))/100;
@@ -174,7 +174,7 @@ function statusPage(o){
   document.body.classList.add('stb');const vp=document.querySelector('meta[name=viewport]');if(vp)vp.content='width=device-width,initial-scale=1';
   const wa=o.branch==='SY'?'963957320372':'96176685783';
   document.title='ORDER '+o.order_no+' — Petra Power Energy';
-  return `<div class="stp"><img class="lg" src="${LOGO}" alt="Petra Power Energy"><div class="ok">✓</div><h1>${o.status==='sent'?'تم تأكيد طلبك':'وصل طلبك بنجاح'}</h1><p>${o.status==='sent'?'أرسلنا لك عرض الأسعار النهائي على واتساب.':'طلبك قيد المراجعة الآن.<br>سنرسل لك الفاتورة النهائية على واتساب بعد التأكيد.'}</p>
+  return `<div class="stp"><img class="lg" src="${LOGO}" alt="Petra Power Energy"><div class="ok">✓</div><h1>${o.status==='sent'?'تم تأكيد طلبك':'وصل طلبك بنجاح'}</h1><p>${o.status==='sent'?'أرسلنا لك عرض الأسعار النهائي على واتساب.':'طلبك قيد المراجعة الآن.<br>سنرسل لك عرض الأسعار النهائي على واتساب بعد التأكيد.'}</p>
 <div class="bx"><div class="ln"><div class="lb">ORDER<small>رقم الطلب</small></div><b>${esc(o.order_no)}</b></div><div class="ln"><div class="lb">TOTAL<small>القيمة التقريبية</small></div><b>$${m2(o.total)}</b></div></div>
 <a class="wa" href="https://wa.me/${wa}" target="_blank" rel="noopener"><svg width="28" height="28" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25d366"/><path fill="#fff" d="M16 6.5a9.4 9.4 0 0 0-8.1 14.2L6.6 25.4l4.8-1.3A9.4 9.4 0 1 0 16 6.5z"/></svg>تواصل معنا</a></div>`;
 }
@@ -185,7 +185,7 @@ document.addEventListener('click',async e=>{
     if(!OWN.phone){alert('الزبون ما عنده رقم');return;}
     const w=window.open('about:blank','_blank');
     try{const r=await authFetch('/rest/v1/rpc/pp_invoice_send',{method:'POST',body:JSON.stringify({p_id:OWN.id})});if(!r||!r.ok)throw Error(r?r.status:'login');const n=await r.json();
-      const u='https://wa.me/'+String(OWN.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(`مرحباً ${OWN.name||''}،\n${OWN.kind==='quote'?'عرض الأسعار':'فاتورتكم'} من Petra Power Energy\n${OWN.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: ${n} · القيمة: $${m2(OWN.total)}\nhttps://petrapowerstore.com/i/?${OWN.code}`);
+      const u='https://wa.me/'+String(OWN.phone).replace(/\D/g,'')+'?text='+encodeURIComponent(`مرحباً ${OWN.name||''}،\n${true?'عرض الأسعار':'فاتورتكم'} من Petra Power Energy\n${true?'رقم العرض':'رقم الفاتورة'}: ${n} · القيمة: $${m2(OWN.total)}\nhttps://petrapowerstore.com/i/?${OWN.code}`);
       if(w&&!w.closed)w.location.href=u;else location.href=u;setTimeout(()=>location.reload(),1500);}
     catch(err){try{w&&w.close()}catch(_){}alert('ما انبعتت: '+err.message+'\nافتح Petra Admin وسجّل دخول المالك.');}
   }
@@ -197,9 +197,9 @@ async function go(){
     if(q.get('preview')){const d=JSON.parse(localStorage.getItem('pp280-preview')||'null');if(!d)throw 0;html=d.statement?statement(d):invoice(d);document.title='معاينة — Petra Power Energy';}
     else if(/^[A-Za-z0-9]{6}$/.test(location.search.slice(1))){const code=location.search.slice(1).toUpperCase();
       const d=await rpc('pp_public_invoice',{p_token:code});
-      if(d){html=invoice(d);document.title=(d.kind==='quote'?'Quotation ':'Invoice ')+(d.number||'')+' — Petra Power Energy';}
+      if(d){html=invoice(d);document.title='Quotation '+(d.number||'')+' — Petra Power Energy';}
       else{const own=await ownerDraft(code);if(own){html=own;}else{const o=await rpc('pp_public_order',{p_code:code});if(!o)throw 0;app.innerHTML=statusPage(o);return;}}}
-    else if(q.get('t')){const d=await rpc('pp_public_invoice',{p_token:q.get('t')});if(!d)throw 0;html=invoice(d);document.title=(d.kind==='quote'?'Quotation ':'Invoice ')+(d.number||'')+' — Petra Power Energy';}
+    else if(q.get('t')){const d=await rpc('pp_public_invoice',{p_token:q.get('t')});if(!d)throw 0;html=invoice(d);document.title='Quotation '+(d.number||'')+' — Petra Power Energy';}
     else if(q.get('s')){const d=await rpc('pp_public_statement',{p_token:q.get('s')});if(!d)throw 0;html=statement(d);document.title='Statement — '+(d.customer||'')+' — Petra Power Energy';}
     else throw 0;
     app.innerHTML=html;
