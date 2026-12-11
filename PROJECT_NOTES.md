@@ -291,3 +291,6 @@
 ## V301
 - Quotation editor = the quotation itself: /i/?edit=1 in an iframe inside the admin quotes screen (postMessage). Type in cells, ✕ per row, ＋ سطر جديد / 🛒 من المتجر / 📝 نوت / 🏷️ حسم, Enter moves to next cell, EN suggestion chip, coloured notes. ⚙️ opens the classic screen (reviewOld).
 - Dictionary: هايبريد variants.
+
+## V302
+- Quotation autosave: local copy (localStorage pp301-wip) on every change + server draft autosave 2.5s after typing (drafts only, never re-saves a sent quote). Restore card «📝 عرض أسعار ما كمّلته» at top of quotes home. Back button flushes the save.
