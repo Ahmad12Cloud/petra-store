@@ -236,6 +236,14 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
   function view(){const v=Object.assign({},D,{notes:[]});if(!D.hasCust)v.customer=E('👤 اختر الزبون','👤 Choose customer');return v;}
   function fit(){const z=Math.min(1,innerWidth/1100);app.style.zoom=z;}
   function trOf(t){if(!/[؀-ۿ]/.test(t||''))return '';const r=pp299Tr(t);return r&&!/\[/.test(r)?r:'';}
+  /* V305: online translation when the built-in dictionary doesn't know the words */
+  const NT={},NTW={};
+  async function netTr(t){t=String(t||'').trim();if(!t)return '';if(NT[t]!=null)return NT[t];let r='';
+    try{const j=await (await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q='+encodeURIComponent(t))).json();r=(j&&j[0]||[]).map(x=>x[0]).join('').trim();}catch(_){}
+    if(!r){try{const j=await (await fetch('https://api.mymemory.translated.net/get?langpair=ar|en&q='+encodeURIComponent(t))).json();r=String(j&&j.responseData&&j.responseData.translatedText||'').trim();if(/MYMEMORY|QUERY LENGTH/i.test(r))r='';}catch(_){}}
+    r=r.replace(/\b(\d+(?:\.\d+)?)\s*(?:kilo ?watts?|kilos?|kw)\b/gi,'$1kW').replace(/\b(\d+(?:\.\d+)?)\s*(?:amps?|amperes?)\b/gi,'$1A').replace(/\b(\d+(?:\.\d+)?)\s*watts?\b/gi,'$1W').replace(/\b(\d+(?:\.\d+)?)\s*volts?\b/gi,'$1V').replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+    NT[t]=r;return r;}
+  function chipFor(k){const it=D.items[k];if(!it||it.spec||!/[؀-ۿ]/.test(it.name||''))return;if(trOf(it.name))return;const name=it.name;clearTimeout(NTW[k]);NTW[k]=setTimeout(async()=>{const r=await netTr(name);const cur=D.items[k];if(!r||!cur||cur.name!==name||cur.spec)return;const c=app.querySelector(`[data-k="${k}"][data-f="name"]`)?.closest('td');if(!c)return;c.querySelector('.sg')?.remove();c.insertAdjacentHTML('beforeend',`<button class="sg" data-a="tr" data-k="${k}">🌐 ${esc(r)}</button>`);},700);}
   function render(focus){totals();app.innerHTML=invoice(view());
     const sent=D.status==='sent';tools.innerHTML=`<button type="button" data-a="send">${sent?E('✅ حفظ وإعادة إرسال','✅ Save & resend'):E('📤 إرسال','📤 Send')}</button>${sent?'':'<button type="button" class="o" data-a="save">'+E('💾 حفظ','💾 Save')+'</button>'}<button type="button" class="o" data-a="more">⚙️</button>`;
     const rows=[...app.querySelectorAll('table tr')].slice(1);
@@ -243,6 +251,7 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
       td[0].insertAdjacentHTML('beforeend',`<button class="ex" data-a="rm" data-k="${k}" title="${E('حذف','Delete')}">✕</button>`);
       const c=r.querySelector('td.it');c.innerHTML=`<b dir="auto" contenteditable="true" data-k="${k}" data-f="name" data-ph="${E('اكتب البند…','Type the item…')}">${esc(it.name||'')}</b><span contenteditable="true" data-k="${k}" data-f="spec" data-ph="${E('English / الموديل (اختياري)','English / model (optional)')}">${esc(it.spec||'')}</span>`;
       const tr=!it.spec&&trOf(it.name);if(tr)c.insertAdjacentHTML('beforeend',`<button class="sg" data-a="tr" data-k="${k}">↵ ${esc(tr)}</button>`);
+      if(!tr)chipFor(k);
       td[2].setAttribute('contenteditable','true');td[2].dataset.k=k;td[2].dataset.f='qty';td[2].inputMode='numeric';td[2].textContent=it.qty;
       td[3].setAttribute('contenteditable','true');td[3].dataset.k=k;td[3].dataset.f='price';td[3].inputMode='decimal';td[3].textContent=Number(it.price)?it.price:'';td[3].dataset.ph='0';});
     app.querySelector('table').insertAdjacentHTML('beforeend','<tr class="ad"><td colspan="5"><button data-a="add">'+E('＋ سطر جديد','＋ New line')+'</button><button data-a="store">'+E('🛒 من المتجر','🛒 From store')+'</button><button data-a="note">'+E('📝 نوت','📝 Note')+'</button><button data-a="adj">'+E('🏷️ حسم','🏷️ Discount')+'</button></td></tr>');
@@ -257,7 +266,7 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
     const k=+el.dataset.k,f=el.dataset.f,it=D.items[k];if(!it)return;const tx=el.innerText.replace(/\n/g,' ').trim();
     if(f==='qty')it.qty=Math.max(0,Math.round(num(tx)));else if(f==='price')it.price=Math.round(num(tx)*100)/100;else{it[f]=tx;if(it.custom&&f==='spec'){it.name_en=tx;it.brand='';}}
     if(f==='qty'||f==='price'){const r=el.closest('tr');r.cells[4].innerHTML=`<b>${m2(Number(it.qty)*Number(it.price))}</b>`;retot();}
-    if(f==='name'||f==='spec'){const c=el.closest('td');c.querySelector('.sg')?.remove();const tr=!it.spec&&trOf(it.name);if(tr)c.insertAdjacentHTML('beforeend',`<button class="sg" data-a="tr" data-k="${k}">↵ ${esc(tr)}</button>`);}
+    if(f==='name'||f==='spec'){const c=el.closest('td');c.querySelector('.sg')?.remove();const tr=!it.spec&&trOf(it.name);if(tr)c.insertAdjacentHTML('beforeend',`<button class="sg" data-a="tr" data-k="${k}">↵ ${esc(tr)}</button>`);else chipFor(k);}
     chg();});
   app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const el=e.target.closest('[contenteditable]');if(!el||el.dataset.n!=null)return;e.preventDefault();
     const order=['name','spec','qty','price'],k=+el.dataset.k,i=order.indexOf(el.dataset.f);
@@ -268,7 +277,7 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
   document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=+b.dataset.k;
     if(a==='rm'){D.items.splice(k,1);render();chg();}
     else if(a==='add')addRow();
-    else if(a==='tr'){const it=D.items[k];it.spec=trOf(it.name);if(it.custom)it.name_en=it.spec;render(`[data-k="${k}"][data-f="qty"]`);chg();}
+    else if(a==='tr'){const it=D.items[k];it.spec=trOf(it.name)||NT[String(it.name||'').trim()]||'';if(it.custom)it.name_en=it.spec;render(`[data-k="${k}"][data-f="qty"]`);chg();}
     else if(a==='note'){(D.notes=D.notes||[]).push({t:'',c:'y',h:80});render(`[data-n="${D.notes.length-1}"]`);chg();}
     else if(a==='rmnote'){D.notes.splice(k,1);render();chg();}
     else if(a==='col'){D.notes[k].c=b.dataset.c;render();chg();}
