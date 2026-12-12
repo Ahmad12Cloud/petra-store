@@ -300,3 +300,6 @@
 
 ## V304
 - Quotes app language ع / EN per phone (localStorage pp303-lang). Toggle in the quotes header and on the Petra Quotes cover. EN = phrase dictionary PP304_T applied by a MutationObserver to #pp280, #pp280-pop, #flash (+ #modal, #pp299-cover in /q/), dir=ltr. Editor iframe gets &lang=en for its toolbar/add-row/placeholders. The quotation document itself is unchanged (bilingual).
+
+## V305
+- Quote editor: online translation (Google gtx, fallback MyMemory) when the built-in dictionary doesn't know the words; chip «🌐 …» after 0.7s. Units normalised (kW, A, W, V).
