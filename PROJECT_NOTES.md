@@ -303,3 +303,7 @@
 
 ## V305
 - Quote editor: online translation (Google gtx, fallback MyMemory) when the built-in dictionary doesn't know the words; chip «🌐 …» after 0.7s. Units normalised (kW, A, W, V).
+
+## V306
+- DB: grant execute pp_short_code to authenticated — new customers AND new quotes were failing with 403 (column default code).
+- Sent quote popup: «🗑️ حذف عرض الأسعار» (was «إلغاء»); hides it (status void).

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V305">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V306">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1467,7 +1467,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V305';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V306';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -9666,7 +9666,7 @@ const PP304_T=[
 ['مثال: مؤسسة النور للكهرباء','e.g. Al-Nour Electrical Est.'],
 ['الحسم ما بينحفظ على الزبون','The discount is not saved on the customer'],
 ['الماركة والموديل (اختياري)','Brand & model (optional)'],
-['أكيد بدك تلغي عرض الأسعار','Cancel this quotation for sure'],
+['أكيد بدك تحذف عرض الأسعار','Delete this quotation'],['حذف عرض الأسعار','Delete quotation'],['انحذف','Deleted'],
 ['الزبون ما عنده رقم واتساب','The customer has no WhatsApp number'],
 ['كلمة السر الجديدة لتطبيق','New password for the app'],
 ['عرض أسعار جديد لهالزبون','New quotation for this customer'],
@@ -10209,13 +10209,13 @@ function pp299Tr(ar){let s=' '+String(ar||'').trim()+' ';if(!s.trim())return '';
   /* sent invoice actions */
   function sentInvoice(id){
     const i=S.sent.find(x=>x.id===id);if(!i)return;const c=custOf(i.customer_id);const url='https://petrapowerstore.com/i/?'+i.code;
-    const d=pop(`<h3 dir="ltr" style="text-align:right">${$e(i.number)}</h3><div class="mu">${$e(c?c.name:'')} · $${m2(i.total)} · ${new Date(i.sent_at).toLocaleDateString('en-GB')}</div><div style="display:grid;gap:8px;margin-top:12px"><button class="btn" data-y="pdf">📄 فتح عرض الأسعار / PDF</button><button class="btn o" data-y="edit">✏️ تعديل عرض الأسعار (سعر / حسم / بنود)</button><button class="btn o" data-y="wa">💬 إعادة إرسال واتساب</button><button class="btn o" data-y="dup">📋 نسخ لعرض أسعار جديد</button>${own()?'<button class="btn o" data-y="void" style="color:#c62828;border-color:#e9b4b4">✖ إلغاء عرض الأسعار</button>':''}</div>`);
+    const d=pop(`<h3 dir="ltr" style="text-align:right">${$e(i.number)}</h3><div class="mu">${$e(c?c.name:'')} · $${m2(i.total)} · ${new Date(i.sent_at).toLocaleDateString('en-GB')}</div><div style="display:grid;gap:8px;margin-top:12px"><button class="btn" data-y="pdf">📄 فتح عرض الأسعار / PDF</button><button class="btn o" data-y="edit">✏️ تعديل عرض الأسعار (سعر / حسم / بنود)</button><button class="btn o" data-y="wa">💬 إعادة إرسال واتساب</button><button class="btn o" data-y="dup">📋 نسخ لعرض أسعار جديد</button>${own()?'<button class="btn o" data-y="void" style="color:#c62828;border-color:#e9b4b4">🗑️ حذف عرض الأسعار</button>':''}</div>`);
     d.addEventListener('click',async e=>{const t=e.target.closest('[data-y]');if(!t)return;
       if(t.dataset.y==='pdf'){window.open(url,'_blank');}
       if(t.dataset.y==='edit'){closePop();S.cur=JSON.parse(JSON.stringify(i));review();return;}
       if(t.dataset.y==='dup'){closePop();const k=JSON.parse(JSON.stringify(i));S.cur={kind:'quote',branch:k.branch,customer_id:null,items:k.items||[],adj:k.adj||{},notes:k.notes||[],fx:k.fx||{show:false},status:'draft'};review();note('انسخ ✓ — اختر الزبون');return;}
       if(t.dataset.y==='wa'&&c){waOpen(window.open('about:blank','_blank'),c.phone,`مرحباً \u2068${c.name}\u2069،\n${i.kind==='quote'?'عرض الأسعار':'فاتورتكم'} من \u2066Petra\u00A0Power\u00A0Energy\u2069\n${i.kind==='quote'?'رقم العرض':'رقم الفاتورة'}: \u2066${i.number}\u2069\nالقيمة: \u2066$${m2(i.total)}\u2069\nhttps://petrapowerstore.com/i/?${i.code}`);}
-      if(t.dataset.y==='void'){if(!confirm('أكيد بدك تلغي عرض الأسعار '+i.number+'؟'))return;try{await api('/rest/v1/pp_invoices?id=eq.'+i.id,{method:'PATCH',body:JSON.stringify({status:'void'})});closePop();await load();home();note('انلغت');}catch(err){note(err.message)}}});
+      if(t.dataset.y==='void'){if(!confirm('أكيد بدك تحذف عرض الأسعار '+i.number+'؟'))return;try{await api('/rest/v1/pp_invoices?id=eq.'+i.id,{method:'PATCH',body:JSON.stringify({status:'void'})});closePop();await load();home();note('انحذف ✓');}catch(err){note(err.message)}}});
   }
   /* customer page */
   function customerPage(id){
