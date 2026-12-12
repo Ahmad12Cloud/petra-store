@@ -294,3 +294,6 @@
 
 ## V302
 - Quotation autosave: local copy (localStorage pp301-wip) on every change + server draft autosave 2.5s after typing (drafts only, never re-saves a sent quote). Restore card «📝 عرض أسعار ما كمّلته» at top of quotes home. Back button flushes the save.
+
+## V303
+- Quotes home: tab «طلبات جديدة» renamed «📝 المسودات» (+ empty/help text).
