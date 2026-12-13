@@ -321,3 +321,6 @@
 
 ## V309
 - V108 copy buttons (📋 نسخ) no longer injected inside the quotes app (#pp280 / #pp280-pop) — they broke the solar rows and forms.
+
+## V310
+- Store «staff requests» toast no longer shows inside the quotes app (#pp280 / Petra Quotes). Rule: quotes stuff stays in quotes, store stuff stays in store.
