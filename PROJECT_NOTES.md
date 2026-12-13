@@ -388,3 +388,6 @@
 - Full English: ~245 phrases added to PP304_T; invite/device screens and undo toast translated; native confirm/prompt translated in EN; ← flips to → in EN; country labels English-only in EN.
 - Splash: z-index above the app (Preview button now works); setting inputs full width under the title.
 - Quotation footer: QR column flex-centred (QR + «تابع متجرنا»).
+
+## V322 (13 Dec 2026)
+- Quotation footer: QR now has equal space between the divider and the page edge (26px each side).
