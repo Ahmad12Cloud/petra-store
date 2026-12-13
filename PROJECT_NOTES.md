@@ -324,3 +324,7 @@
 
 ## V310
 - Store «staff requests» toast no longer shows inside the quotes app (#pp280 / Petra Quotes). Rule: quotes stuff stays in quotes, store stuff stays in store.
+
+## V311
+- Quote table: grid borders on every cell (Excel-like), all cells centred (h+v), long details wrap and the row grows.
+- Solar items (item.ic + spec): No. cell = «1  انفرتر» side by side (nowrap, centred), item cell = details only.
