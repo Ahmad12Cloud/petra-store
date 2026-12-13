@@ -101,6 +101,9 @@ body.stb{background:#fffdf8}body.stb .tools{display:none}
 .info .f.cl b{display:block!important;font-size:15px!important;line-height:20px;padding:0 8px!important;margin-top:2px!important;border-left-width:4px!important}
 .ft{align-items:center}.qrw{display:flex;flex-direction:column;align-items:center;gap:5px}.qrw img{width:96px!important}.qrw span{font-family:AR,sans-serif;font-weight:700;font-size:14px;color:#e8b53a}
 .pg table td{border:1px solid #cfc6ae;vertical-align:middle}.pg td.it{text-align:center;white-space:normal;overflow-wrap:anywhere}.pg table td.r,.pg table td.c,.pg table th{text-align:center!important}.pg table th{border:1px solid #13213f;border-left-color:#2c3d63;border-right-color:#2c3d63}.pg table{border:1.5px solid #13213f}
+.pg td.it[style] b{font-weight:var(--fw,800)}.pg td.it[style] span{color:inherit;opacity:.85}.pg td.it[style*='--fw:400'] b{font-weight:400}.pg td.it[style*='--fw:800'] span{font-weight:700}
+.pg table td.r{text-align:right!important;font-variant-numeric:tabular-nums}.pg table th:nth-last-child(-n+2){text-align:right!important}
+td.no .w{display:flex!important;width:100%}td.no .w>span:first-child{flex:none;width:22px;text-align:left}td.no .w .cat{flex:1;text-align:center}
 @media print{.tools{display:none}body{background:#fff}.pg{margin:0}}
 </style></head><body>
 <div class="tools"><button type="button" id="dl">⬇️ تحميل PDF</button><button type="button" id="pdf" style="background:#26375e;color:#fff">🖨️ طباعة</button></div>
@@ -119,12 +122,13 @@ function words(x){const c=Math.round(Number(x||0)*100),d=Math.floor(c/100),r=c%1
 const BR={LB:['Lebanon – Beirut','لبنان – بيروت','LBP','بالليرة اللبنانية'],SY:['Syria – Damascus','سوريا – دمشق','SYP','بالليرة السورية']};
 const LOGO='/brand/petra-logo-flat.png';
 const FOOT=`<div class="ft"><div><div class="k">LEBANON · BEIRUT</div><b>+961 76 685 783</b><b>+961 3 745 935</b><small>لبنان – بيروت</small></div><div><div class="k">SYRIA · DAMASCUS – AL-QAZZAZ</div><b>+963 957 320 372</b><small>سوريا – دمشق – القزاز</small><b style="font-size:16px">petrapowerstore.com</b><b style="font-size:13px">info@petrapowerstore.com</b></div><div class="qrw"><img src="/img/invoice-qr.png" alt="QR"><span>تابع متجرنا</span></div></div>`;
+const STC={k:'#16161a',r:'#c0392b',b:'#1e5fb4',g:'#1f7a3d',y:'#a8791a'};function stSty(it){const st=it&&it.st||{};let c='';if(st.c&&STC[st.c])c+='color:'+STC[st.c]+';';if(st.w==='n')c+='--fw:400;';if(st.w==='b')c+='--fw:800;';return c?' style="'+c+'"':'';}
 function refH(n){n=String(n||'—');const m=/^PPE-(.*)$/.exec(n);return m?'<span class="ppe">PPE</span><span class="ppn">-'+esc(m[1])+'</span>':esc(n);}
 function hero(k,t1,t2,cells){return `<div class="hero"><div class="hd"><div><div class="k">${k}</div><h1>${t1}</h1><div class="t2 ar" style="text-align:left">${t2}</div><div class="s">Solar · Storage · Control · Fuel Save</div></div><img src="${LOGO}" alt="Petra Power Energy"></div><div class="strip">${cells.map(c=>`<div><span class="l">${c[0]} / <span class="ar">${c[1]}</span></span><b${c[3]?' class="ar" style="text-align:left"':''}>${c[4]?c[2]:esc(c[2])}</b></div>`).join('')}</div></div>`;}
 function invoice(d){
   const b=BR[d.branch]||BR.LB,quote=true;
   const hasImg=false;
-  const rows=(d.items||[]).map((it,ix)=>{const t=Number(it.qty)*Number(it.price);const sm=!!it.ic&&String(it.spec||'').trim();return `<tr><td class="no${sm?' nc':''}">${sm?`<span class="w"><span>${ix+1}</span><small class="cat" dir="rtl">${esc(it.name)}</small></span>`:ix+1}</td>${hasImg?`<td class="img">${it.img?`<img src="${esc(it.img)}" alt="">`:''}</td>`:''}<td class="it">${sm?`<b dir="auto">${esc(it.spec)}</b>`:`<b dir="auto">${esc(it.name)}</b>${(it.spec||it.code)?`<span>${esc(it.spec||it.code)}</span>`:''}`}</td><td class="c">${esc(it.qty)}</td><td class="r">${m2(it.price)}</td><td class="r"><b>${m2(t)}</b></td></tr>`;}).join('');
+  const rows=(d.items||[]).map((it,ix)=>{const t=Number(it.qty)*Number(it.price);const sm=!!it.ic&&String(it.spec||'').trim();return `<tr><td class="no${sm?' nc':''}">${sm?`<span class="w"><span>${ix+1}</span><small class="cat" dir="rtl">${esc(it.name)}</small></span>`:ix+1}</td>${hasImg?`<td class="img">${it.img?`<img src="${esc(it.img)}" alt="">`:''}</td>`:''}<td class="it"${stSty(it)}>${sm?`<b dir="auto">${esc(it.spec)}</b>`:`<b dir="auto">${esc(it.name)}</b>${(it.spec||it.code)?`<span>${esc(it.spec||it.code)}</span>`:''}`}</td><td class="c">${esc(it.qty)}</td><td class="r">${m2(it.price)}</td><td class="r"><b>${m2(t)}</b></td></tr>`;}).join('');
   const sub=Math.round((d.items||[]).reduce((a,it)=>a+Number(it.qty)*Number(it.price),0)*100)/100,aj=d.adj||{},dv=Number(aj.dv)||0,vp=Number(aj.vat)||0;
   let disc=0;if(dv>0)disc=aj.dt==='amt'?Math.min(Math.round(dv*100)/100,sub):Math.round(sub*Math.min(dv,100))/100;
   const vatA=vp>0?Math.round(Math.round((sub-disc)*vp)/100*100)/100:0,hasAdj=disc>0||vatA>0;
@@ -230,7 +234,7 @@ function edInit(){
 body.ed [contenteditable]{outline:1px dashed #d8cfb6;outline-offset:-3px;cursor:text;min-height:1em}body.ed [contenteditable]:focus{outline:3px solid #e8b53a;background:#fff8e3}
 body.ed [contenteditable]:empty:before{content:attr(data-ph);color:#c2bba9;font-weight:400}
 body.ed td.it span[contenteditable]{display:block;direction:ltr}body.ed td.no .ex{display:block;margin:6px auto 0;width:24px;height:24px;border-radius:50%;border:1.5px solid #e5b1aa;background:#fff;color:#c0392b;font:900 13px Arial;cursor:pointer;padding:0}
-body.ed .sgw{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:5px}body.ed .sgx{border:1.5px solid #e5b1aa;background:#fff;color:#c0392b;border-radius:6px;font:700 13px Arial;padding:1px 7px;cursor:pointer}body.ed .sg{display:block;margin:0;border:0;background:#e6f2e8;color:#2d6a3e;border-radius:6px;padding:2px 12px;font:600 13px Arial;direction:ltr;cursor:pointer}
+body.ed #stb{position:sticky;top:58px;z-index:19;display:flex;gap:7px;align-items:center;justify-content:center;background:#fff;border-bottom:1px solid #ddd;padding:6px}body.ed #stb .stl{font:700 13px Arial,AR,sans-serif;color:#555}body.ed #stb button{min-width:34px;height:34px;border-radius:8px;border:1.5px solid #13213f;background:#fff;color:#13213f;font:16px Arial;cursor:pointer}body.ed #stb button.dot{min-width:28px;width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #999}body.ed #stb button.on{outline:3px solid #e8b53a;outline-offset:1px}body.ed .sgw{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:5px}body.ed .sgx{border:1.5px solid #e5b1aa;background:#fff;color:#c0392b;border-radius:6px;font:700 13px Arial;padding:1px 7px;cursor:pointer}body.ed .sg{display:block;margin:0;border:0;background:#e6f2e8;color:#2d6a3e;border-radius:6px;padding:2px 12px;font:600 13px Arial;direction:ltr;cursor:pointer}
 body.ed tr.ad td{text-align:center;padding:14px;border:2px dashed #a8791a;background:#fffdf8}body.ed tr.ad button{border:0;background:none;color:#a8791a;font:800 17px Arial,AR,sans-serif;margin:0 16px;cursor:pointer}
 body.ed .qnote{position:relative}body.ed .qnote .nd{display:flex;gap:6px;margin-bottom:6px}body.ed .qnote .nd button{width:22px;height:22px;border-radius:5px;border:1.5px solid #c9c2b0;cursor:pointer;padding:0}body.ed .qnote .nd button.on{outline:3px solid #13213f}
 body.ed .qnote .nx{position:absolute;top:-11px;left:-11px;width:24px;height:24px;border-radius:50%;border:0;background:#c0392b;color:#fff;font:900 13px Arial;cursor:pointer}body.ed .qnote [contenteditable]{display:block;min-height:40px}
@@ -278,6 +282,15 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
     if(f==='qty'||f==='price'){const r=el.closest('tr');r.cells[4].innerHTML=`<b>${m2(Number(it.qty)*Number(it.price))}</b>`;retot();}
     if(f==='name'||f==='spec'){const c=el.closest('td');c.querySelector('.sgw')?.remove();const tr=!it.spec&&!it.notr&&trOf(it.name);if(tr)c.insertAdjacentHTML('beforeend',chipH(k,tr,'↵'));else chipFor(k);}
     chg();});
+  /* V312: per-line weight & colour */
+  let CK=null;
+  function stBar(){let b=document.getElementById('stb');if(CK==null||!D.items[CK]||PV){b&&b.remove();return;}
+    const st=D.items[CK].st||{};if(!b){b=document.createElement('div');b.id='stb';tools.after(b);}
+    b.innerHTML=`<span class="stl">${E('السطر','Line')} ${CK+1}:</span><button data-a="st" data-v="w:b" class="${st.w==='b'?'on':''}" style="font-weight:900">B</button><button data-a="st" data-v="w:n" class="${st.w==='n'?'on':''}" style="font-weight:400">B</button>`+Object.entries(STC).map(([k,c])=>`<button data-a="st" data-v="c:${k}" class="dot ${(st.c||'')===k?'on':''}" style="background:${c}" title="${k}"></button>`).join('');}
+  app.addEventListener('focusin',e=>{const el=e.target.closest('[data-k][contenteditable]');if(!el)return;CK=+el.dataset.k;stBar();});
+  document.addEventListener('mousedown',e=>{if(e.target.closest('#stb'))e.preventDefault();});
+  document.addEventListener('click',e=>{const b=e.target.closest('#stb [data-a="st"]');if(!b||CK==null)return;e.stopPropagation();const [k,v]=b.dataset.v.split(':');const it=D.items[CK];it.st=Object.assign({},it.st||{});if(it.st[k]===v)delete it.st[k];else it.st[k]=v;
+    const r=[...app.querySelectorAll('table tr')][CK+1];const td=r&&r.querySelector('td.it');if(td){const m=/style="([^"]*)"/.exec(stSty(it));td.setAttribute('style',m?m[1]:'');if(!m)td.removeAttribute('style');}stBar();chg();},true);
   app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const el=e.target.closest('[contenteditable]');if(!el||el.dataset.n!=null)return;e.preventDefault();
     const order=['name','spec','qty','price'],k=+el.dataset.k,i=order.indexOf(el.dataset.f);
     if(i<3){app.querySelector(`[data-k="${k}"][data-f="${order[i+1]}"]`)?.focus();return;}
