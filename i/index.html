@@ -5,7 +5,7 @@
 <title>Petra Power Energy — Quotation</title>
 <link rel="icon" href="/icon-192.png">
 <meta property="og:title" content="Quotation — Petra Power Energy">
-<meta property="og:description" content="عرض أسعار / Quotation · petrapowerstore.com">
+<meta property="og:description" content="">
 <meta property="og:image" content="https://petrapowerstore.com/img/quotation-og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -95,9 +95,14 @@ th:first-child{text-align:center!important}
 .stp .ln b{font:800 19px Arial,sans-serif;direction:ltr}
 .stp a.wa{display:flex;align-items:center;justify-content:center;gap:12px;background:#f0f0f3;border:1px solid #dcdce2;border-radius:14px;padding:14px;margin-top:10px;color:#111;text-decoration:none;font-weight:800;font-size:17px}
 body.stb{background:#fffdf8}body.stb .tools{display:none}
+@font-face{font-family:PPEf;src:url(/brand/fonts/Orbitron.ttf) format("truetype");font-weight:400 900}
+.ppe{display:inline-flex;align-items:center;gap:4px;font-family:PPEf,Arial,sans-serif;font-weight:900;letter-spacing:1.5px;color:#13213f}.ppe img{height:1.15em;width:auto}.ppn{font-family:PPEf,Arial,sans-serif;font-weight:700;letter-spacing:.5px}
+.info2{grid-template-columns:1fr 1fr;column-gap:80px;row-gap:0;align-items:stretch}.info2 .f{margin-bottom:4px}.info2 .ttl{margin-bottom:2px}
+.info .f.cl b{display:block!important;font-size:15px!important;line-height:20px;padding:0 8px!important;margin-top:2px!important;border-left-width:4px!important}
+.ft{align-items:center}.qrw{display:flex;flex-direction:column;align-items:center;gap:5px}.qrw img{width:96px!important}.qrw span{font-family:AR,sans-serif;font-weight:700;font-size:14px;color:#e8b53a}
 @media print{.tools{display:none}body{background:#fff}.pg{margin:0}}
 </style></head><body>
-<div class="tools"><button type="button" id="pdf">⬇️ PDF / طباعة</button></div>
+<div class="tools"><button type="button" id="dl">⬇️ تحميل PDF</button><button type="button" id="pdf" style="background:#26375e;color:#fff">🖨️ طباعة</button></div>
 <div id="app"><div class="msg">…</div></div>
 <script>
 (function(){
@@ -112,8 +117,9 @@ function w(n){if(n<20)return ONES[n];if(n<100)return TENS[Math.floor(n/10)]+(n%1
 function words(x){const c=Math.round(Number(x||0)*100),d=Math.floor(c/100),r=c%100;return w(d)+' US Dollars'+(r?' and '+w(r)+' Cents':'')+' Only';}
 const BR={LB:['Lebanon – Beirut','لبنان – بيروت','LBP','بالليرة اللبنانية'],SY:['Syria – Damascus','سوريا – دمشق','SYP','بالليرة السورية']};
 const LOGO='/brand/petra-logo-flat.png';
-const FOOT=`<div class="ft"><div><div class="k">LEBANON · BEIRUT</div><b>+961 76 685 783</b><b>+961 3 745 935</b><small>لبنان – بيروت</small></div><div><div class="k">SYRIA · DAMASCUS – AL-QAZZAZ</div><b>+963 957 320 372</b><small>سوريا – دمشق – القزاز</small><b style="font-size:16px">petrapowerstore.com</b><b style="font-size:13px">info@petrapowerstore.com</b></div><img src="/img/invoice-qr.png" alt="QR"></div>`;
-function hero(k,t1,t2,cells){return `<div class="hero"><div class="hd"><div><div class="k">${k}</div><h1>${t1}</h1><div class="t2 ar" style="text-align:left">${t2}</div><div class="s">Solar · Storage · Control · Fuel Save</div></div><img src="${LOGO}" alt="Petra Power Energy"></div><div class="strip">${cells.map(c=>`<div><span class="l">${c[0]} / <span class="ar">${c[1]}</span></span><b${c[3]?' class="ar" style="text-align:left"':''}>${esc(c[2])}</b></div>`).join('')}</div></div>`;}
+const FOOT=`<div class="ft"><div><div class="k">LEBANON · BEIRUT</div><b>+961 76 685 783</b><b>+961 3 745 935</b><small>لبنان – بيروت</small></div><div><div class="k">SYRIA · DAMASCUS – AL-QAZZAZ</div><b>+963 957 320 372</b><small>سوريا – دمشق – القزاز</small><b style="font-size:16px">petrapowerstore.com</b><b style="font-size:13px">info@petrapowerstore.com</b></div><div class="qrw"><img src="/img/invoice-qr.png" alt="QR"><span>تابع متجرنا</span></div></div>`;
+function refH(n){n=String(n||'—');const m=/^PPE-(.*)$/.exec(n);return m?'<span class="ppe">PPE</span><span class="ppn">-'+esc(m[1])+'</span>':esc(n);}
+function hero(k,t1,t2,cells){return `<div class="hero"><div class="hd"><div><div class="k">${k}</div><h1>${t1}</h1><div class="t2 ar" style="text-align:left">${t2}</div><div class="s">Solar · Storage · Control · Fuel Save</div></div><img src="${LOGO}" alt="Petra Power Energy"></div><div class="strip">${cells.map(c=>`<div><span class="l">${c[0]} / <span class="ar">${c[1]}</span></span><b${c[3]?' class="ar" style="text-align:left"':''}>${c[4]?c[2]:esc(c[2])}</b></div>`).join('')}</div></div>`;}
 function invoice(d){
   const b=BR[d.branch]||BR.LB,quote=true;
   const hasImg=false;
@@ -126,9 +132,8 @@ function invoice(d){
   const sg={a:(sk==='ahmad'||sk==='both')?SIGA:'',i:(sk==='ibrahim'||sk==='both')?SIGI:'',by:esc(d.prepared_by||(sk==='ibrahim'?'Eng. Ibrahim Al-Ali':'Eng. Ahmad Diaa'))};
   const fx=d.fx||{};let fxh='';
   if(fx.show){const rate=Number(fx.rate||0);fxh=`<div class="fx"><b>Equivalent in ${b[2]}</b> / <span class="ar">ما يعادل ${b[3]}</span><br>Rate: 1 USD = ${rate?m0(rate):'______'} ${b[2]} &nbsp;·&nbsp; Total = ${rate?m0(rate*Number(d.total)):'______________'} ${b[2]}</div>`;}
-  return `<div class="pg">${hero(d.order_no?'STORE ORDER':'PETRA POWER ENERGY',quote?'QUOTATION':'INVOICE',quote?'عرض أسعار':'فاتورة',[[quote?'Quotation for':'Bill to',quote?'عرض أسعار لـ':'فاتورة لـ',d.customer||'—',1],['Ref.',quote?'رقم العرض':'رقم الفاتورة',d.number||'—'],['Date','التاريخ',d.date||''],['Branch','الفرع',b[0]]])}
-<div class="info"><div><div class="ttl">CLIENT | <span class="ar">معلومات الزبون</span></div><div class="f cl"><span class="l">Company / الشركة</span><b class="ar" style="text-align:left">${esc(d.customer||'—')}</b></div><div class="f"><span class="l">Mobile / الموبايل</span><b>${esc(d.phone||'—')}</b></div></div>
-<div><div class="ttl">ORDER | <span class="ar">معلومات الطلب</span></div><div class="f"><span class="l">Order No. / رقم الطلب</span><b>${d.order_no?esc(d.order_no)+' · petrapowerstore.com':'petrapowerstore.com'}</b></div><div class="f"><span class="l">${d.prepared_role==='rep'?'Sales Representative / مندوب المبيعات':'Sales Engineer / مهندس المبيعات'}</span><b>${sg.by}</b></div></div></div>
+  return `<div class="pg">${hero(d.order_no?'STORE ORDER':'PETRA POWER ENERGY',quote?'QUOTATION':'INVOICE',quote?'عرض أسعار':'فاتورة',[[quote?'Quotation for':'Bill to',quote?'عرض أسعار لـ':'فاتورة لـ',d.customer||'—',1],['Ref.',quote?'رقم العرض':'رقم الفاتورة',refH(d.number),0,1],['Date','التاريخ',d.date||''],['Branch','الفرع',b[0]]])}
+<div class="info info2"><div class="ttl">CLIENT | <span class="ar">معلومات الزبون</span></div><div class="ttl">ORDER | <span class="ar">معلومات الطلب</span></div><div class="f cl"><span class="l">Company / الشركة</span><b class="ar" style="text-align:left">${esc(d.customer||'—')}</b></div><div class="f"><span class="l">Order No. / رقم الطلب</span><b>${d.order_no?esc(d.order_no)+' · petrapowerstore.com':'petrapowerstore.com'}</b></div><div class="f"><span class="l">Mobile / الموبايل</span><b>${esc(d.phone||'—')}</b></div><div class="f"><span class="l">${d.prepared_role==='rep'?'Sales Representative / مندوب المبيعات':'Sales Engineer / مهندس المبيعات'}</span><b>${sg.by}</b></div></div>
 <table><tr><th style="width:46px"><small>رقم</small>No.</th>${hasImg?'<th style="width:96px"><small>الصورة</small>Image</th>':''}<th><small>البند والمواصفات</small>Item &amp; Specification</th><th class="c" style="width:70px"><small>الكمية</small>Qty</th><th class="r" style="width:130px"><small>سعر الوحدة</small>Unit Price</th><th class="r" style="width:140px"><small>المجموع</small>Total</th></tr>${rows}</table>${(d.notes||[]).filter(n=>n&&String(n.t||'').trim()).map(n=>`<div class="qnote" style="background:${({w:'#fffdf8',y:'#fff4c2',g:'#e3f4e1',b:'#e1eefb',r:'#fde4e1',k:'#eeeeee'})[n.c]||'#fffdf8'};min-height:${Math.max(30,Math.round((Number(n.h)||80)*0.6))}px"><b>Note / <span class="ar">ملاحظة</span>:</b> ${esc(n.t).replace(/\n/g,'<br>')}</div>`).join('')}
 <div class="bot"><div><div class="valid">⏱ This quotation is valid for 72 hours only.<br><span class="ar">عرض الأسعار صالح لمدة 72 ساعة فقط.</span></div><div class="seal-w"><svg class="seal" viewBox="0 0 120 120" width="66" height="66" aria-label="Petra Power Energy"><circle cx="60" cy="60" r="57" fill="none" stroke="#13213f" stroke-width="5.2"/><image href="/brand/petra-logo-flat.png" x="20" y="22.4" width="80" height="76.2"/></svg></div></div>
 <div class="tot"><div class="row sub"><span>Subtotal / <span class="ar">المجموع</span></span><b>${m2(hasAdj?sub:d.total)}</b></div>${adjh}<div class="gt"><span>GRAND TOTAL / <span class="ar">الإجمالي الكلي</span></span><b>$${m2(d.total)}</b></div><div class="words">${words(d.total)}</div>${fxh}</div></div>
@@ -224,7 +229,7 @@ function edInit(){
 body.ed [contenteditable]{outline:1px dashed #d8cfb6;outline-offset:-3px;cursor:text;min-height:1em}body.ed [contenteditable]:focus{outline:3px solid #e8b53a;background:#fff8e3}
 body.ed [contenteditable]:empty:before{content:attr(data-ph);color:#c2bba9;font-weight:400}
 body.ed td.it span[contenteditable]{display:block;direction:ltr}body.ed td.no .ex{display:block;margin:6px auto 0;width:24px;height:24px;border-radius:50%;border:1.5px solid #e5b1aa;background:#fff;color:#c0392b;font:900 13px Arial;cursor:pointer;padding:0}
-body.ed .sg{display:block;margin:5px auto 0;border:0;background:#e6f2e8;color:#2d6a3e;border-radius:6px;padding:2px 12px;font:600 13px Arial;direction:ltr;cursor:pointer}
+body.ed .sgw{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:5px}body.ed .sgx{border:1.5px solid #e5b1aa;background:#fff;color:#c0392b;border-radius:6px;font:700 13px Arial;padding:1px 7px;cursor:pointer}body.ed .sg{display:block;margin:0;border:0;background:#e6f2e8;color:#2d6a3e;border-radius:6px;padding:2px 12px;font:600 13px Arial;direction:ltr;cursor:pointer}
 body.ed tr.ad td{text-align:center;padding:14px;border:2px dashed #a8791a;background:#fffdf8}body.ed tr.ad button{border:0;background:none;color:#a8791a;font:800 17px Arial,AR,sans-serif;margin:0 16px;cursor:pointer}
 body.ed .qnote{position:relative}body.ed .qnote .nd{display:flex;gap:6px;margin-bottom:6px}body.ed .qnote .nd button{width:22px;height:22px;border-radius:5px;border:1.5px solid #c9c2b0;cursor:pointer;padding:0}body.ed .qnote .nd button.on{outline:3px solid #13213f}
 body.ed .qnote .nx{position:absolute;top:-11px;left:-11px;width:24px;height:24px;border-radius:50%;border:0;background:#c0392b;color:#fff;font:900 13px Arial;cursor:pointer}body.ed .qnote [contenteditable]{display:block;min-height:40px}
@@ -235,23 +240,26 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
   function totals(){const it=D.items||[];const sub=Math.round(it.reduce((a,x)=>a+Number(x.qty||0)*Number(x.price||0),0)*100)/100,aj=D.adj||{},dv=Number(aj.dv)||0,vp=Number(aj.vat)||0;let disc=0;if(dv>0)disc=aj.dt==='amt'?Math.min(Math.round(dv*100)/100,sub):Math.round(sub*Math.min(dv,100))/100;const after=Math.round((sub-disc)*100)/100;const vat=vp>0?Math.round(Math.round(after*vp)/100*100)/100:0;D.total=Math.round((after+vat)*100)/100;}
   function view(){const v=Object.assign({},D,{notes:[]});if(!D.hasCust)v.customer=E('👤 اختر الزبون','👤 Choose customer');return v;}
   function fit(){const z=Math.min(1,innerWidth/1100);app.style.zoom=z;}
-  function trOf(t){if(!/[؀-ۿ]/.test(t||''))return '';const r=pp299Tr(t);return r&&!/\[/.test(r)?r:'';}
+  const arD=x=>String(x||'').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-1776);
+  const chipH=(k,t,p)=>`<span class="sgw"><button class="sg" data-a="tr" data-k="${k}">${p} ${esc(t)}</button><button class="sgx" data-a="notr" data-k="${k}" title="بلا ترجمة">✕</button></span>`;
+  function trOf(t){if(!/[؀-ۿ]/.test(t||''))return '';const r=pp299Tr(arD(t));return r&&!/\[/.test(r)?r:'';}
   /* V305: online translation when the built-in dictionary doesn't know the words */
   const NT={},NTW={};
   async function netTr(t){t=String(t||'').trim();if(!t)return '';if(NT[t]!=null)return NT[t];let r='';
-    try{const j=await (await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q='+encodeURIComponent(t))).json();r=(j&&j[0]||[]).map(x=>x[0]).join('').trim();}catch(_){}
-    if(!r){try{const j=await (await fetch('https://api.mymemory.translated.net/get?langpair=ar|en&q='+encodeURIComponent(t))).json();r=String(j&&j.responseData&&j.responseData.translatedText||'').trim();if(/MYMEMORY|QUERY LENGTH/i.test(r))r='';}catch(_){}}
-    r=r.replace(/\b(\d+(?:\.\d+)?)\s*(?:kilo ?watts?|kilos?|kw)\b/gi,'$1kW').replace(/\b(\d+(?:\.\d+)?)\s*(?:amps?|amperes?)\b/gi,'$1A').replace(/\b(\d+(?:\.\d+)?)\s*watts?\b/gi,'$1W').replace(/\b(\d+(?:\.\d+)?)\s*volts?\b/gi,'$1V').replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+    try{const j=await (await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q='+encodeURIComponent(arD(t)))).json();r=(j&&j[0]||[]).map(x=>x[0]).join('').trim();}catch(_){}
+    if(!r){try{const j=await (await fetch('https://api.mymemory.translated.net/get?langpair=ar|en&q='+encodeURIComponent(arD(t)))).json();r=String(j&&j.responseData&&j.responseData.translatedText||'').trim();if(/MYMEMORY|QUERY LENGTH/i.test(r))r='';}catch(_){}}
+    r=r.replace(/\b(\d+(?:\.\d+)?)\s*(?:kilo ?watts?|kilos?|kw|kg|kgs)\b/gi,'$1kW').replace(/\b(\d+(?:\.\d+)?)\s*(?:amps?|amperes?)\b/gi,'$1A').replace(/\b(\d+(?:\.\d+)?)\s*watts?\b/gi,'$1W').replace(/\b(\d+(?:\.\d+)?)\s*volts?\b/gi,'$1V').replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
     NT[t]=r;return r;}
-  function chipFor(k){const it=D.items[k];if(!it||it.spec||!/[؀-ۿ]/.test(it.name||''))return;if(trOf(it.name))return;const name=it.name;clearTimeout(NTW[k]);NTW[k]=setTimeout(async()=>{const r=await netTr(name);const cur=D.items[k];if(!r||!cur||cur.name!==name||cur.spec)return;const c=app.querySelector(`[data-k="${k}"][data-f="name"]`)?.closest('td');if(!c)return;c.querySelector('.sg')?.remove();c.insertAdjacentHTML('beforeend',`<button class="sg" data-a="tr" data-k="${k}">🌐 ${esc(r)}</button>`);},700);}
+  function chipFor(k){const it=D.items[k];if(!it||it.spec||it.notr||!/[؀-ۿ]/.test(it.name||''))return;if(trOf(it.name))return;const name=it.name;clearTimeout(NTW[k]);NTW[k]=setTimeout(async()=>{const r=await netTr(name);const cur=D.items[k];if(!r||!cur||cur.name!==name||cur.spec)return;const c=app.querySelector(`[data-k="${k}"][data-f="name"]`)?.closest('td');if(!c)return;c.querySelector('.sgw')?.remove();c.insertAdjacentHTML('beforeend',chipH(k,r,'🌐'));},700);}
   const VIEW=q.get('view')==='1';
-  function render(focus){if(VIEW){totals();app.innerHTML=invoice(Object.assign({},D,{customer:D.hasCust?D.customer:'—'}));tools.style.display='none';fit();return;}totals();app.innerHTML=invoice(view());
-    const sent=D.status==='sent';tools.innerHTML=`<button type="button" data-a="send">${sent?E('✅ حفظ وإعادة إرسال','✅ Save & resend'):E('📤 إرسال','📤 Send')}</button>${sent?'':'<button type="button" class="o" data-a="save">'+E('💾 حفظ','💾 Save')+'</button>'}<button type="button" class="o" data-a="more">⚙️</button>`;
+  let PV=false;
+  function render(focus){if(PV){totals();app.innerHTML=invoice(Object.assign({},D,{customer:D.hasCust?D.customer:'—'}));tools.innerHTML=`<button type="button" data-a="pvx">${E('✎ رجوع للتعديل','✎ Back to editing')}</button>`;fit();scrollTo(0,0);return;}if(VIEW){totals();app.innerHTML=invoice(Object.assign({},D,{customer:D.hasCust?D.customer:'—'}));tools.style.display='none';fit();return;}totals();app.innerHTML=invoice(view());
+    const sent=D.status==='sent';tools.innerHTML=`<button type="button" data-a="send">${sent?E('✅ حفظ وإعادة إرسال','✅ Save & resend'):E('📤 إرسال','📤 Send')}</button>${sent?'':'<button type="button" class="o" data-a="save">'+E('💾 حفظ','💾 Save')+'</button>'}<button type="button" class="o" data-a="pv">${E('👁️ معاينة','👁️ Preview')}</button><button type="button" class="o" data-a="more">⚙️</button>`;
     const rows=[...app.querySelectorAll('table tr')].slice(1);
     rows.forEach((r,k)=>{const it=D.items[k];if(!it)return;const td=r.cells;
       td[0].insertAdjacentHTML('beforeend',`<button class="ex" data-a="rm" data-k="${k}" title="${E('حذف','Delete')}">✕</button>`);
       const c=r.querySelector('td.it');c.innerHTML=`<b dir="auto" contenteditable="true" data-k="${k}" data-f="name" data-ph="${E('اكتب البند…','Type the item…')}">${esc(it.name||'')}</b><span contenteditable="true" data-k="${k}" data-f="spec" data-ph="${E('English / الموديل (اختياري)','English / model (optional)')}">${esc(it.spec||'')}</span>`;
-      const tr=!it.spec&&trOf(it.name);if(tr)c.insertAdjacentHTML('beforeend',`<button class="sg" data-a="tr" data-k="${k}">↵ ${esc(tr)}</button>`);
+      const tr=!it.spec&&!it.notr&&trOf(it.name);if(tr)c.insertAdjacentHTML('beforeend',chipH(k,tr,'↵'));
       if(!tr)chipFor(k);
       td[2].setAttribute('contenteditable','true');td[2].dataset.k=k;td[2].dataset.f='qty';td[2].inputMode='numeric';td[2].textContent=it.qty;
       td[3].setAttribute('contenteditable','true');td[3].dataset.k=k;td[3].dataset.f='price';td[3].inputMode='decimal';td[3].textContent=Number(it.price)?it.price:'';td[3].dataset.ph='0';});
@@ -267,7 +275,7 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
     const k=+el.dataset.k,f=el.dataset.f,it=D.items[k];if(!it)return;const tx=el.innerText.replace(/\n/g,' ').trim();
     if(f==='qty')it.qty=Math.max(0,Math.round(num(tx)));else if(f==='price')it.price=Math.round(num(tx)*100)/100;else{it[f]=tx;if(it.custom&&f==='spec'){it.name_en=tx;it.brand='';}}
     if(f==='qty'||f==='price'){const r=el.closest('tr');r.cells[4].innerHTML=`<b>${m2(Number(it.qty)*Number(it.price))}</b>`;retot();}
-    if(f==='name'||f==='spec'){const c=el.closest('td');c.querySelector('.sg')?.remove();const tr=!it.spec&&trOf(it.name);if(tr)c.insertAdjacentHTML('beforeend',`<button class="sg" data-a="tr" data-k="${k}">↵ ${esc(tr)}</button>`);else chipFor(k);}
+    if(f==='name'||f==='spec'){const c=el.closest('td');c.querySelector('.sgw')?.remove();const tr=!it.spec&&!it.notr&&trOf(it.name);if(tr)c.insertAdjacentHTML('beforeend',chipH(k,tr,'↵'));else chipFor(k);}
     chg();});
   app.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const el=e.target.closest('[contenteditable]');if(!el||el.dataset.n!=null)return;e.preventDefault();
     const order=['name','spec','qty','price'],k=+el.dataset.k,i=order.indexOf(el.dataset.f);
@@ -278,6 +286,9 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
   document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=+b.dataset.k;
     if(a==='rm'){D.items.splice(k,1);render();chg();}
     else if(a==='add')addRow();
+    else if(a==='pv'){clearTimeout(tm);post({t:'chg',items:D.items,notes:D.notes});PV=true;render();}
+    else if(a==='pvx'){PV=false;render();}
+    else if(a==='notr'){D.items[k].notr=true;b.closest('.sgw')?.remove();chg();}
     else if(a==='tr'){const it=D.items[k];it.spec=trOf(it.name)||NT[String(it.name||'').trim()]||'';if(it.custom)it.name_en=it.spec;render(`[data-k="${k}"][data-f="qty"]`);chg();}
     else if(a==='note'){(D.notes=D.notes||[]).push({t:'',c:'y',h:80});render(`[data-n="${D.notes.length-1}"]`);chg();}
     else if(a==='rmnote'){D.notes.splice(k,1);render();chg();}
@@ -290,6 +301,11 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
 }
 
 document.getElementById('pdf').onclick=()=>window.print();
+document.getElementById('dl').onclick=async function(){const b=this,t=b.textContent;b.disabled=true;b.textContent='⏳ …';
+  try{if(!window.html2pdf)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='/vendor/html2pdf.bundle.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});
+    const m=/(PPE-\S+|[A-Z]{2}-[\d-]+)/.exec(document.title)||[];const pg=document.querySelector('.pg');
+    await html2pdf().set({filename:'Quotation-'+(m[1]||'Petra-Power')+'.pdf',margin:0,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,windowWidth:1100},jsPDF:{unit:'px',format:[pg.offsetWidth,pg.offsetHeight],hotfixes:['px_scaling']}}).from(pg).save();}
+  catch(_){window.print();}finally{b.disabled=false;b.textContent=t;}};
 if(q.get('edit'))edInit();else go();
 })();
 </script></body></html>

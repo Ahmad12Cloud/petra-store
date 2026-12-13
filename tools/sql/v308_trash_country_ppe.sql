@@ -1,0 +1,1 @@
+-- V308: trash bin (status trash + trashed_at, pp_kv trash_days, pp_trash_purge()), customers country + deleted_at, numbering PPE-#### (shared counter PPE, started at 9 -> next PPE-0010), pp_public_invoice serves sent+trash.
