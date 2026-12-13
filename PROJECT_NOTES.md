@@ -318,3 +318,6 @@
 - Editor: 👁️ معاينة (read-only standard view), save toast visible above overlay, translation chip with ✕ (item.notr), Arabic digits + kg->kW fix.
 - Customers: country (datalist + auto from phone code; Syria = green flag svg), phone optional, owner 🗑️ delete (soft, deleted_at; quotes -> trash, drafts deleted).
 - 🗑️ Trash tab (owner): 30/60 days (pp_kv), restore, delete forever; purge on owner load via pp_trash_purge().
+
+## V309
+- V108 copy buttons (📋 نسخ) no longer injected inside the quotes app (#pp280 / #pp280-pop) — they broke the solar rows and forms.
