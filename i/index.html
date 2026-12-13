@@ -244,7 +244,8 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
     r=r.replace(/\b(\d+(?:\.\d+)?)\s*(?:kilo ?watts?|kilos?|kw)\b/gi,'$1kW').replace(/\b(\d+(?:\.\d+)?)\s*(?:amps?|amperes?)\b/gi,'$1A').replace(/\b(\d+(?:\.\d+)?)\s*watts?\b/gi,'$1W').replace(/\b(\d+(?:\.\d+)?)\s*volts?\b/gi,'$1V').replace(/(^|\s)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
     NT[t]=r;return r;}
   function chipFor(k){const it=D.items[k];if(!it||it.spec||!/[؀-ۿ]/.test(it.name||''))return;if(trOf(it.name))return;const name=it.name;clearTimeout(NTW[k]);NTW[k]=setTimeout(async()=>{const r=await netTr(name);const cur=D.items[k];if(!r||!cur||cur.name!==name||cur.spec)return;const c=app.querySelector(`[data-k="${k}"][data-f="name"]`)?.closest('td');if(!c)return;c.querySelector('.sg')?.remove();c.insertAdjacentHTML('beforeend',`<button class="sg" data-a="tr" data-k="${k}">🌐 ${esc(r)}</button>`);},700);}
-  function render(focus){totals();app.innerHTML=invoice(view());
+  const VIEW=q.get('view')==='1';
+  function render(focus){if(VIEW){totals();app.innerHTML=invoice(Object.assign({},D,{customer:D.hasCust?D.customer:'—'}));tools.style.display='none';fit();return;}totals();app.innerHTML=invoice(view());
     const sent=D.status==='sent';tools.innerHTML=`<button type="button" data-a="send">${sent?E('✅ حفظ وإعادة إرسال','✅ Save & resend'):E('📤 إرسال','📤 Send')}</button>${sent?'':'<button type="button" class="o" data-a="save">'+E('💾 حفظ','💾 Save')+'</button>'}<button type="button" class="o" data-a="more">⚙️</button>`;
     const rows=[...app.querySelectorAll('table tr')].slice(1);
     rows.forEach((r,k)=>{const it=D.items[k];if(!it)return;const td=r.cells;
