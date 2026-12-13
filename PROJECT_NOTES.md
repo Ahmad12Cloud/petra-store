@@ -328,3 +328,8 @@
 ## V311
 - Quote table: grid borders on every cell (Excel-like), all cells centred (h+v), long details wrap and the row grows.
 - Solar items (item.ic + spec): No. cell = «1  انفرتر» side by side (nowrap, centred), item cell = details only.
+
+## V312
+- Quote table: Unit Price & Total right-aligned (like big companies), rest centred.
+- Solar No. cell: numbers fixed in one column (22px), category centred beside.
+- Per-line weight/colour: item.st {w:'b'|'n', c:'k'|'r'|'b'|'g'|'y'}; bar in /i/ editor (#stb, sticky under toolbar on focus) and in solar editor footer (#smst). Rendered via stSty() on td.it.
