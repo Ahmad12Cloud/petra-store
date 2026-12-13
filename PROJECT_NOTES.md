@@ -356,3 +356,11 @@
 - pp_invites: attempts, claim_ua, seen_at. Owner gets «✅ X فعّل حسابه · أكّد رقمه · من iPhone · Safari · time» in Team tab + bell until «✓ تمام». Team card shows activation device/time.
 - Password eye (V190) works on all fields incl. invite. E2E tested with a temp staff on the real backend (deleted after).
 - V316: invite WhatsApp text no longer contains the phone number («📱 اسم الدخول: رقم تلفونك») so a forwarded invite can't pass the phone check.
+
+## V317 (13 Dec 2026) — quote roles + hand-over to employee
+- Roles in app_staff.perms.role: rep (own only) / sup «🛠️ مشرف» (see+edit all, hand back, trash) / full «⭐ صلاحيات كاملة» (owner-like in quotes: + permanent delete, deleted customers, team view, devices, pause; NOT invites/reset links/staff edit/trash days, NOT store/programming).
+- DB: pp_q_role/pp_q_sup/pp_q_full, pp_is_quote_staff, pp_staff_set_active, pp_quote_staff RPCs; policies staff_q_sel/ins/upd/del, staff_c_sel/upd, app_staff_qfull_sel, pp_devices_qfull. pp_invoices: trashed_by, ready_at/by/note/seen_at. pp_invoice_send allows sup.
+- «✍️ اكتب باسم» on new quote (sup/full/owner): created_by/prepared_by = chosen staff; quote keeps the writer's name.
+- Sending someone else's quote (sup/full/owner) opens «↩️ رجّعها لـ X» (+ note) instead of WhatsApp; X gets a staff bell «✅ … جهّزلك عرض أسعار» and the draft shows «✅ جاهز للإرسال»; opening marks ready_seen_at.
+- Trash shows «🗑️ حذفه X» + «كتبه Y». Client helpers: qrole(), full(), sup(), meEmail().
+- Tested on the real backend with 3 temp staff (rep/sup/full) via REST + UI; all temp data deleted after.
