@@ -341,3 +341,12 @@
 - Smart search (cMatch): name/company or phone digits in any form (+961…, 00961…, local). Picker rows show flag, phone, quote count, last quote date.
 - 🔔 owner bell: staff-written/edited sent quotes (prepared_by ≠ owner); «✓ راجعته» sets reviewed_at. DB: reviewed_at, edited_at (trigger pp_inv_edited).
 - Trash days: 30/60/90/custom/♾️ never (0 = never, now default). pp_trash_purge returns 0 when 0; customers purged only after the period.
+
+## V314 (13 Dec 2026) — Team tab: invite links, own passwords, devices, reset links
+- Quotes app (owner) tab «👥 الفريق»: staff with perms.quotes. Add (name + WhatsApp no. → app_staff {quotes, eng, quotes_all}) → WhatsApp invite.
+- Invite/reset = one-time link https://petrapowerstore.com/q/#inv=TOKEN (48h). Only sha256(token) stored in pp_invites. /q/ passes the hash to the iframe.
+- Edge function `staff-invite` (verify_jwt=false; tools/functions/staff-invite): info / claim → staff picks own password (owner never sees it), marks used, registers device.
+- Device binding (quotes app only): localStorage pp314-dev → rpc pp_device_check. First device ok; within 48h of a claim a 2nd device ok (iPhone home-screen app has separate storage); others → pending → owner approves in Team tab (✓ وافق / ✕ ارفض). App-level gate (RLS not device-bound).
+- Forgot password → pp_pw_requests → owner «📤 ابعتله رابط كلمة سر جديدة» (reset link). Pause/resume staff (app_staff.active).
+- Bell count includes pending devices + password requests. Password eye: SVG eye / eye-slash (V190).
+- E2E tested on localhost against the real backend with a temp staff (deleted after).
