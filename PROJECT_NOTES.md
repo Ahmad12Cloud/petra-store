@@ -350,3 +350,8 @@
 - Forgot password → pp_pw_requests → owner «📤 ابعتله رابط كلمة سر جديدة» (reset link). Pause/resume staff (app_staff.active).
 - Bell count includes pending devices + password requests. Password eye: SVG eye / eye-slash (V190).
 - E2E tested on localhost against the real backend with a temp staff (deleted after).
+
+## V315 (13 Dec 2026) — invite: phone confirmation + activation notice
+- Invite/reset screen no longer shows the phone. Staff must type his own number (`check` action; local forms accepted); 5 wrong tries lock the link. `claim` re-checks the phone.
+- pp_invites: attempts, claim_ua, seen_at. Owner gets «✅ X فعّل حسابه · أكّد رقمه · من iPhone · Safari · time» in Team tab + bell until «✓ تمام». Team card shows activation device/time.
+- Password eye (V190) works on all fields incl. invite. E2E tested with a temp staff on the real backend (deleted after).

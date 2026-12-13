@@ -26,11 +26,26 @@ Deno.serve(async (req) => {
     if (new Date(inv.expires_at).getTime() < Date.now()) return out({ error: "expired" }, 400);
     const { data: st } = await admin.from("app_staff").select("email,name,active").eq("email", inv.email).maybeSingle();
     if (!st || !st.active) return out({ error: "inactive" }, 400);
-    const phone = "+" + String(inv.email).split("@")[0];
+    if ((inv.attempts || 0) >= 5) return out({ error: "locked" }, 400);
+    const want = String(inv.email).split("@")[0];
+    const phoneOk = (v: string) => {
+      let d = String(v || "").replace(/\D/g, "").replace(/^00/, "");
+      if (d === want) return true;
+      d = d.replace(/^0+/, "");
+      return d.length >= 7 && want.endsWith(d) && want.length - d.length <= 4;
+    };
+    const checkPhone = async () => {
+      if (phoneOk(String(body.phone || ""))) return null;
+      const n = (inv.attempts || 0) + 1;
+      await admin.from("pp_invites").update({ attempts: n }).eq("token_hash", h);
+      return out({ error: n >= 5 ? "locked" : "wrong_phone", left: Math.max(0, 5 - n) }, 400);
+    };
 
-    if (action === "info") return out({ ok: true, name: st.name, phone, kind: inv.kind });
+    if (action === "info") return out({ ok: true, name: st.name, kind: inv.kind });
+    if (action === "check") { const bad = await checkPhone(); return bad || out({ ok: true }); }
 
     if (action === "claim") {
+      const bad = await checkPhone(); if (bad) return bad;
       const password = String(body.password || "");
       if (password.length < 8) return out({ error: "short_password" }, 400);
       let user = null;
@@ -47,7 +62,7 @@ Deno.serve(async (req) => {
         const { error } = await admin.auth.admin.createUser({ email: inv.email, password, email_confirm: true });
         if (error) return out({ error: error.message }, 400);
       }
-      await admin.from("pp_invites").update({ used_at: new Date().toISOString() }).eq("token_hash", h);
+      await admin.from("pp_invites").update({ used_at: new Date().toISOString(), claim_ua: String(body.ua || "").slice(0, 200) }).eq("token_hash", h);
       await admin.from("pp_invites").delete().eq("email", inv.email).is("used_at", null);
       await admin.from("pp_pw_requests").delete().eq("email", inv.email);
       await admin.from("app_staff").update({ accepted_at: new Date().toISOString() }).eq("email", inv.email);
