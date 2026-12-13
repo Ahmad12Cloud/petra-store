@@ -355,3 +355,4 @@
 - Invite/reset screen no longer shows the phone. Staff must type his own number (`check` action; local forms accepted); 5 wrong tries lock the link. `claim` re-checks the phone.
 - pp_invites: attempts, claim_ua, seen_at. Owner gets «✅ X فعّل حسابه · أكّد رقمه · من iPhone · Safari · time» in Team tab + bell until «✓ تمام». Team card shows activation device/time.
 - Password eye (V190) works on all fields incl. invite. E2E tested with a temp staff on the real backend (deleted after).
+- V316: invite WhatsApp text no longer contains the phone number («📱 اسم الدخول: رقم تلفونك») so a forwarded invite can't pass the phone check.
