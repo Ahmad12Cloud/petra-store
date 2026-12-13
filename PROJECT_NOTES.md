@@ -364,3 +364,9 @@
 - Sending someone else's quote (sup/full/owner) opens «↩️ رجّعها لـ X» (+ note) instead of WhatsApp; X gets a staff bell «✅ … جهّزلك عرض أسعار» and the draft shows «✅ جاهز للإرسال»; opening marks ready_seen_at.
 - Trash shows «🗑️ حذفه X» + «كتبه Y». Client helpers: qrole(), full(), sup(), meEmail().
 - Tested on the real backend with 3 temp staff (rep/sup/full) via REST + UI; all temp data deleted after.
+
+## V318 (13 Dec 2026) — batch: last-quote start, solar discount/TVA, preview back, footer
+- New quote (normal / ☀️) opens pre-filled from that person's last quote of the same type (lastOf/fromLast; write-as uses the chosen staff's last quote). Banner «📋 آخر عرض إلك: PPE-xxxx · date» + «✕ ابدأ فاضي» (data-x fresh).
+- ☀️ editor: «🏷️ ＋ إضافة حسم» / «🧾 ＋ إضافة TVA» → adjPop; breakdown above total (#sm-adj); smTot = calc(v).total.
+- Back arrow in ☀️ preview returns to the editor at the saved scroll (S.smScroll); back in the editor saves and exits.
+- i/: footer .ft2 — Beirut | «للتواصل معنا» (Facebook, Instagram, TikTok, YouTube, store cart icons + website + email, all links) | Damascus | QR (link). Same height. html2pdf enableLinks:true.
