@@ -374,3 +374,11 @@
 ## V319 (13 Dec 2026) — full app test + fix
 - Fix: customer phone typed with spaces (e.g. «+961 70 111 222») was dropped on save (regex needed 5 consecutive digits). Now counts digits. No real customer was affected (checked).
 - Full end-to-end test on the real backend with temp staff (rep + full): invite + phone check + own password, new customer (country auto), ☀️ quote + discount, preview/back, save, search by number, full-role tabs, hand-over «↩️ رجّعها», staff bell, send (PPE number + WhatsApp text), public page (no INVOICE), footer links, PDF download, trash «حذفه/كتبه» + still opens for customer + restore, delete customer + undo, EN, device approval. All passed. Temp data deleted, PPE counter reset to 9.
+
+## V320 (13 Dec 2026) — team-leader approval + fixes + splash
+- Role «👔 رئيس فريق» (perms.role='lead'); employee perms.lead = leader email (Team form «المسؤول عنه»). DB: pp_invoices appr/appr_by/appr_note/appr_at/appr_seen_at; pp_q_lead_of, pp_is_my_team, pp_my_lead; policies let a lead see/edit his team's quotes (+their customers); trigger pp_inv_appr (only lead/sup/admin may set ok/back; employee edits after approval reset it); pp_invoice_send raises needs_approval for team members until appr='ok'. Owner/sup hand-over also approves.
+- Employee «إرسال» → «📨 ابعته لـ X للموافقة»; lead bell → «✅ موافق» / «↩️ رجّعه مع ملاحظة»; employee bell → «✅ X وافق» → sends from his phone.
+- ☀️ editor: subtotal/discount/TVA as one small line; buttons stay visible (extra bottom padding).
+- i/ footer: Beirut/Damascus columns centred (number + Arabic line), QR centred without gold frame.
+- Splash screen (quotes app): owner sets text + seconds in Team tab (pp_kv q_splash, public read via rpc pp_splash); Amiri font self-hosted (brand/fonts/Amiri-Bold-ar.woff2, OFL). Default: «بسم الله الرحمن الرحيم» / «بسم الله نبدأ» · 4s.
+- Full test on real backend with temp lead/employee/other employee (server rules + UI flow); temp data deleted, PPE counter reset to 9.
