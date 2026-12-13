@@ -307,3 +307,6 @@
 ## V306
 - DB: grant execute pp_short_code to authenticated — new customers AND new quotes were failing with 403 (column default code).
 - Sent quote popup: «🗑️ حذف عرض الأسعار» (was «إلغاء»); hides it (status void).
+
+## V307
+- ☀️ Solar quotation (smart mode): FAB «☀️ عرض طاقة شمسية». Big rows: icon + name/details (LTR, left) + qty + price; ✕ per row; ＋ إضافة بند → icon picker (pp_icons). Owner long-press icon → change image (upload to icons/), emoji, rename, delete; ＋ new icon. Translation chip with ✕ (no translation). 👁️ معاينة PDF → /i/?edit=1&view=1 (standard quotation, read-only) with ✎ تعديل / 💾 حفظ / 📤 مشاركة / 🗑️ حذف. Smart = S.cur.smart or any item.ic. Autosave covers smart editor.
