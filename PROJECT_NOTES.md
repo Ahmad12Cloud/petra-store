@@ -382,3 +382,9 @@
 - i/ footer: Beirut/Damascus columns centred (number + Arabic line), QR centred without gold frame.
 - Splash screen (quotes app): owner sets text + seconds in Team tab (pp_kv q_splash, public read via rpc pp_splash); Amiri font self-hosted (brand/fonts/Amiri-Bold-ar.woff2, OFL). Default: «بسم الله الرحمن الرحيم» / «بسم الله نبدأ» · 4s.
 - Full test on real backend with temp lead/employee/other employee (server rules + UI flow); temp data deleted, PPE counter reset to 9.
+
+## V321 (13 Dec 2026)
+- Quotes app: «✍️ اكتب باسم» removed — everyone writes only in his own name; locked on the server (pp_inv_stamp forces created_by/prepared_by from the JWT; staff_q_ins requires created_by=pp_me()). Hand-over editing unchanged.
+- Full English: ~245 phrases added to PP304_T; invite/device screens and undo toast translated; native confirm/prompt translated in EN; ← flips to → in EN; country labels English-only in EN.
+- Splash: z-index above the app (Preview button now works); setting inputs full width under the title.
+- Quotation footer: QR column flex-centred (QR + «تابع متجرنا»).

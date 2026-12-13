@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V320">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V321">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1467,7 +1467,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V320';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V321';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -9649,6 +9649,252 @@ window.addEventListener('change',async e=>{const o=document.getElementById('pp25
 const PP304_LANG=()=>{try{return localStorage.getItem('pp303-lang')==='en'?'en':'ar'}catch(_){return 'ar'}};
 const PP304_RX=[[/منذ (\d+) دقيقة/g,'$1 min ago'],[/منذ (\d+) ساعة/g,'$1 h ago'],[/(\d+) بنود/g,'$1 items'],[/(\d+) عروض/g,'$1 quotes'],[/(\d+) أصناف/g,'$1 items']];
 const PP304_T=[
+/* V321: full English for the quotes app */
+['ما في عروض','No quotations'],
+['آخر عرض','last quote'],
+['اليوم','Today'],
+['جهاز','device'],
+['أهلا','Hi'],
+['تعديل الموظف','Edit staff member'],
+['موظف جديد','New staff member'],
+['رقم الواتساب مع رمز البلد +961…','WhatsApp number with country code +961…'],
+['الصلاحية:','Role:'],
+['مندوب مبيعات','Sales rep'],
+['بيكتب عروضه وبيشوف عروضه وزباينه بس.','Writes and sees only his own quotes and customers.'],
+['رئيس فريق','Team leader'],
+['بيوافق على عروض فريقه قبل ما تروح للزبون. بيشوف ويعدّل عروض فريقه بس.','Approves his team\'s quotes before they go to the customer. Sees and edits only his team\'s quotes.'],
+['مشرف','Supervisor'],
+['بيشوف ويعدّل عروض الكل، وبيرجّعها لأصحابها، وبيحذف عالسلة.','Sees and edits everyone\'s quotes, hands them back to their writers, and deletes to the trash.'],
+['صلاحيات كاملة','Full permissions'],
+['متلك بتطبيق الكوتيشن: كل العروض والزباين والسلة والمسح النهائي ومراجعة الموظفين والأجهزة. إلا: إرسال رابط التطبيق والدعوات، وتعديل البرمجة والمتجر.','Like you in the quotes app: all quotes, customers, trash, permanent delete, staff and device review. Except: sending the app link and invites, and changing the programming and the store.'],
+['المسؤول عنه','His team leader'],
+['للمندوب','for the rep'],
+['بلا مسؤول','No team leader'],
+['عروضه بتروح دغري','his quotes go directly'],
+['مهندس','Engineer'],
+['بيطلع على العرض','shown on the quote'],
+['بلا أي صلاحية عالمتجر.','No access to the store.'],
+['احفظ وابعت الدعوة عالواتساب','Save & send the invite on WhatsApp'],
+['اكتب الاسم','Enter the name'],
+['اكتب الرقم مع رمز البلد','Enter the number with country code'],
+['انبعتت الدعوة','Invite sent'],
+['أجهزة','Devices'],
+['الأجهزة','Devices'],
+['مسموح','Allowed'],
+['بانتظار موافقتك','Waiting for your approval'],
+['مرفوض','Rejected'],
+['شيل','Remove'],
+['ما في أجهزة بعد.','No devices yet.'],
+['إذا شلت جهاز، أوّل ما يفوت منه بيحتاج موافقتك من جديد.','If you remove a device, its next sign-in needs your approval again.'],
+['غيّر كلمة السر','change password'],
+['فعّل حسابه','activate account'],
+['أكّد رقمه','confirmed his number'],
+['إذا','If'],
+['بيقلّك إنه ما فتح الرابط ← كبس «⏸ إيقاف» وابعتله رابط جديد.','says he didn\'t open the link → press «⏸ Pause» and send him a new link.'],
+['عم يفوت من جهاز جديد','is signing in from a new device'],
+['وافق','Approve'],
+['ارفض','Reject'],
+['طلب استرجاع','Recovery request'],
+['ابعتله رابط كلمة سر جديدة','Send him a new-password link'],
+['موقوف','Paused'],
+['مفعّل','Active'],
+['الدعوة انبعتت — ما فات بعد','Invite sent — not signed in yet'],
+['ما انبعتلو دعوة','No invite sent'],
+['مندوب','Rep'],
+['رابط كلمة سر جديدة','New-password link'],
+['إعادة إرسال الدعوة','Resend invite'],
+['ابعت الدعوة','Send invite'],
+['إيقاف','Pause'],
+['رجّع فعّله','Re-activate'],
+['ما في موظفين لعروض الأسعار بعد.','No quotation staff yet.'],
+['شاشة البداية','Start screen'],
+['السطر الأوّل','First line'],
+['مثلاً: بسم الله الرحمن الرحيم','e.g. In the name of God'],
+['السطر التاني — اختياري','Second line — optional'],
+['المدة:','Duration:'],
+['بدون','Off'],
+['3 ث','3 s'],
+['4 ث','4 s'],
+['5 ث','5 s'],
+['جرّبها','Preview'],
+['بتطلع لكل الموظفين ولإلك أوّل ما ينفتح التطبيق.','Shown to you and all staff when the app opens.'],
+['هالجهاز جديد','This is a new device'],
+['بعتنا طلب للإدارة لتوافق عليه.','We sent a request to the management to approve it.'],
+['بس توافق، كبس «🔄 جرّب كمان مرة».','Once approved, press «🔄 Try again».'],
+['جرّب كمان مرة','Try again'],
+['خروج','Sign out'],
+['ما فيك تفوت من هالجهاز','You can\'t sign in from this device'],
+['الحساب موقوف أو الجهاز مرفوض — تواصل مع الإدارة.','The account is paused or the device was rejected — contact the management.'],
+['هالرابط انستعمل قبل. إذا نسيت كلمة السر، اطلب رابط جديد من الإدارة.','This link was already used. If you forgot your password, ask the management for a new link.'],
+['هالرابط انتهت مدته','This link has expired'],
+['48 ساعة','48 hours'],
+['. اطلب رابط جديد من الإدارة.','. Ask the management for a new link.'],
+['الحساب موقوف — تواصل مع الإدارة.','The account is paused — contact the management.'],
+['الرابط مش صحيح.','The link is not valid.'],
+['كلمة السر لازم تكون 8 أحرف أو أكتر.','The password must be 8 characters or more.'],
+['هالرقم مش نفس الرقم اللي انبعتتلك عليه الدعوة.','This number is not the one the invite was sent to.'],
+['انسكّر الرابط بعد 5 محاولات غلط. اطلب رابط جديد من الإدارة.','The link was locked after 5 wrong tries. Ask the management for a new link.'],
+['نزّل التطبيق عتلفونك:','Install the app on your phone:'],
+['• أندرويد: Chrome ← ⋮ ← «تثبيت التطبيق»','• Android: Chrome → ⋮ → «Install app»'],
+['• آيفون: Safari ← ⬆️ مشاركة ← «إضافة إلى الشاشة الرئيسية»','• iPhone: Safari → ⬆️ Share → «Add to Home Screen»'],
+['باقي','left'],
+['محاولات','tries'],
+['للتأكد إنك إنت، اكتب رقم تلفونك:','To confirm it\'s you, enter your phone number:'],
+['رقمك مع رمز البلد +961…','Your number with country code +961…'],
+['اختار كلمة السر','Choose your password'],
+['8 أحرف أو أكتر','8 characters or more'],
+['أعد كتابتها','Type it again'],
+['ما حدا بيعرفها غيرك — ولا الإدارة','Only you know it — not even the management'],
+['احفظ وادخل','Save & sign in'],
+['تمام — هلّق اختار كلمة السر','OK — now choose your password'],
+['اكتب رقم تلفونك الصحيح أوّل.','Enter your correct phone number first.'],
+['الكلمتين مش متطابقين.','The two passwords don\'t match.'],
+['جاري الحفظ…','Saving…'],
+['انحفظت كلمة السر','Password saved'],
+['من هلّق بتفوت برقمك وكلمة السر تبعك.','From now on, sign in with your number and your password.'],
+['ادخل ←','Sign in →'],
+['تراجع','Undo'],
+['عروض جاهزة','Ready quotes'],
+['نشاط الموظفين','Staff activity'],
+['الإشعارات','Notifications'],
+['بعتلك عرض للموافقة','sent you a quote for approval'],
+['للزبون','for customer'],
+['راجع ←','Review →'],
+['وافق على عرضك','approved your quote'],
+['ابعت للزبون ←','Send to customer →'],
+['رجّعلك عرض','sent back a quote'],
+['صلّح وابعته كمان مرة ←','Fix and send again →'],
+['جهّزلك عرض أسعار','prepared a quotation for you'],
+['راجع وابعت للزبون ←','Review & send to customer →'],
+['ما في شي جديد','Nothing new'],
+['الموظف','the staff member'],
+['رجّعها لـ','Hand back to'],
+['بتوصل لـ','It reaches'],
+['«✅ جاهزة للإرسال»، وهو بيبعتها للزبون من تلفونه. بتضل باسمه.','as «✅ Ready to send», and he sends it to the customer from his phone. It stays in his name.'],
+['ملاحظة إله','Note to him'],
+['جاهزة للإرسال','Ready to send'],
+['رجعت لـ','Handed back to'],
+['آخر عرض إلك:','Your last quote:'],
+['ابدأ فاضي','Start blank'],
+['ابعته لـ','Send to'],
+['للموافقة','for approval'],
+['بيوصل لـ','It reaches'],
+['، وبعد ما يوافق بيرجعلك لتبعته للزبون من تلفونك.',', and after approval it comes back to you to send to the customer from your phone.'],
+['ابعته للموافقة','Send for approval'],
+['انبعت لـ','Sent to'],
+['— الموافقة','— approval'],
+['ملاحظة لـ','Note to'],
+['موافق','Approve'],
+['رجّعه مع ملاحظة','Send back with a note'],
+['اكتب ملاحظة لـ','Write a note to'],
+['وافقت','Approved'],
+['· للزبون','· for customer'],
+['— بإسمه عند الزبون','— in his name for the customer'],
+['عدّل','Edit'],
+['راجع','Review'],
+['راجعته','Reviewed'],
+['عندك','You have'],
+['عرض جاهز','ready quote(s)'],
+['رجعولك ←','sent back to you →'],
+['طلبات','requests'],
+['طلب','request'],
+['بالفريق','in the team'],
+['تفعيل حساب / جهاز جديد / نسيان كلمة سر','Account activation / new device / forgotten password'],
+['جديد — بانتظار مراجعتك','New — waiting for your review'],
+['تمّت مراجعته','Reviewed'],
+['موافق عليه','Approved'],
+['جاهز للإرسال','Ready to send'],
+['عند','with'],
+['المسؤول','team leader'],
+['مرجوع','Sent back'],
+['جهّزه','prepared by'],
+['كتبه','written by'],
+['امسح من السلة تلقائياً بعد:','Auto-delete from trash after:'],
+['مدة تانية…','Other…'],
+['أبداً — ما تمسح شي','Never — delete nothing'],
+['بعد','After'],
+['يوم بينمسح نهائياً من السيرفر وبيوقف عند الزبون.','days it is deleted permanently from the server and stops opening for the customer.'],
+['ولا شي بينمسح تلقائياً — بتمسح إنت بإيدك بس.','Nothing is deleted automatically — only you delete by hand.'],
+['خلال وجوده بالسلة بيضل يفتح عند الزبون.','While in the trash it still opens for the customer.'],
+['زباين محذوفين','Deleted customers'],
+['مع','with'],
+['رجّع','Restore'],
+['عروض أسعار محذوفة','Deleted quotations'],
+['حذفه','deleted by'],
+['إنت','You'],
+['الفريق','Team'],
+['ابعتله رابط','Send him a link'],
+['فاضي','empty'],
+['ما بيظهر','hidden'],
+['حسم','Discount'],
+['إضافة حسم','Add discount'],
+['إضافة TVA','Add TVA'],
+['التفاصيل / البراند','Details / brand'],
+['ضغطة مطوّلة على أي أيقونة: بدّل صورتها، غيّر اسمها، أو احذفها','Long-press any icon: change its picture, rename it, or delete it'],
+['اسم البند الجديد','New item name'],
+['مثلاً: عدّاد كهرباء','e.g. Electricity meter'],
+['جاري الرفع…','Uploading…'],
+['تم','Done'],
+['انحفظت ✓ — اختار صورتها:','Saved ✓ — choose its picture:'],
+['بدّل الأيقونة','Change icon'],
+['صورة من تليفونك','Photo from your phone'],
+['حط رمز','Use an emoji'],
+['إيموجي','Emoji'],
+['اكتب رمز','Type an emoji'],
+['حذف الأيقونة','Delete icon'],
+['»؟ البنود المكتوبة ما بتنمسح.','»? Items already written are not deleted.'],
+['فاتورة','Invoice'],
+['قديمة','old'],
+['لون','Color'],
+['إظهار','Show'],
+['اكتب النسبة · فاضي','Enter the % · empty'],
+['قيمة TVA','TVA amount'],
+['بيضل نفس الرقم','Same number stays'],
+['ونفس الرابط — الزبون بيشوف النسخة المعدّلة.','and the same link — the customer sees the updated version.'],
+['الحسم وTVA بيبينوا للزبون كسطر مستقل بس إذا كتبت رقم. وما بينحفظوا على الزبون.','Discount and TVA show to the customer as separate lines only if you enter a number. They are not saved on the customer.'],
+['البلد — اكتب اسمه أو رمزه','Country — type its name or code'],
+['الرقم','Number'],
+['مع رمز البلد +961…','with country code +961…'],
+['ملاحظات','Notes'],
+['آخر أسعار فواتيرك لـ «','Your latest prices for «'],
+['آخر أسعار فواتيرك','Your latest prices'],
+['اختر زبون لتشوف أسعاره هو','choose a customer to see his prices'],
+['قبلها','before that'],
+['قبلها:','before that:'],
+['الكود PP-0004 أو الاسم','Code PP-0004 or name'],
+['مش بالمتجر','not in the store'],
+['الماركة والموديل','Brand & model'],
+['المعدّل','edited'],
+['سعر / حسم / بنود','price / discount / items'],
+['انحذف ✓ — راح عالسلة','Deleted ✓ — moved to trash'],
+['· فاتورة قديمة','· old invoice'],
+['أصناف','items'],
+['ما بيظهر للزبون','hidden from the customer'],
+['تسجيل دفعة','Record payment'],
+['نقدي، تحويل…','cash, transfer…'],
+['انسجلت الدفعة','Payment recorded'],
+['انحفظت شاشة البداية','Start screen saved'],
+['انبعت الرابط','Link sent'],
+['انرفض','Rejected'],
+['إيقاف «','Pause «'],
+['»؟ ما عاد فيه يفوت لحد ما ترجّع تفعّله.','»? He can\'t sign in until you re-activate him.'],
+['رجع الزبون','Customer restored'],
+['كم يوم؟','How many days?'],
+['رجع','Restored'],
+['مسح نهائي؟ ما بيرجع، وبيوقف عند الزبون.','Delete permanently? It can\'t be undone, and it stops opening for the customer.'],
+['انمسح','Deleted'],
+['»\n\nهيدا بيحذف الزبون نفسه من قائمة الزباين — مش بس عرض أسعار.','»\n\nThis deletes the customer himself from the customer list — not just a quotation.'],
+['\nعروضه','\nHis'],
+['بيروحوا عالسلة وبيرجعوا معه.','quotes go to the trash and come back with him.'],
+['\n\nنعم، احذف الزبون؟','\n\nYes, delete the customer?'],
+['حذف هالدفعة؟','Delete this payment?'],
+['عروض','quotes'],
+['عرض','Quote'],
+['· من','· from'],
+['· من المتجر','· from the store'],
+['عدّل عرض أسعار','edited quotation'],
+['كتب عرض أسعار','wrote quotation'],
+['عند المسؤول','with the team leader'],
 ['الدخول عبر حساب آمن على السيرفر. التعديلات تنحفظ أونلاين وتظهر للزبائن.','Secure sign-in. Your work is saved online.'],
 ['اكتب رقم تلفونك المسجّل (مع رمز البلد). بيوصل طلبك للإدارة، وبيوصلك رابط عالواتساب لتختار كلمة سر جديدة بنفسك.','Enter your registered phone number (with country code). Your request goes to the management, and they will send you a new password on WhatsApp.'],
 ['اكتب إيميل حسابك، ومنبعتلك رابط تختار فيه كلمة سر جديدة.','Enter your account email and we will send you a link to choose a new password.'],
@@ -9822,14 +10068,15 @@ const PP304_T=[
 ['قريباً','soon']
 ].sort((a,b)=>b[0].length-a[0].length);
 const PP304_RE=PP304_T.map(([a,e])=>[new RegExp('(?<![\u0600-\u06FF])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\u0600-\u06FF])','g'),e]);
-function pp304Str(t){if(!t||!/[\u0600-\u06FF]/.test(t))return t;for(const [r,e] of PP304_RX)t=t.replace(r,e);for(const [r,e] of PP304_RE)t=t.replace(r,()=>e);return t;}
+function pp304Str(t){if(!t||!/[\u0600-\u06FF←]/.test(t))return t;for(const [r,e] of PP304_RX)t=t.replace(r,e);for(const [r,e] of PP304_RE)t=t.replace(r,()=>e);return t.replace(/←/g,'→');}
 function pp304Tr(root){if(PP304_LANG()!=='en'||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const ns=[];while(n=w.nextNode())ns.push(n);ns.forEach(x=>{if(x.parentElement&&x.parentElement.closest('textarea,[contenteditable],script,style'))return;const v=pp304Str(x.data);if(v!==x.data)x.data=v;});
   root.querySelectorAll&&root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>['placeholder','title','aria-label'].forEach(k=>{const v=el.getAttribute(k);if(v){const t=pp304Str(v);if(t!==v)el.setAttribute(k,t);}}));
   root.querySelectorAll&&root.querySelectorAll('input[type=button],input[type=submit]').forEach(el=>{el.value=pp304Str(el.value);});}
 (()=>{const c=document.createElement('style');c.textContent='.pp304-lg{display:inline-flex;border:1.5px solid #e8b53a;border-radius:14px;overflow:hidden;margin:0 4px;flex:none}#pp280[dir=ltr] *,#pp280-pop[dir=ltr] *,#modal[dir=ltr] *{direction:ltr}.pp304-lg button{background:none!important;border:0!important;color:#e8b53a!important;font-weight:800;font-size:12px!important;line-height:1.2;font-family:inherit;padding:3px 7px!important;cursor:pointer;min-width:0!important;width:auto!important;height:auto!important;border-radius:0!important}.pp304-lg button.on{background:#e8b53a!important;color:#13213f!important}#pp299-cover .pp304-lg{margin-top:14px}#pp299-cover .pp304-lg button{font-size:15px;padding:7px 16px!important;margin:0!important}';document.head.appendChild(c);})();
-const PP304_SEL='#pp280,#pp280-pop,#flash,#pp299-cover'+(/[?&]q=1\b/.test(location.search)?',#modal':'');
+const PP304_SEL='#pp280,#pp280-pop,#flash,#pp299-cover,#pp314-inv,#pp314-blk,#pp313-t'+(/[?&]q=1\b/.test(location.search)?',#modal':'');
 function pp304Dir(){const en=PP304_LANG()==='en';document.querySelectorAll('#pp280,#pp280-pop'+(/[?&]q=1\b/.test(location.search)?',#modal,#pp299-cover':'')).forEach(el=>{if(en)el.setAttribute('dir','ltr');else el.removeAttribute('dir');});}
 new MutationObserver(ms=>{if(PP304_LANG()!=='en')return;const seen=new Set();for(const m of ms){const t=m.target.nodeType===1?m.target:m.target.parentElement;const r=t&&t.closest&&t.closest(PP304_SEL);if(r)seen.add(r);m.addedNodes.forEach(x=>{if(x.nodeType===1&&x.matches&&x.matches(PP304_SEL))seen.add(x);});}seen.forEach(r=>pp304Tr(r));pp304Dir();}).observe(document.documentElement,{childList:true,subtree:true});
+if(PP304_LANG()==='en'&&/[?&]q=1\b/.test(location.search)){const _c=window.confirm.bind(window),_p=window.prompt.bind(window),_a=window.alert.bind(window);window.confirm=m=>_c(pp304Str(String(m)));window.prompt=(m,d)=>_p(pp304Str(String(m)),d);window.alert=m=>_a(pp304Str(String(m)));}
 function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location.reload();}
 /* ===== V280: invoices (owner) + store orders as drafts + maintenance mode ===== */
 (function(){
@@ -10051,7 +10298,7 @@ function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location
       h+=`<div class="cd"><div class="row" style="gap:6px;flex-wrap:wrap"><b>${$e(st.name)}</b><span class="pill">${P.role==='full'?'⭐ صلاحيات كاملة':P.role==='sup'?'🛠️ مشرف':P.role==='lead'?'👔 رئيس فريق':'👤 مندوب'}${P.lead?' · 👔 '+$e(stName(P.lead)):''}${P.eng?' · 🎓 مهندس':''}</span>${stt}</div><div class="mu" dir="ltr" style="text-align:right">${$e(stPhone(st.email))}</div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${st.active?`${own()?`<button class="btn o" data-x="sendinv" data-e="${$e(st.email)}" data-n="${$e(st.name)}" data-k="${st.accepted_at||nd?'reset':'invite'}" style="padding:6px 10px;font-size:12px;color:#128c4a!important;background:#e7f7ee!important">📤 ${st.accepted_at||nd?'رابط كلمة سر جديدة':inv?'إعادة إرسال الدعوة':'ابعت الدعوة'}</button><button class="btn o" data-x="stedit" data-e="${$e(st.email)}" style="padding:6px 10px;font-size:12px;color:#2563a8!important;background:#eef3fb!important">✏️ تعديل</button>`:''}<button class="btn o" data-x="stdev" data-e="${$e(st.email)}" style="padding:6px 10px;font-size:12px;color:#2563a8!important;background:#eef3fb!important">📱 الأجهزة</button>${own()||(P.role!=='full'&&st.email!==meEmail())?`<button class="btn o" data-x="stpause" data-e="${$e(st.email)}" style="padding:6px 10px;font-size:12px;color:#c62828!important;background:#fdecec!important">⏸ إيقاف</button>`:''}`:`<button class="btn o" data-x="stplay" data-e="${$e(st.email)}" style="padding:6px 10px;font-size:12px;color:#128c4a!important;background:#e7f7ee!important">▶️ رجّع فعّله</button>`}</div></div>`;});
     if(!T.length)h+='<div class="mu" style="text-align:center;padding:20px">ما في موظفين لعروض الأسعار بعد.</div>';
     if(!own())return h;
-    {const c=S.splash||{t1:'',t2:'',sec:0};h+=`<div class="cd" style="border:2px solid #e8b53a"><b>⚙️ شاشة البداية</b><input id="sp-1" placeholder="✍️ السطر الأوّل (مثلاً: بسم الله الرحمن الرحيم)" value="${$e(c.t1||'')}" style="margin-top:8px"><input id="sp-2" placeholder="السطر التاني — اختياري" value="${$e(c.t2||'')}"><div class="mu" style="margin:4px 0 6px">⏱ المدة:</div><div class="row" style="gap:6px">${[[0,'بدون'],[3,'3 ث'],[4,'4 ث'],[5,'5 ث']].map(x=>`<button class="btn ${Number(c.sec||0)===x[0]?'y':'o'}" data-x="spsec" data-s="${x[0]}" style="flex:1;padding:7px 0">${x[1]}</button>`).join('')}</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn y" data-x="spsave" style="flex:1">💾 حفظ</button><button class="btn o" data-x="sptry" style="flex:1">👁️ جرّبها</button></div><div class="mu" style="margin-top:6px">بتطلع لكل الموظفين ولإلك أوّل ما ينفتح التطبيق.</div></div>`;}
+    {const c=S.splash||{t1:'',t2:'',sec:0};h+=`<div class="cd" style="border:2px solid #e8b53a"><b style="display:block">⚙️ شاشة البداية</b><input id="sp-1" placeholder="✍️ السطر الأوّل (مثلاً: بسم الله الرحمن الرحيم)" value="${$e(c.t1||'')}" style="margin-top:8px;width:100%;box-sizing:border-box;display:block"><input id="sp-2" placeholder="السطر التاني — اختياري" value="${$e(c.t2||'')}" style="width:100%;box-sizing:border-box;display:block;margin-top:6px"><div class="mu" style="margin:4px 0 6px">⏱ المدة:</div><div class="row" style="gap:6px">${[[0,'بدون'],[3,'3 ث'],[4,'4 ث'],[5,'5 ث']].map(x=>`<button class="btn ${Number(c.sec||0)===x[0]?'y':'o'}" data-x="spsec" data-s="${x[0]}" style="flex:1;padding:7px 0">${x[1]}</button>`).join('')}</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn y" data-x="spsave" style="flex:1">💾 حفظ</button><button class="btn o" data-x="sptry" style="flex:1">👁️ جرّبها</button></div><div class="mu" style="margin-top:6px">بتطلع لكل الموظفين ولإلك أوّل ما ينفتح التطبيق.</div></div>`;}
     return h+'<button class="btn o" data-x="stnew" style="width:100%;border-style:dashed;color:#7a6224!important">＋ موظف جديد</button>';}
   const devId=()=>{let d='';try{d=localStorage.getItem('pp314-dev')||'';if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem('pp314-dev',d);}}catch(_){}return d;};
   async function devGate(){if(own()||S.devOk)return true;if(S.devBusy||document.getElementById('pp314-blk'))return false;S.devBusy=1;let r='ok';try{r=await api('/rest/v1/rpc/pp_device_check',{method:'POST',body:JSON.stringify({p_dev:devId(),p_ua:navigator.userAgent.slice(0,200)})});}catch(_){r='ok';}S.devBusy=0;
@@ -10108,7 +10355,7 @@ function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location
   function banner318(){const v=S.cur;document.getElementById('pp318-b')?.remove();if(!v||v.id||!v.fromNo)return;const el=document.getElementById('pp317-b')||document.querySelector('#pp280 .hd');if(!el)return;el.insertAdjacentHTML('afterend',`<div id="pp318-b" style="background:#eef3fb;border-bottom:1.5px solid #bcd0ea;color:#2563a8;padding:7px 12px;font-size:13px;display:flex;align-items:center;gap:8px"><span style="flex:1">📋 آخر عرض إلك: <b dir="ltr">${$e(v.fromNo)}</b> · ${new Date(v.fromAt).toLocaleDateString('en-GB')}</span><button data-x="fresh" style="border:0;background:#fff;color:#c62828;border-radius:8px;padding:4px 9px;font-weight:800;font-family:inherit">✕ ابدأ فاضي</button></div>`);}
   /* V320: opening splash (owner sets text + seconds) */
   function showSplash(c){if(!c||!(c.sec>0)||document.getElementById('pp320-sp'))return;if(!document.getElementById('pp320-ff')){const st=document.createElement('style');st.id='pp320-ff';st.textContent="@font-face{font-family:PPAmiri;src:url(/brand/fonts/Amiri-Bold-ar.woff2) format('woff2');font-weight:700;font-display:swap}@keyframes pp320{from{width:0}to{width:100%}}";document.head.appendChild(st);}
-    const d=document.createElement('div');d.id='pp320-sp';d.style.cssText='position:fixed;inset:0;z-index:7500;background:radial-gradient(circle at 50% 40%,#1c2c52,#13213f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;direction:rtl;text-align:center;padding:24px;transition:opacity .4s';
+    const d=document.createElement('div');d.id='pp320-sp';d.style.cssText='position:fixed;inset:0;z-index:2147483100;background:radial-gradient(circle at 50% 40%,#1c2c52,#13213f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;direction:rtl;text-align:center;padding:24px;transition:opacity .4s';
     d.innerHTML=`<img src="/brand/petra-logo-flat.png" alt="" style="width:150px"><div style="font-family:PPAmiri,serif;font-weight:700;color:#e8b53a;font-size:34px;line-height:1.6;margin-top:30px">${$e(c.t1||'')}</div>${c.t2?`<div style="width:120px;height:1.5px;background:linear-gradient(90deg,transparent,#e8b53a,transparent);margin:14px 0"></div><div style="color:#d8d2c0;font-size:16px">${$e(c.t2)}</div>`:''}<div style="position:absolute;bottom:44px;left:50%;transform:translateX(-50%);width:120px;height:3px;background:#ffffff22;border-radius:2px;overflow:hidden"><i style="display:block;height:100%;background:#e8b53a;animation:pp320 ${c.sec}s linear forwards"></i></div>`;
     const close=()=>{d.style.opacity='0';setTimeout(()=>d.remove(),400);};d.addEventListener('click',close);document.body.appendChild(d);setTimeout(close,c.sec*1000);}
   function submitAppr(){readInputs();const v=S.cur,L=S.myLead;const d=pop(`<h3>📨 ابعته لـ ${$e(L.name)} للموافقة</h3><div class="mu" style="margin-bottom:8px">بيوصل لـ ${$e(L.name)}، وبعد ما يوافق بيرجعلك لتبعته للزبون من تلفونك.</div><button class="btn y" data-y="ok" style="width:100%">📨 ابعته للموافقة</button><button class="btn o" data-y="no" style="width:100%;margin-top:8px">إلغاء</button>`);
@@ -10116,7 +10363,7 @@ function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location
   function approvePop(){readInputs();const v=S.cur;const nm=v.prepared_by||'الموظف';const d=pop(`<h3>👔 عرض ${$e(nm)} — الموافقة</h3><textarea id="ap-n" placeholder="💬 ملاحظة لـ ${$e(nm)} (اختياري)" style="width:100%;min-height:56px"></textarea><button class="btn" data-y="ok" style="width:100%;margin-top:8px;background:#e7f7ee!important;color:#128c4a!important;border:1.5px solid #a8dcbd!important">✅ موافق</button><button class="btn" data-y="back" style="width:100%;margin-top:8px;background:#fdecec!important;color:#c62828!important;border:1.5px solid #e9b4b4!important">↩️ رجّعه مع ملاحظة</button><button class="btn o" data-y="no" style="width:100%;margin-top:8px">إلغاء</button>`);
     d.addEventListener('click',async e=>{const t=e.target.closest('[data-y]');if(!t)return;if(t.dataset.y==='no'){closePop();return;}const n=d.querySelector('#ap-n').value.trim();if(t.dataset.y==='back'&&!n){note('اكتب ملاحظة لـ '+nm);return;}t.disabled=true;try{await saveCur();await api('/rest/v1/pp_invoices?id=eq.'+v.id,{method:'PATCH',body:JSON.stringify({appr:t.dataset.y==='ok'?'ok':'back',appr_by:meWho().by,appr_note:n||null,appr_at:new Date().toISOString(),appr_seen_at:null})});closePop();wipDel();note(t.dataset.y==='ok'?'✅ وافقت ✓':'↩️ رجعت لـ '+nm);S.cur=null;await load();S.tab='new';home();}catch(err){t.disabled=false;note(err.message);}});}
   function banner313(){banner318();const v=S.cur;if(!v||!v.created_by||v.created_by===meEmail()||!v.prepared_by)return;const el=document.querySelector('#pp280 .hd');if(!el||document.getElementById('pp317-b'))return;const c=custOf(v.customer_id);el.insertAdjacentHTML('afterend',`<div id="pp317-b" style="background:#eef3fb;border-bottom:1.5px solid #bcd0ea;color:#2563a8;padding:7px 12px;font-size:12.5px;font-weight:700">👤 ${v.status==='sent'?'عرض':'مسودة'} ${$e(v.prepared_by)}${c?' · للزبون '+$e(c.name):''} <span style="font-weight:400">— بإسمه عند الزبون</span></div>`);}
-  async function writeAs(go){if(!sup()){go(null);return;}let L=[];try{L=await rpc('pp_quote_staff',{})||[];}catch(_){}L=L.filter(x=>x.email!==meEmail());if(!L.length){go(null);return;}
+  async function writeAs(go){go(null);return;}async function writeAs0(go){if(!sup()){go(null);return;}let L=[];try{L=await rpc('pp_quote_staff',{})||[];}catch(_){}L=L.filter(x=>x.email!==meEmail());if(!L.length){go(null);return;}
     const d=pop(`<h3>✍️ اكتب باسم:</h3><button class="btn o" data-y="me" style="width:100%;margin-bottom:8px">👤 إنت (${$e(meWho().by)})</button>${L.map(x=>`<button class="btn o" data-y="as" data-e="${$e(x.email)}" style="width:100%;margin-bottom:8px">👤 ${$e(x.name)}</button>`).join('')}<div class="mu">إذا اخترت موظف، العرض بيكون تبعه وبإسمه، وبترجّعه إله ليبعته.</div>`);
     d.addEventListener('click',e=>{const t=e.target.closest('[data-y]');if(!t)return;closePop();if(t.dataset.y==='me'){go(null);return;}const x=L.find(z=>z.email===t.dataset.e);go(x?{created_by:x.email,prepared_by:x.name,prepared_role:x.eng?'eng':'rep'}:null);});}
   function feedPop(){if(!full()){readyPop();return;}const L=feedList().sort((a,b)=>new Date(b.edited_at||b.sent_at)-new Date(a.edited_at||a.sent_at));
@@ -10312,7 +10559,7 @@ ${v.status==='sent'?`<div class="mu" style="margin-top:8px;text-align:center">ب
     readInputs();const v=S.cur;const row={branch:v.branch,kind:v.kind||'quote',customer_id:v.customer_id||null,items:v.items||[],total:calc(v).total,adj:adjRow(v),sign:signOf(v),fx:v.fx||{show:false},note:v.note||'',notes:(v.notes||[]).filter(n=>String(n.t||'').trim()).map(n=>({t:String(n.t).trim(),h:Number(n.h)||80,c:n.c||'w'}))};
     if(v.fx&&v.fx.show&&v.fx.rate)localStorage.setItem('pp280-rate-'+v.branch,String(v.fx.rate));
     if(v.id){await api('/rest/v1/pp_invoices?id=eq.'+v.id,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});}
-    else{const r=await api('/rest/v1/pp_invoices',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({...row,status:'draft',source:'admin',...(v.created_by&&v.created_by!==meEmail()?{created_by:v.created_by,prepared_by:v.prepared_by,prepared_role:v.prepared_role}:{})})});v.id=r[0].id;v.token=r[0].token;v.code=r[0].code;v.created_at=r[0].created_at;}
+    else{const r=await api('/rest/v1/pp_invoices',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({...row,status:'draft',source:'admin'})});v.id=r[0].id;v.token=r[0].token;v.code=r[0].code;v.created_at=r[0].created_at;}
     v.total=row.total;v.adj=row.adj;
   }
   function previewData(v){const c=custOf(v.customer_id);return {number:v.number||'— مسودة —',kind:v.kind,branch:v.branch,order_no:v.order_no,customer:c?c.name:'—',phone:c?c.phone:'',date:new Date().toLocaleDateString('en-GB'),items:v.items,total:calc(v).total,adj:adjRow(v),sign:signOf(v),fx:v.fx,notes:(v.notes||[]).filter(n=>String(n.t||'').trim()),prepared_by:v.prepared_by||meWho().by,prepared_role:v.prepared_role||meWho().role};}
@@ -10329,7 +10576,7 @@ ${v.status==='sent'?`<div class="mu" style="margin-top:8px;text-align:center">ب
   const flag=c=>!c?'':c==='SY'?'<img src="/brand/flags/sy.svg" alt="" style="height:.85em;vertical-align:-1px;border-radius:2px">':String.fromCodePoint(...[...c].map(ch=>127397+ch.charCodeAt(0)));
   const ccName=c=>{const x=ccOf(c);return x?(PP304_LANG()==='en'?x[2]:x[1]):''};
   function ccFromPhone(p){const d=String(p||'').replace(/[^\d+]/g,'').replace(/^00/,'+');if(!d.startsWith('+'))return '';const n=d.slice(1);let best=null;for(const x of PP308_CC)if(n.startsWith(x[3])&&(!best||x[3].length>best[3].length))best=x;return best?best[0]:'';}
-  const ccLabel=x=>`${x[1]} · ${x[2]} (+${x[3]})`;
+  const ccLabel=x=>PP304_LANG()==='en'?`${x[2]} (+${x[3]})`:`${x[1]} · ${x[2]} (+${x[3]})`;
   function ccFromLabel(v){v=String(v||'').trim();if(!v)return '';const x=PP308_CC.find(x=>ccLabel(x)===v||x[1]===v||x[2].toLowerCase()===v.toLowerCase()||('+'+x[3])===v||x[3]===v.replace('+',''));return x?x[0]:'';}
   function editCustomer(c,after,branch){
     const d=pop(`<h3>${c?'تعديل الزبون':'زبون جديد'}</h3><input id="f-n" placeholder="الاسم / الشركة" value="${$e(c?c.name:'')}"><input id="f-c" list="pp308-cl" placeholder="🌍 البلد — اكتب اسمه أو رمزه (+971)" value="${c&&c.country&&ccOf(c.country)?$e(ccLabel(ccOf(c.country))):''}"><datalist id="pp308-cl">${PP308_CC.map(x=>`<option value="${$e(ccLabel(x))}">`).join('')}</datalist><input id="f-p" placeholder="📱 الرقم (اختياري) مع رمز البلد +961…" dir="ltr" value="${$e(c?c.phone:'')}"><div class="mu" style="margin:-2px 0 6px">🏢 الفرع اللي بيتابعه:</div><select id="f-b"><option value="LB">لبنان – بيروت</option><option value="SY">سوريا – دمشق</option></select><textarea id="f-t" placeholder="ملاحظات (اختياري)">${$e(c?c.notes||'':'')}</textarea><div class="row" style="display:flex;gap:8px;margin-top:8px"><button class="btn" data-y="ok" style="flex:1">💾 حفظ</button><button class="btn o" data-y="no" style="flex:1">إلغاء</button></div>`);
