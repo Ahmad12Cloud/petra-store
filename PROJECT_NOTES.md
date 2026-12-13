@@ -333,3 +333,11 @@
 - Quote table: Unit Price & Total right-aligned (like big companies), rest centred.
 - Solar No. cell: numbers fixed in one column (22px), category centred beside.
 - Per-line weight/colour: item.st {w:'b'|'n', c:'k'|'r'|'b'|'g'|'y'}; bar in /i/ editor (#stb, sticky under toolbar on focus) and in solar editor footer (#smst). Rendered via stSty() on td.it.
+
+## V313 (13 Dec 2026) — customers safety, search, staff activity, trash "never"
+- Customer row: separate «✏️ تعديل» and «🗑️ حذف الزبون» (owner). Delete = explicit confirm, sent quotes → trash with same timestamp, drafts kept, 8s «↩️ تراجع» toast.
+- Deleting a quotation never deletes the customer (standing rule).
+- Trash tab: «👥 زباين محذوفين» section with ↩️ رجّع (restores customer + quotes trashed at deleted_at).
+- Smart search (cMatch): name/company or phone digits in any form (+961…, 00961…, local). Picker rows show flag, phone, quote count, last quote date.
+- 🔔 owner bell: staff-written/edited sent quotes (prepared_by ≠ owner); «✓ راجعته» sets reviewed_at. DB: reviewed_at, edited_at (trigger pp_inv_edited).
+- Trash days: 30/60/90/custom/♾️ never (0 = never, now default). pp_trash_purge returns 0 when 0; customers purged only after the period.
