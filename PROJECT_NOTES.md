@@ -370,3 +370,7 @@
 - ☀️ editor: «🏷️ ＋ إضافة حسم» / «🧾 ＋ إضافة TVA» → adjPop; breakdown above total (#sm-adj); smTot = calc(v).total.
 - Back arrow in ☀️ preview returns to the editor at the saved scroll (S.smScroll); back in the editor saves and exits.
 - i/: footer .ft2 — Beirut | «للتواصل معنا» (Facebook, Instagram, TikTok, YouTube, store cart icons + website + email, all links) | Damascus | QR (link). Same height. html2pdf enableLinks:true.
+
+## V319 (13 Dec 2026) — full app test + fix
+- Fix: customer phone typed with spaces (e.g. «+961 70 111 222») was dropped on save (regex needed 5 consecutive digits). Now counts digits. No real customer was affected (checked).
+- Full end-to-end test on the real backend with temp staff (rep + full): invite + phone check + own password, new customer (country auto), ☀️ quote + discount, preview/back, save, search by number, full-role tabs, hand-over «↩️ رجّعها», staff bell, send (PPE number + WhatsApp text), public page (no INVOICE), footer links, PDF download, trash «حذفه/كتبه» + still opens for customer + restore, delete customer + undo, EN, device approval. All passed. Temp data deleted, PPE counter reset to 9.
