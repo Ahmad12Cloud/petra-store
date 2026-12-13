@@ -310,3 +310,11 @@
 
 ## V307
 - ☀️ Solar quotation (smart mode): FAB «☀️ عرض طاقة شمسية». Big rows: icon + name/details (LTR, left) + qty + price; ✕ per row; ＋ إضافة بند → icon picker (pp_icons). Owner long-press icon → change image (upload to icons/), emoji, rename, delete; ＋ new icon. Translation chip with ✕ (no translation). 👁️ معاينة PDF → /i/?edit=1&view=1 (standard quotation, read-only) with ✎ تعديل / 💾 حفظ / 📤 مشاركة / 🗑️ حذف. Smart = S.cur.smart or any item.ic. Autosave covers smart editor.
+
+## V308 (the 12 quotation edits)
+- Numbering PPE-0010 (Orbitron font, /brand/fonts), shared counter.
+- Quote page: CLIENT/ORDER rows aligned (grid), smaller company box; QR centred, bigger, «تابع متجرنا»; «⬇️ تحميل PDF» (self-hosted /vendor/html2pdf) + «🖨️ طباعة»; og:description emptied.
+- WhatsApp text: 3 lines (name 👋 / number · total / link).
+- Editor: 👁️ معاينة (read-only standard view), save toast visible above overlay, translation chip with ✕ (item.notr), Arabic digits + kg->kW fix.
+- Customers: country (datalist + auto from phone code; Syria = green flag svg), phone optional, owner 🗑️ delete (soft, deleted_at; quotes -> trash, drafts deleted).
+- 🗑️ Trash tab (owner): 30/60 days (pp_kv), restore, delete forever; purge on owner load via pp_trash_purge().
