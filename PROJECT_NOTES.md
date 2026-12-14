@@ -466,3 +466,10 @@
 - Owner's phone: server push accepted by FCM but nothing shown (only Chrome's own «Petra Quotes – copy URL» card). Added: app calls registration.update() on open (gets the V329 push handler); «تجربة» now also asks the service worker to show a local notification → tells apart «phone can't display» vs «push not reaching the worker».
 - Notification text (pp-push v3): «🔧 عندك موعد تركيب مع <customer> · <place>» / «⏰ 17:13 · PPE-0011 · note».
 - Tap on the notification → 🔧 tab with that appointment highlighted (SW postMessage pp335 / #ins=<id> when the app was closed).
+
+## V336 (14 Dec 2026) — WhatsApp reminders (CallMeBot)
+- Web push still not displayed on the owner's phone (Chrome-installed web app; not listed as its own Android app). Owner chose WhatsApp reminders.
+- pp_wa_bot (email pk, phone, apikey; RLS own; service_role read). 🔧 tab card «💬 تذكير المواعيد على الواتساب»: button opens wa.me/34684734044 with «I allow callmebot to send me messages» (bot number from callmebot.com/?p=4333, 14 Dec 2026) → bot replies with APIKEY → user saves phone + key → «تجربة».
+- pp-push v4: on a due appointment also sends WhatsApp via api.callmebot.com/whatsapp.php to the assignee's saved number: «🔧 *عندك موعد تركيب* مع … · ⏰ … · PPE-… · 📝 … + link /q/#ins=<id>». Mode watest (user JWT).
+- Tested with a fake key: server reaches CallMeBot (echo page returned), test rows deleted. Real delivery needs the owner's activation.
+- CallMeBot free API = personal use, third-party: customer name/place pass through it. Official WhatsApp Business API later if needed.
