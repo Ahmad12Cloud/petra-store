@@ -1,5 +1,5 @@
 // pp-push — V329: phone notifications for installation appointments (Petra Quotes)
-// modes: init (create/return public key) · cron (send due reminders; x-cron secret) · act (snooze/done from the notification; HMAC token) · testme (send a test to the caller's own phones; user JWT) · test (x-cron + raw subscription)
+// modes: init (create/return public key) · cron (send due reminders; x-cron secret) · act (snooze/done from the notification; HMAC token) · testme (send a test to the caller's own phones; user JWT) · test (x-cron + raw subscription) · watest (V336: WhatsApp test via CallMeBot; user JWT)
 import webpush from "npm:web-push@3.6.7";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
@@ -36,6 +36,10 @@ async function send(s: Sub, payload: unknown) {
   try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(payload), { TTL: 3600, urgency: "high" }); return "ok"; }
   catch (e) { const x = e as { statusCode?: number; body?: string; message?: string }; const c = x.statusCode; const why = (c || "") + " " + String(x.body || x.message || "").slice(0, 160) + " @" + new URL(s.endpoint).host; console.log("push fail", why); if (c === 410) { await db("pp_push_subs?endpoint=eq." + encodeURIComponent(s.endpoint), { method: "DELETE" }); return "gone " + why; } return "err " + why; }
 }
+async function wa(w: { phone: string; apikey: string }, text: string) {
+  try { const r = await fetch("https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(w.phone) + "&apikey=" + encodeURIComponent(w.apikey) + "&text=" + encodeURIComponent(text)); const t = (await r.text()).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); return (r.ok && !/error|invalid|wrong|blocked/i.test(t) ? "ok " : "err ") + t.slice(0, 140); }
+  catch (e) { return "err " + (e as Error).message; }
+}
 const hm = (t: string) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Beirut" });
 
 Deno.serve(async req => {
@@ -58,6 +62,9 @@ Deno.serve(async req => {
         const p = { t: "inst", id: r.id, tok: await tok(r.id), title: "🔧 عندك موعد تركيب مع " + (r.customer || "زبون") + (r.place ? " · " + r.place : ""), body: ["⏰ " + hm(r.at), r.number, r.note].filter(Boolean).join(" · ") };
         const res = [];
         for (const s of subs) res.push(await send(s, p));
+        /* V336: WhatsApp reminder through CallMeBot (personal free API) for whoever set it up */
+        const wb: { phone: string; apikey: string }[] = to ? await db("pp_wa_bot?select=phone,apikey&email=eq." + encodeURIComponent(to)) : [];
+        for (const w of wb) res.push("wa " + await wa(w, "🔧 *عندك موعد تركيب* مع " + (r.customer || "زبون") + (r.place ? " · " + r.place : "") + "\n⏰ " + hm(r.at) + (r.number ? " · " + r.number : "") + (r.note ? "\n📝 " + r.note : "") + "\nhttps://petrapowerstore.com/q/#ins=" + r.id));
         await db("pp_installs?id=eq." + r.id, { method: "PATCH", body: JSON.stringify({ notified_at: new Date().toISOString() }) });
         out.push({ id: r.id, to, sent: res });
       }
@@ -80,6 +87,14 @@ Deno.serve(async req => {
       const res = [];
       for (const s of subs) res.push(await send(s, { t: "test", title: "🔔 Petra Quotes", body: "الإشعارات شغّالة ✓" }));
       return J({ phones: subs.length, res });
+    }
+    if (body.mode === "watest") {
+      const u = await fetch(URL_ + "/auth/v1/user", { headers: { apikey: SRK, Authorization: req.headers.get("authorization") || "" } });
+      if (!u.ok) return J({ error: "login" }, 401);
+      const email = String((await u.json()).email || "").toLowerCase();
+      const wb: { phone: string; apikey: string }[] = await db("pp_wa_bot?select=phone,apikey&email=eq." + encodeURIComponent(email));
+      if (!wb.length) return J({ r: "none" });
+      return J({ r: await wa(wb[0], "🔔 *Petra Quotes*\nتذكير الواتساب شغّال ✓") });
     }
     return J({ error: "mode" }, 400);
   } catch (e) { return J({ error: (e as Error).message }, 500); }
