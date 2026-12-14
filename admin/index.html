@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V333">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V334">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1467,7 +1467,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V333';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V334';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -10393,7 +10393,7 @@ function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location
     S.drafts=inv.filter(i=>i.status==='draft');S.sent=inv.filter(i=>i.status==='sent');S.customers=cus;S.payments=pay;S.trash=inv.filter(i=>i.status==='trash');if(own()&&!S.purged){S.purged=1;api('/rest/v1/rpc/pp_trash_purge',{method:'POST',body:'{}'}).catch(()=>{});api('/rest/v1/pp_kv?k=eq.trash_days&select=v').then(r=>{S.tdays=Number(r&&r[0]&&r[0].v)||0;}).catch(()=>{});}
     S.dcust=full()?await api('/rest/v1/pp_customers?select=*&deleted_at=not.is.null&order=deleted_at.desc').catch(()=>[]):[];
     if(full())await teamLoad();
-    await instLoad();
+    await instLoad();pushHeal();
     if(qrole()&&!sup()&&S.myLead===undefined){S.myLead=null;rpc('pp_my_lead',{}).then(r=>{S.myLead=(r&&r[0])||null;}).catch(()=>{});}
   }
   function shell(title,body,back){
@@ -10501,6 +10501,12 @@ function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location
   const pushOK=()=>('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
   const u8=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0));};
   async function pushSub(){try{if(!pushOK()||Notification.permission!=='granted')return null;const r=await navigator.serviceWorker.getRegistration();return r?await r.pushManager.getSubscription():null;}catch(_){return null}}
+  /* V334: self-healing — every app open: if notifications are allowed, make sure this phone has a subscription and the server has it (site data cleared / logout / server removed it) + ask the browser to keep the app's storage */
+  async function pushHeal(){if(S.pushHealed||!pushOK()||Notification.permission!=='granted'||!instOk())return;S.pushHealed=1;
+    try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
+      let reg=await navigator.serviceWorker.getRegistration();if(!reg)reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+      let s=await reg.pushManager.getSubscription();if(!s){const pub=await rpc('pp_push_pub',{});s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(pub)});}
+      const j=s.toJSON();await api('/rest/v1/pp_push_subs?on_conflict=endpoint',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,email:meEmail(),ua:navigator.userAgent.slice(0,160)})});S.pushK='on';}catch(err){console.warn('pushHeal',err);S.pushHealed=0;}}
   async function pushRefresh(){const s=await pushSub();const k=s?'on':(pushOK()?(Notification.permission==='denied'?'denied':'off'):'no');if(k!==S.pushK){S.pushK=k;if(S.tab==='ins'&&document.querySelector('#pp280 .tabs')&&!document.getElementById('pp280-pop'))home();}}
   function pushH(){const k=S.pushK||'off';
     if(k==='on')return `<div class="cd i329"><div class="row"><b>🔔 إشعارات التركيب مفعّلة على هالتلفون ✓</b><span class="sp"></span><button class="btn o" data-x="pushtest" style="padding:6px 10px">تجربة</button></div></div>`;
@@ -10511,7 +10517,7 @@ function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location
     try{const p=await Notification.requestPermission();if(p!=='granted'){await pushRefresh();home();note('ما انسمحت الإشعارات');return;}
       let reg=await navigator.serviceWorker.getRegistration();if(!reg)reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
       const pub=await rpc('pp_push_pub',{});if(!pub)throw new Error('key');
-      let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(pub)});
+      let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(pub)});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
       const j=s.toJSON();await api('/rest/v1/pp_push_subs?on_conflict=endpoint',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,email:meEmail(),ua:navigator.userAgent.slice(0,160)})});
       S.pushK='on';home();note('🔔 انفعّلت ✓ — كبوس «تجربة»');}catch(err){note('ما انفعّلت: '+err.message);}}
   async function pushTest(){try{const reg=await navigator.serviceWorker.getRegistration();const s=reg&&await reg.pushManager.getSubscription();if(!s){S.pushK='off';home();note('كبوس «فعّل الإشعارات» من جديد');return;}
