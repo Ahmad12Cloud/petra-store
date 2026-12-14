@@ -270,7 +270,7 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
       if(!tr)chipFor(k);
       td[2].setAttribute('contenteditable','true');td[2].dataset.k=k;td[2].dataset.f='qty';td[2].inputMode='numeric';td[2].textContent=it.qty;
       td[3].setAttribute('contenteditable','true');td[3].dataset.k=k;td[3].dataset.f='price';td[3].inputMode='decimal';td[3].textContent=Number(it.price)?it.price:'';td[3].dataset.ph='0';});
-    app.querySelector('table').insertAdjacentHTML('beforeend','<tr class="ad"><td colspan="5"><button data-a="add">'+E('＋ سطر جديد','＋ New line')+'</button><button data-a="store">'+E('🛒 من المتجر','🛒 From store')+'</button><button data-a="note">'+E('📝 نوت','📝 Note')+'</button><button data-a="adj">'+E('🏷️ حسم','🏷️ Discount')+'</button></td></tr>');
+    app.querySelector('table').insertAdjacentHTML('beforeend','<tr class="ad"><td colspan="5"><button data-a="add">'+E('＋ سطر جديد','＋ New line')+'</button><button data-a="store">'+E('🛒 من المتجر','🛒 From store')+'</button><button data-a="inst">'+E('🔧 تركيب','🔧 Installation')+'</button><button data-a="note">'+E('📝 نوت','📝 Note')+'</button><button data-a="adj">'+E('🏷️ حسم','🏷️ Discount')+'</button></td></tr>');
     app.querySelector('table').insertAdjacentHTML('afterend',(D.notes||[]).map((n,k)=>`<div class="qnote" style="background:${NC[n.c]||NC.w}"><button class="nx" data-a="rmnote" data-k="${k}">✕</button><div class="nd">${Object.keys(NC).map(c=>`<button data-a="col" data-k="${k}" data-c="${c}" class="${(n.c||'w')===c?'on':''}" style="background:${NC[c]}"></button>`).join('')}</div><b>Note / <span class="ar">ملاحظة</span>:</b><span contenteditable="true" data-n="${k}" data-ph="${E('اكتب الملاحظة…','Write the note…')}">${esc(n.t||'').replace(/\n/g,'<br>')}</span></div>`).join(''));
     app.querySelectorAll('.strip > div:first-child b, .info .cl b').forEach(b=>{b.classList.add('pick');b.dataset.a='cust';});
     fit();
@@ -302,6 +302,7 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
   document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=+b.dataset.k;
     if(a==='rm'){D.items.splice(k,1);render();chg();}
     else if(a==='add')addRow();
+    else if(a==='inst'){/* V327: installation line — تركيب / Installation, price typed by hand */D.items.push({custom:true,name:'تركيب',name_en:'Installation',brand:'',spec:'Installation',code:'',img:'',qty:1,price:0,notr:true});render(`[data-k="${D.items.length-1}"][data-f="price"]`);chg();}
     else if(a==='pv'){clearTimeout(tm);post({t:'chg',items:D.items,notes:D.notes});PV=true;render();}
     else if(a==='pvx'){PV=false;render();}
     else if(a==='notr'){D.items[k].notr=true;b.closest('.sgw')?.remove();chg();}

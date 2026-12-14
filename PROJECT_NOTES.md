@@ -416,3 +416,7 @@
 - Quotes home: tab «🔧 التركيبات» (owner/full/installs) grouped by day + «✅ تمّت (آخر 30 يوم)»; when an appointment is due (at or snooze_until ≤ now) the tab flashes gold with a count and a flashing card on top of every quotes list: ⏰ بعد ½ ساعة / ⏰ بعد ساعة / ✅ تم التركيب. Re-checks every 30 s while the list is open.
 - EN phrases added via PP304_T.push (end of the dictionary).
 - Next (V327): team toggle «🔧 التركيبات» per employee + «🔧 تركيب» line button in the classic editor. Later: push notifications.
+
+## V327 (14 Dec 2026)
+- Team: staff edit/new form has «🔧 التركيبات» checkbox → perms.installs (team card pill «🔧 تركيبات»). Staff with it get the 🔧 tab with only appointments assigned to them, and appear in the «المسؤول» list.
+- Classic editor (/i/?edit=1): button «🔧 تركيب» adds a line تركيب / Installation (qty 1), cursor goes straight to the price. Tested in the editor at 412px.
