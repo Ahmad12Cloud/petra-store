@@ -447,3 +447,8 @@
 ## V331 (14 Dec 2026) — fixes after first phone test
 - Push test on the owner's phone: server got 404/410 («gone») from the push service and deleted the subscription; app still showed «مفعّلة» (browser kept its local subscription). Now: «تجربة» re-saves this phone's subscription first, then shows the real result; on «gone» it unsubscribes and shows «فعّل» again. pp-push v2 returns the push-service status/body + host, deletes only on 410.
 - 🔧 tab: «📅 موعد تركيب جديد» (owner/full) → pick a sent quotation → same appointment form (the «حوّل للتركيب» button inside a sent quote stays too).
+
+## V332 (14 Dec 2026)
+- Appointment save: the server save (201) is the only thing that can show «ما انحفظ»; refreshing the list afterwards is wrapped separately (owner saw «ما انحفظ» although the row was saved — confirmed in logs: POST pp_installs 201).
+- Countdown on each planned appointment: «⏳ باقي 4 أيام · 3 ساعات» / «باقي 45 دقيقة» / «⏰ هلّق» (English in EN mode), refreshed every 30 s in place.
+- Push check: server test to the owner's current FCM subscription returned «ok» (FCM accepted). If nothing shows on the phone, the phone side (service worker / Chrome notification settings) is the cause.
