@@ -473,3 +473,7 @@
 - pp-push v4: on a due appointment also sends WhatsApp via api.callmebot.com/whatsapp.php to the assignee's saved number: «🔧 *عندك موعد تركيب* مع … · ⏰ … · PPE-… · 📝 … + link /q/#ins=<id>». Mode watest (user JWT).
 - Tested with a fake key: server reaches CallMeBot (echo page returned), test rows deleted. Real delivery needs the owner's activation.
 - CallMeBot free API = personal use, third-party: customer name/place pass through it. Official WhatsApp Business API later if needed.
+
+## V337 (14 Dec 2026)
+- While an input in the quotes app has focus (#pp280.typing): floating «☀️ عرض طاقة شمسية / ＋ عرض أسعار جديد» and the flashing appointment banner are hidden so the field and keyboard stay visible. Floating buttons never show on the 🔧 tab.
+- WhatsApp card: labels above the fields — «📱 رقم الواتساب تبعك (نفس الرقم يلّي بعتت منه رسالة التفعيل)» / «🔑 APIKEY».
