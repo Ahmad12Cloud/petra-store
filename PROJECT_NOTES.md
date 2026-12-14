@@ -477,3 +477,10 @@
 ## V337 (14 Dec 2026)
 - While an input in the quotes app has focus (#pp280.typing): floating «☀️ عرض طاقة شمسية / ＋ عرض أسعار جديد» and the flashing appointment banner are hidden so the field and keyboard stay visible. Floating buttons never show on the 🔧 tab.
 - WhatsApp card: labels above the fields — «📱 رقم الواتساب تبعك (نفس الرقم يلّي بعتت منه رسالة التفعيل)» / «🔑 APIKEY».
+
+## V338 (14 Dec 2026) — Telegram bot replaces CallMeBot
+- CallMeBot removed completely: table pp_wa_bot dropped (with its data), app card and server code gone.
+- Telegram: pp_tg_link (email → chat_id, RLS own select/delete), pp_tg_codes (one-time link codes, 30 min, service_role only). Bot token / webhook secret / bot username in pp_push_keys (tg, tgsec, tgname); rpc pp_tg_name() public username only.
+- pp-push v5: tgsetup (owner JWT + token → getMe, setWebhook with secret_token), tglink (deep link t.me/<bot>?start=<code>), tgtest; webhook ?tg=1 (checks X-Telegram-Bot-Api-Secret-Token): /start <code> links the chat; buttons snz30/snz60/done update pp_installs (only the assignee / creator / owner), answer + edit the message. Cron sends the reminder with buttons + «📄 افتح بالتطبيق».
+- 🔧 tab card: owner without bot → Token field «اربط البوت»; user → «🤖 ربط تيليغرام» (polls until linked) / linked → «تجربة» + «فكّ».
+- Pending: owner creates the bot in @BotFather (laptop session) and pastes the token.
