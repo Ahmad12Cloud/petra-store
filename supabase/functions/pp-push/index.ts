@@ -34,7 +34,7 @@ async function tok(id: string) {
 type Sub = { endpoint: string; p256dh: string; auth: string };
 async function send(s: Sub, payload: unknown) {
   try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(payload), { TTL: 3600, urgency: "high" }); return "ok"; }
-  catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) { await db("pp_push_subs?endpoint=eq." + encodeURIComponent(s.endpoint), { method: "DELETE" }); return "gone"; } return "err " + (c || (e as Error).message); }
+  catch (e) { const x = e as { statusCode?: number; body?: string; message?: string }; const c = x.statusCode; const why = (c || "") + " " + String(x.body || x.message || "").slice(0, 160) + " @" + new URL(s.endpoint).host; console.log("push fail", why); if (c === 410) { await db("pp_push_subs?endpoint=eq." + encodeURIComponent(s.endpoint), { method: "DELETE" }); return "gone " + why; } return "err " + why; }
 }
 const hm = (t: string) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Beirut" });
 

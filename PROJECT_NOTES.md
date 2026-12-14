@@ -443,3 +443,7 @@
 ## V330 (14 Dec 2026) — small batch
 - Language: PP304_LANG() — a saved choice (pp303-lang) wins; with no saved choice the app follows the phone (navigator.language ar* → Arabic, anything else → English). Tested with en-US / ar-LB / fr-FR.
 - Open quote: no more «Valued Customer / عميلنا العزيز». New column pp_invoices.to_name; send-without-customer popup has «الاسم على العرض (اختياري)»; pp_public_invoice shows customer = company / name / to_name, else «—». Sent open quote: «✏️ الاسم على العرض» (same link). Tested in a rolled-back transaction.
+
+## V331 (14 Dec 2026) — fixes after first phone test
+- Push test on the owner's phone: server got 404/410 («gone») from the push service and deleted the subscription; app still showed «مفعّلة» (browser kept its local subscription). Now: «تجربة» re-saves this phone's subscription first, then shows the real result; on «gone» it unsubscribes and shows «فعّل» again. pp-push v2 returns the push-service status/body + host, deletes only on 410.
+- 🔧 tab: «📅 موعد تركيب جديد» (owner/full) → pick a sent quotation → same appointment form (the «حوّل للتركيب» button inside a sent quote stays too).
