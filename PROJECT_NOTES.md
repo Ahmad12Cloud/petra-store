@@ -391,3 +391,10 @@
 
 ## V322 (13 Dec 2026)
 - Quotation footer: QR now has equal space between the divider and the page edge (26px each side).
+
+## V323 (14 Dec 2026) — batch: compact solar editor, palette toggle, login language, draft delete, install button
+- ☀️ editor ~20% smaller (rows, icon, qty/price, chips, add/discount buttons). Footer = one row: 🎨 | total | 👁️ preview (preview hidden while typing). Colour/bold bar only when 🎨 is on (localStorage pp323-pal).
+- New item from the picker → its details field is focused and centred; tapping a row (not a field) focuses its details; row re-centres when the keyboard opens (visualViewport resize).
+- Invite screen + quotes login modal: ع / EN toggle; password fields LTR (class pp323-ltr, placeholder keeps page direction); phone left-aligned. Fix: «اكتب رقم تلفونك الصحيح أوّل» no longer shows when «احفظ وادخل» is pressed while the phone check is still running (chk returns the pending promise).
+- Drafts tab: 🗑️ per draft (own drafts, or sup/full/owner) → trash + 8s undo. Trash «↩️ رجّعه» puts a draft (no number) back to drafts, not to sent.
+- Install: /q/ keeps the Android `beforeinstallprompt` (window.ppBIP) and forwards pp-bip / pp-installed to the iframe. Banner «📲 تنزيل» above the tabs (hidden when standalone, installed or ✕). iPhone → 4-step sheet. Invite success screen gets the same button.
