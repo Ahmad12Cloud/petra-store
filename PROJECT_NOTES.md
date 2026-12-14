@@ -433,3 +433,9 @@
 - pp_push_subs (endpoint, p256dh, auth, email; RLS own email).
 - cron «petra-install-push» every minute → pp_push_tick(): calls pp-push only when an appointment is due and not yet notified for that due time.
 - Tested: cron → function → encrypted push POST (201 «ok») → notified_at set; act snooze ok; wrong token → forbidden. Test rows deleted.
+
+## V329 step 2 (14 Dec 2026) — push notifications, APP side
+- 🔧 tab top card: «🔔 فعّل الإشعارات» → Notification permission → admin/sw.js push subscription (public key from rpc pp_push_pub) → upsert pp_push_subs (own email). When on: «🔔 مفعّلة ✓» + «تجربة» (pp-push mode testme). Denied / unsupported states explained (iPhone: must be on home screen).
+- admin/sw.js (V329 block at the end): push → notification (rtl, tag per appointment, requireInteraction) with 2 buttons «⏰ بعد ½ ساعة» / «✅ تم التركيب» → POST pp-push act with HMAC tok; tapping the body opens/focuses /q/.
+- App reloads installs when it comes back to the foreground (visibilitychange).
+- Android shows max 2 action buttons; iPhone shows none (tap opens the app).

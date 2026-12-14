@@ -13,3 +13,12 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(IMG).then(ca=>ca.put(r,c).then(()=>ca.keys()).then(ks=>{const extra=ks.length-400;for(let i=0;i<extra;i++)ca.delete(ks[i]);}));}return res;})));
   }
 });
+/* V329: installation reminders — push from pp-push; buttons ⏰ ½ ساعة / ✅ تم التركيب work from the notification bar */
+const PPF='https://akkshuvvgjqkattbxvvk.supabase.co/functions/v1/pp-push';
+self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(_){d={title:'Petra Quotes',body:e.data?e.data.text():''}}
+  const o={body:d.body||'',icon:'/q/icon-192.png',badge:'/q/icon-192.png',dir:'rtl',lang:'ar',data:d,tag:d.id?'inst-'+d.id:'pp-test',renotify:true,requireInteraction:d.t==='inst',vibrate:[200,100,200]};
+  if(d.t==='inst')o.actions=[{action:'snz30',title:'⏰ بعد ½ ساعة'},{action:'done',title:'✅ تم التركيب'}];
+  e.waitUntil(self.registration.showNotification(d.title||'Petra Quotes',o));});
+self.addEventListener('notificationclick',e=>{const d=e.notification.data||{};e.notification.close();
+  if(d.t==='inst'&&(e.action==='snz30'||e.action==='done')){e.waitUntil(fetch(PPF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'act',id:d.id,tok:d.tok,act:e.action})}).catch(()=>{}));return;}
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs.find(x=>x.url.includes('/q/')||x.url.includes('/admin/'));if(c)return c.focus();return self.clients.openWindow('/q/');}));});
