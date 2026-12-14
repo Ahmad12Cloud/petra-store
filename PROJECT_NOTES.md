@@ -461,3 +461,8 @@
 - Finding: 17:00 appointment → pp-push ran (notified_at set) but the phone's subscription answered 410 and was removed; at the same time the owner was logged out → the phone's site data for petrapowerstore.com was cleared (that also kills push subscriptions).
 - pushHeal(): on every app open (after instLoad), if notification permission is already «granted», re-subscribe silently if needed and upsert to pp_push_subs; also navigator.storage.persist() to ask Chrome not to clear the app's data.
 - pp_push_tick: pg_net timeout 30 s (5 s default cut the response while the function was still sending).
+
+## V335 (14 Dec 2026)
+- Owner's phone: server push accepted by FCM but nothing shown (only Chrome's own «Petra Quotes – copy URL» card). Added: app calls registration.update() on open (gets the V329 push handler); «تجربة» now also asks the service worker to show a local notification → tells apart «phone can't display» vs «push not reaching the worker».
+- Notification text (pp-push v3): «🔧 عندك موعد تركيب مع <customer> · <place>» / «⏰ 17:13 · PPE-0011 · note».
+- Tap on the notification → 🔧 tab with that appointment highlighted (SW postMessage pp335 / #ins=<id> when the app was closed).

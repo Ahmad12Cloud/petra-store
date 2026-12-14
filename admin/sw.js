@@ -21,4 +21,6 @@ self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(_)
   e.waitUntil(self.registration.showNotification(d.title||'Petra Quotes',o));});
 self.addEventListener('notificationclick',e=>{const d=e.notification.data||{};e.notification.close();
   if(d.t==='inst'&&(e.action==='snz30'||e.action==='done')){e.waitUntil(fetch(PPF,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'act',id:d.id,tok:d.tok,act:e.action})}).catch(()=>{}));return;}
-  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs.find(x=>x.url.includes('/q/')||x.url.includes('/admin/'));if(c)return c.focus();return self.clients.openWindow('/q/');}));});
+  /* V335: tapping the notification opens the 🔧 tab on that appointment */
+  const id=d.t==='inst'?d.id:'';e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{cs.forEach(c=>{try{c.postMessage({pp335:'ins',id})}catch(_){}});const top=cs.find(x=>x.url.includes('/q/'))||cs.find(x=>x.url.includes('/admin/'));if(top&&top.focus)return top.focus();return self.clients.openWindow('/q/'+(id?'#ins='+id:''));}));});
+self.addEventListener('message',e=>{if(e.data&&e.data.pp335==='local')self.registration.showNotification('🔔 Petra Quotes',{body:'تجربة من التلفون نفسه ✓',icon:'/q/icon-192.png',tag:'pp-local',dir:'rtl',lang:'ar',vibrate:[200,100,200]});});
