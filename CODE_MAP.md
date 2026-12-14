@@ -2,7 +2,7 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11035 lines · 1732.0 KB
+## admin/index.html — 11071 lines · 1742.2 KB
 
 ⛔ do not read (huge single lines): L10 (8.6 KB), L1420 (24.4 KB), L1455 (33.3 KB), L1458 (50.4 KB), L1919 (46.2 KB), L9496 (8.3 KB), L9536 (51.1 KB), L9570 (9.3 KB)
 
@@ -243,33 +243,35 @@
 | 9535–9601 | V252 | «من نحن» — «اعرف أكثر» on a card opens its full explanation in a botto | 80.3 KB |
 | 9602–9647 | V250 | owner panel «واجهة الصفحة الرئيسية» — text, colour, size and slider ph | 7.5 KB |
 | 9648–9651 | V304 | Petra Quotes language (ع / EN), per phone | 0.4 KB |
-| 9652–10080 | V321 | full English for the quotes app | 29.7 KB |
-| 10081–10258 | V280 | invoices (owner) + store orders as drafts + maintenance mode | 23.7 KB |
-| 10259–10263 | V313 | smart customer search, info, undo toast, staff activity feed | 0.9 KB |
-| 10264–10355 | V314 | team — invite links (staff picks own password), devices, reset links | 31.8 KB |
-| 10356–10377 | V320 | opening splash (owner sets text + seconds) | 8.9 KB |
-| 10378–10432 | V285 | discount + TVA are per invoice (never stored on the customer). adj={dt | 13.3 KB |
-| 10433–10436 | V300 | the editor IS the quotation — /i/?edit=1 in an iframe, talking by post | 0.7 KB |
-| 10437–10458 | V302 | never lose a quotation — local copy on every change + server autosave | 3.6 KB |
-| 10459–10475 | V307 | ☀️ Solar quotation — big & simple icon rows; same data, same standard | 5.6 KB |
-| 10476–10541 | V323 | compact solar editor, palette toggle, tap-to-write, draft delete, inst | 12.6 KB |
-| 10542–10551 | V312 | per-line weight & colour in the solar editor | 2.3 KB |
-| 10552–10623 | V325 | icon language — tap an icon, pick English or عربي; the chosen word is | 16.9 KB |
-| 10624–10662 | V308 | countries, trash bin, delete customer | 8.8 KB |
-| 10663–10678 | V298 | custom (non-store) line + my saved custom items | 3.5 KB |
-| 10679–10695 | V298 | drag ⇕ to resize a note box (finger or mouse) | 7.1 KB |
-| 10696–10699 | V299 | Petra Quotes mode (/q/ → /admin/?q=1): open quotations straight after | 2.8 KB |
-| 10700–10701 | V299 | a staff member who may only write quotations is sent to Petra Quotes | 0.3 KB |
-| 10702–10740 | V299 | staff password requests (owner) | 4.7 KB |
-| 10741–10867 | V297 | quotations list for this customer (accounting lives in the company sys | 19.0 KB |
-| 10868–10870 | V148 | customers can't long-press / drag-save product photos (screenshots sti | 0.3 KB |
-| 10871–10878 | V224 | size / price boxes all the same width, lined up under each other | 0.7 KB |
-| 10879–10890 | V226 | every card in a row ends on the same line — names may take 2 or 3 line | 0.9 KB |
-| 10891–10946 | V181 | auto-update. Checks version.json on open / return / every 5 min. Idle | 4.0 KB |
-| 10947–10956 | V225 | the "⚡ fill breaker sizes 2→63A" button shows only for breakers (قاطع | 1.1 KB |
-| 10957–10995 | V230 | trust editor — each brand / certificate / "why" line on its own with ✕ | 5.6 KB |
-| 10996–11030 | V279 | product page photos — swipe, arrows, dots and «1 من N» counter (Amazon | 3.3 KB |
-| 11031–11035 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
+| 9652–10069 | V321 | full English for the quotes app | 26.8 KB |
+| 10070–10081 | V326 |  | 4.1 KB |
+| 10082–10259 | V280 | invoices (owner) + store orders as drafts + maintenance mode | 23.7 KB |
+| 10260–10264 | V313 | smart customer search, info, undo toast, staff activity feed | 0.9 KB |
+| 10265–10356 | V314 | team — invite links (staff picks own password), devices, reset links | 31.8 KB |
+| 10357–10378 | V320 | opening splash (owner sets text + seconds) | 8.9 KB |
+| 10379–10435 | V285 | discount + TVA are per invoice (never stored on the customer). adj={dt | 13.6 KB |
+| 10436–10439 | V300 | the editor IS the quotation — /i/?edit=1 in an iframe, talking by post | 0.7 KB |
+| 10440–10461 | V302 | never lose a quotation — local copy on every change + server autosave | 3.6 KB |
+| 10462–10492 | V326 | 🔧 installations — schedule from a sent quotation, flashing reminder in | 8.5 KB |
+| 10493–10509 | V307 | ☀️ Solar quotation — big & simple icon rows; same data, same standard | 5.6 KB |
+| 10510–10575 | V323 | compact solar editor, palette toggle, tap-to-write, draft delete, inst | 12.6 KB |
+| 10576–10585 | V312 | per-line weight & colour in the solar editor | 2.3 KB |
+| 10586–10657 | V325 | icon language — tap an icon, pick English or عربي; the chosen word is | 16.9 KB |
+| 10658–10696 | V308 | countries, trash bin, delete customer | 8.8 KB |
+| 10697–10712 | V298 | custom (non-store) line + my saved custom items | 3.5 KB |
+| 10713–10729 | V298 | drag ⇕ to resize a note box (finger or mouse) | 7.1 KB |
+| 10730–10733 | V299 | Petra Quotes mode (/q/ → /admin/?q=1): open quotations straight after | 2.8 KB |
+| 10734–10735 | V299 | a staff member who may only write quotations is sent to Petra Quotes | 0.3 KB |
+| 10736–10775 | V299 | staff password requests (owner) | 4.8 KB |
+| 10776–10903 | V297 | quotations list for this customer (accounting lives in the company sys | 19.1 KB |
+| 10904–10906 | V148 | customers can't long-press / drag-save product photos (screenshots sti | 0.3 KB |
+| 10907–10914 | V224 | size / price boxes all the same width, lined up under each other | 0.7 KB |
+| 10915–10926 | V226 | every card in a row ends on the same line — names may take 2 or 3 line | 0.9 KB |
+| 10927–10982 | V181 | auto-update. Checks version.json on open / return / every 5 min. Idle | 4.0 KB |
+| 10983–10992 | V225 | the "⚡ fill breaker sizes 2→63A" button shows only for breakers (قاطع | 1.1 KB |
+| 10993–11031 | V230 | trust editor — each brand / certificate / "why" line on its own with ✕ | 5.6 KB |
+| 11032–11066 | V279 | product page photos — swipe, arrows, dots and «1 من N» counter (Amazon | 3.3 KB |
+| 11067–11071 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
 
 ## i/index.html — 328 lines · 50.5 KB
 

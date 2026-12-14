@@ -409,3 +409,10 @@
 - Picker: tapping an icon shows a small bar «English | عربي» above it; the chosen word goes into the line name. No English name (and dictionary has none) → Arabic straight away as before.
 - Owner long-press menu: «🔤 الاسم بالإنكليزي» to set/change the English name.
 - CODE_MAP.md + tools/codemap.py: index of sections (marker /* Vnnn) with line ranges and sizes — grep it, then read only the needed lines. Re-run after each release.
+
+## V326 (14 Dec 2026) — 🔧 installations (in-app reminder, no push yet)
+- DB: pp_installs (invoice_id, number, customer, place, at, assignee/assignee_email, note, status planned|done|cancel, snooze_until, done_at/by). RLS: pp_inst_all() = is_admin() or pp_q_full() → everything; staff with perms.installs → only rows assigned to them (select/update). tools: migration v326_installs.
+- Sent quotation popup: «📅 حوّل للتركيب» → form (customer, place, date, time, assignee = me + team with installs/full, note). Internal only.
+- Quotes home: tab «🔧 التركيبات» (owner/full/installs) grouped by day + «✅ تمّت (آخر 30 يوم)»; when an appointment is due (at or snooze_until ≤ now) the tab flashes gold with a count and a flashing card on top of every quotes list: ⏰ بعد ½ ساعة / ⏰ بعد ساعة / ✅ تم التركيب. Re-checks every 30 s while the list is open.
+- EN phrases added via PP304_T.push (end of the dictionary).
+- Next (V327): team toggle «🔧 التركيبات» per employee + «🔧 تركيب» line button in the classic editor. Later: push notifications.
