@@ -9818,7 +9818,7 @@ const PP304_T=[
 ['حسم','Discount'],
 ['إضافة حسم','Add discount'],
 ['إضافة TVA','Add TVA'],
-['التفاصيل / البراند','Details / brand'],
+['التفاصيل / البراند','Details / brand'],['نزّل Petra Quotes عتلفونك','Install Petra Quotes on your phone'],['أيقونة عالشاشة · بيفتح أسرع','Home-screen icon · opens faster'],['📲 تنزيل','📲 Install'],['📲 نزّل التطبيق','📲 Install the app'],['🗑️ انحذفت المسودة — راحت عالسلّة','🗑️ Draft deleted — moved to trash'],['رجعت ✓','Restored ✓'],['✅ انزل التطبيق — لاقيه عالشاشة','✅ App installed — find it on your home screen'],['📲 نزّل Petra Quotes عالآيفون','📲 Install Petra Quotes on iPhone'],['افتح الصفحة بـ','Open this page in'],['كبس زر المشاركة','Tap the Share button'],['تحت','at the bottom'],['اختار','Choose'],['«إضافة إلى الشاشة الرئيسية»','«Add to Home Screen»'],['كبس','Tap'],['«إضافة»','«Add»'],['فوق','at the top'],['التطبيق منزّل عندك — أو افتح ⋮ بـ Chrome ← «تثبيت التطبيق»','The app is installed — or open ⋮ in Chrome → «Install app»'],['بتروح عالسلّة وفيك ترجّعها من هونيك.','It goes to the trash and you can restore it from there.'],['بتروح عالسلّة عند الإدارة.','It goes to the trash (management can restore it).'],['الزبون ما بينحذف.','The customer is not deleted.'],['🗑️ تحذف هالمسودة؟','🗑️ Delete this draft?'],
 ['ضغطة مطوّلة على أي أيقونة: بدّل صورتها، غيّر اسمها، أو احذفها','Long-press any icon: change its picture, rename it, or delete it'],
 ['اسم البند الجديد','New item name'],
 ['مثلاً: عدّاد كهرباء','e.g. Electricity meter'],
@@ -10481,8 +10481,8 @@ function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location
 #pp280 .ins323 img{width:40px;height:40px;border-radius:10px;flex:none}#pp280 .ins323 b{display:block;color:#13213f;font-size:15px}#pp280 .ins323 small{color:#777;font-size:12px}
 #pp280 .ins323 .go{flex:none;border:0;border-radius:10px;padding:8px 12px;background:#13213f;color:#e8b53a;font:inherit;font-weight:900;font-size:14px;cursor:pointer}
 #pp280 .ins323 .x{position:absolute;top:-9px;left:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#999;color:#fff;font:900 11px Arial;padding:0;cursor:pointer}
-#pp280 .dd323{flex:none;width:40px;height:40px;border-radius:10px;border:1.5px solid #e5b1aa!important;background:#fdecec!important;font-size:18px;padding:0!important;margin-inline-end:8px;cursor:pointer}
-.pp323-ltr{direction:ltr;text-align:left}.pp323-ltr:placeholder-shown{direction:inherit;text-align:start}`+(QMODE?'#pp-dev-pass,#pp-dev-email{direction:ltr;text-align:left}#modal .pp-dev-login .pp304-lg{align-self:center;margin:0 auto 10px}#modal .pp-dev-login .pp304-lg button{font-size:14px;padding:5px 14px!important}#pp314-inv .pp304-lg button{font-size:14px;padding:4px 12px!important}':'');document.head.appendChild(c);})();
+#pp280 .btn.dd323{color:#c0392b!important;flex:none;width:40px;height:40px;border-radius:10px;border:1.5px solid #e5b1aa!important;background:#fdecec!important;font-size:18px;padding:0!important;margin-inline-end:8px;cursor:pointer}
+.pp323-ltr{direction:ltr;text-align:left;padding-left:46px!important}.pp323-ltr:placeholder-shown{direction:inherit;text-align:start}`+(QMODE?'#pp-dev-pass,#pp-dev-email{direction:ltr;text-align:left}#pp-dev-pass{padding-left:46px!important}#modal .pp-dev-login .pp304-lg{align-self:center;margin:0 auto 10px}#modal .pp-dev-login .pp304-lg button{font-size:14px;padding:5px 14px!important}#pp314-inv .pp304-lg button{font-size:14px;padding:4px 12px!important}':'');document.head.appendChild(c);})();
   const foc323=k=>{const row=document.querySelector(`#pp280 .smr[data-k="${k}"]`);const t=row&&row.querySelector('textarea[data-f=spec]');if(!t)return;t.focus({preventScroll:true});try{const n=t.value.length;t.setSelectionRange(n,n);}catch(_){}row.scrollIntoView({block:'center'});};
   document.addEventListener('focusin',e=>{const r=e.target.closest&&e.target.closest('#pp280 .smr');document.querySelectorAll('#pp280 .smr.f323').forEach(x=>{if(x!==r)x.classList.remove('f323')});if(r)r.classList.add('f323');if(e.target.closest&&e.target.closest('#pp280 .sm'))document.querySelector('#pp280 .smf')?.classList.add('typing');});
   document.addEventListener('focusout',e=>{if(!(e.target.closest&&e.target.closest('#pp280 .sm')))return;setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#pp280 .sm'))return;document.querySelector('#pp280 .smf')?.classList.remove('typing');document.querySelectorAll('#pp280 .smr.f323').forEach(x=>x.classList.remove('f323'));},150);});
@@ -10504,7 +10504,7 @@ function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location
     if(a==='inst'){doInstall323();return;}
     if(a==='instx'){try{localStorage.setItem('pp323-instx','1')}catch(_){}t.closest('.ins323')?.remove();return;}
     if(a==='ddel'){const i=(S.drafts||[]).find(x=>x.id===t.dataset.id);if(!i)return;const c=custOf(i.customer_id);
-      if(!confirm('🗑️ تحذف مسودة '+(c?c.name:'')+'؟\n\nبتروح عالسلّة'+(sup()?' وفيك ترجّعها من هونيك.':' عند الإدارة.')+'\nالزبون ما بينحذف.'))return;
+      if(!confirm('🗑️ تحذف '+(c?'مسودة '+c.name:'هالمسودة')+'؟\n\nبتروح عالسلّة'+(sup()?' وفيك ترجّعها من هونيك.':' عند الإدارة.')+'\nالزبون ما بينحذف.'))return;
       try{await api('/rest/v1/pp_invoices?id=eq.'+i.id,{method:'PATCH',body:JSON.stringify({status:'trash',trashed_at:new Date().toISOString(),trashed_by:meWho().by})});await load();home();
         undoToast('🗑️ انحذفت المسودة — راحت عالسلّة',async()=>{try{await api('/rest/v1/pp_invoices?id=eq.'+i.id,{method:'PATCH',body:JSON.stringify({status:'draft',trashed_at:null,trashed_by:null})});await load();home();note('رجعت ✓');}catch(err){note(err.message)}});}catch(err){note(err.message)}}});
 
