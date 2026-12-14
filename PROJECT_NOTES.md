@@ -403,3 +403,9 @@
 - ☀️ editor: the row being written always moves to the top of the list (up323: scrolls .sm so the row sits 10px under its top, repeated at 120/300/600/900 ms while the keyboard animates; .sm.kb323 adds 75vh bottom room so even the last row can go up). Runs on new item, on tapping any row, and on viewport/keyboard resize.
 - /q/ viewport meta: interactive-widget=resizes-content → on Android the keyboard shrinks the app, so the total bar sits above the keyboard.
 - Tested on the real backend with a temp staff at 412×915 (+ keyboard simulated at 520px high): 7 new rows, each landed at the top. Temp data deleted.
+
+## V325 (14 Dec 2026) — icon language (☀️ editor)
+- DB: pp_icons.name_en (filled: Inverter, Battery, Solar Panels, Mounting Structure, Cables, AC/DC Panel, Accessories, Installation).
+- Picker: tapping an icon shows a small bar «English | عربي» above it; the chosen word goes into the line name. No English name (and dictionary has none) → Arabic straight away as before.
+- Owner long-press menu: «🔤 الاسم بالإنكليزي» to set/change the English name.
+- CODE_MAP.md + tools/codemap.py: index of sections (marker /* Vnnn) with line ranges and sizes — grep it, then read only the needed lines. Re-run after each release.
