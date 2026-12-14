@@ -55,7 +55,7 @@ Deno.serve(async req => {
       for (const r of due) {
         const to = (r.assignee_email || r.created_by || "").toLowerCase();
         const subs: Sub[] = to ? await db("pp_push_subs?select=endpoint,p256dh,auth&email=eq." + encodeURIComponent(to)) : [];
-        const p = { t: "inst", id: r.id, tok: await tok(r.id), title: "🔧 موعد تركيب: " + (r.customer || "") + " · " + hm(r.at), body: [r.place, r.number, r.note].filter(Boolean).join(" · ") };
+        const p = { t: "inst", id: r.id, tok: await tok(r.id), title: "🔧 عندك موعد تركيب مع " + (r.customer || "زبون") + (r.place ? " · " + r.place : ""), body: ["⏰ " + hm(r.at), r.number, r.note].filter(Boolean).join(" · ") };
         const res = [];
         for (const s of subs) res.push(await send(s, p));
         await db("pp_installs?id=eq." + r.id, { method: "PATCH", body: JSON.stringify({ notified_at: new Date().toISOString() }) });
