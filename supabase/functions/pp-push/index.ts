@@ -1,28 +1,30 @@
-// pp-push — V329: phone notifications for installation appointments (Petra Quotes)
-// modes: init (create/return public key) · cron (send due reminders; x-cron secret) · act (snooze/done from the notification; HMAC token) · testme (send a test to the caller's own phones; user JWT) · test (x-cron + raw subscription) · watest (V336: WhatsApp test via CallMeBot; user JWT)
+// pp-push — installation reminders for Petra Quotes.
+// V329 web push · V338 Telegram bot (replaces CallMeBot): reminder with buttons ⏰½h / ⏰1h / ✅ done that update the app.
+// modes: init · cron (x-cron) · act (HMAC tok, from web-push buttons) · testme (JWT) · test (x-cron) ·
+//        tgsetup (admin JWT + token) · tglink (JWT → t.me deep link) · tgtest (JWT) · Telegram webhook (?tg=1 + secret header)
 import webpush from "npm:web-push@3.6.7";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const FN = URL_ + "/functions/v1/pp-push";
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-cron", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const J = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 const db = (p: string, init: RequestInit = {}) => fetch(URL_ + "/rest/v1/" + p, { ...init, headers: { apikey: SRK, Authorization: "Bearer " + SRK, "Content-Type": "application/json", Prefer: "return=representation", ...(init.headers || {}) } }).then(async r => { const t = await r.text(); if (!r.ok) throw new Error(r.status + " " + t); return t ? JSON.parse(t) : null; });
 const b64u = (b: ArrayBuffer | Uint8Array) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unb64u = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+const setKey = (k: string, v: string) => db("pp_push_keys?on_conflict=k", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ k, v }) });
 
 let KEYS: Record<string, string> | null = null;
-async function keys() {
-  if (KEYS) return KEYS;
+async function keys(fresh = false) {
+  if (KEYS && !fresh) return KEYS;
   const rows: { k: string; v: string }[] = await db("pp_push_keys?select=k,v");
   const m: Record<string, string> = Object.fromEntries(rows.map(r => [r.k, r.v]));
   if (!m.pub || !m.priv) {
     const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
     const jwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
-    const raw = new Uint8Array([4, ...unb64u(jwk.x!), ...unb64u(jwk.y!)]);
-    m.pub = b64u(raw); m.priv = jwk.d!;
+    m.pub = b64u(new Uint8Array([4, ...unb64u(jwk.x!), ...unb64u(jwk.y!)])); m.priv = jwk.d!;
     await db("pp_push_keys", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify([{ k: "pub", v: m.pub }, { k: "priv", v: m.priv }]) });
-    const again: { k: string; v: string }[] = await db("pp_push_keys?select=k,v"); // another call may have won the race
-    Object.assign(m, Object.fromEntries(again.map(r => [r.k, r.v])));
+    Object.assign(m, Object.fromEntries(((await db("pp_push_keys?select=k,v")) as { k: string; v: string }[]).map(r => [r.k, r.v])));
   }
   webpush.setVapidDetails("mailto:info@petrapowerstore.com", m.pub, m.priv);
   return (KEYS = m);
@@ -34,17 +36,62 @@ async function tok(id: string) {
 type Sub = { endpoint: string; p256dh: string; auth: string };
 async function send(s: Sub, payload: unknown) {
   try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(payload), { TTL: 3600, urgency: "high" }); return "ok"; }
-  catch (e) { const x = e as { statusCode?: number; body?: string; message?: string }; const c = x.statusCode; const why = (c || "") + " " + String(x.body || x.message || "").slice(0, 160) + " @" + new URL(s.endpoint).host; console.log("push fail", why); if (c === 410) { await db("pp_push_subs?endpoint=eq." + encodeURIComponent(s.endpoint), { method: "DELETE" }); return "gone " + why; } return "err " + why; }
-}
-async function wa(w: { phone: string; apikey: string }, text: string) {
-  try { const r = await fetch("https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(w.phone) + "&apikey=" + encodeURIComponent(w.apikey) + "&text=" + encodeURIComponent(text)); const t = (await r.text()).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); return (r.ok && !/error|invalid|wrong|blocked/i.test(t) ? "ok " : "err ") + t.slice(0, 140); }
-  catch (e) { return "err " + (e as Error).message; }
+  catch (e) { const x = e as { statusCode?: number; body?: string; message?: string }; const c = x.statusCode; const why = (c || "") + " " + String(x.body || x.message || "").slice(0, 160); if (c === 410) { await db("pp_push_subs?endpoint=eq." + encodeURIComponent(s.endpoint), { method: "DELETE" }); return "gone " + why; } return "err " + why; }
 }
 const hm = (t: string) => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Beirut" });
+const esc = (s: string) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/* ---------- Telegram ---------- */
+async function tg(method: string, body: unknown) {
+  const K = await keys(); if (!K.tg) return { ok: false, description: "no bot" };
+  const r = await fetch("https://api.telegram.org/bot" + K.tg + "/" + method, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  return await r.json();
+}
+const instText = (r: any) => "🔧 <b>عندك موعد تركيب</b> مع " + esc(r.customer || "زبون") + (r.place ? " · " + esc(r.place) : "") + "\n⏰ " + hm(r.at) + (r.number ? " · " + esc(r.number) : "") + (r.note ? "\n📝 " + esc(r.note) : "");
+const instKb = (id: string) => ({ inline_keyboard: [[{ text: "⏰ بعد ½ ساعة", callback_data: "snz30:" + id }, { text: "⏰ بعد ساعة", callback_data: "snz60:" + id }], [{ text: "✅ تم التركيب", callback_data: "done:" + id }], [{ text: "📄 افتح بالتطبيق", url: "https://petrapowerstore.com/q/#ins=" + id }]] });
+async function userEmail(req: Request) {
+  const u = await fetch(URL_ + "/auth/v1/user", { headers: { apikey: SRK, Authorization: req.headers.get("authorization") || "" } });
+  return u.ok ? String((await u.json()).email || "").toLowerCase() : "";
+}
+async function isAdmin(email: string) { const a = await db("app_admins?select=email&email=ilike." + encodeURIComponent(email)); return !!(a && a.length); }
+
+async function webhook(req: Request) {
+  const K = await keys();
+  if (!K.tgsec || req.headers.get("x-telegram-bot-api-secret-token") !== K.tgsec) return new Response("forbidden", { status: 403 });
+  const u = await req.json().catch(() => ({}));
+  if (u.message && typeof u.message.text === "string") {
+    const chat = u.message.chat.id, m = u.message.text.match(/^\/start\s+(\w+)/);
+    if (m) {
+      const c: { email: string; created_at: string }[] = await db("pp_tg_codes?select=email,created_at&code=eq." + m[1]);
+      if (c.length && Date.now() - new Date(c[0].created_at).getTime() < 30 * 6e4) {
+        await db("pp_tg_link?on_conflict=email", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ email: c[0].email, chat_id: chat, tg_name: [u.message.from?.first_name, u.message.from?.last_name].filter(Boolean).join(" "), linked_at: new Date().toISOString() }) });
+        await db("pp_tg_codes?code=eq." + m[1], { method: "DELETE" });
+        await tg("sendMessage", { chat_id: chat, text: "✅ تم ربط تيليغرام مع Petra Quotes.\nرح توصلك هون تذكيرات مواعيد التركيب." });
+      } else await tg("sendMessage", { chat_id: chat, text: "⚠️ رابط الربط انتهى. ارجع على التطبيق ← 🔧 التركيبات ← «ربط تيليغرام»." });
+    } else await tg("sendMessage", { chat_id: chat, text: "👋 هيدا بوت تذكيرات Petra Power Energy.\nللربط: افتح Petra Quotes ← 🔧 التركيبات ← «ربط تيليغرام»." });
+  }
+  if (u.callback_query) {
+    const q = u.callback_query, [act, id] = String(q.data || "").split(":"), chat = q.message?.chat?.id;
+    const link: { email: string }[] = await db("pp_tg_link?select=email&chat_id=eq." + chat);
+    const rows: any[] = id ? await db("pp_installs?select=*&id=eq." + encodeURIComponent(id)) : [];
+    const r = rows[0], who = link[0]?.email || "";
+    const allowed = r && who && (who === (r.assignee_email || "").toLowerCase() || who === (r.created_by || "").toLowerCase() || await isAdmin(who));
+    if (!allowed) { await tg("answerCallbackQuery", { callback_query_id: q.id, text: "مش مسموح" }); return new Response("ok"); }
+    if (r.status !== "planned") { await tg("answerCallbackQuery", { callback_query_id: q.id, text: r.status === "done" ? "✅ مسجّل «تم» من قبل" : "انلغى" }); return new Response("ok"); }
+    const now = new Date().toISOString();
+    const b = act === "done" ? { status: "done", done_at: now, done_by: "تيليغرام", snooze_until: null } : { snooze_until: new Date(Date.now() + (act === "snz60" ? 60 : 30) * 6e4).toISOString() };
+    await db("pp_installs?id=eq." + encodeURIComponent(id) + "&status=eq.planned", { method: "PATCH", body: JSON.stringify(b) });
+    const msg = act === "done" ? "✅ تم التركيب — انسجّل بالتطبيق" : "⏰ رح ذكّرك بعد " + (act === "snz60" ? "ساعة" : "½ ساعة") + " (" + hm((b as any).snooze_until) + ")";
+    await tg("answerCallbackQuery", { callback_query_id: q.id, text: msg });
+    await tg("editMessageText", { chat_id: chat, message_id: q.message.message_id, parse_mode: "HTML", text: instText(r) + "\n\n" + msg, reply_markup: act === "done" ? { inline_keyboard: [[{ text: "📄 افتح بالتطبيق", url: "https://petrapowerstore.com/q/#ins=" + id }]] } : undefined });
+  }
+  return new Response("ok");
+}
 
 Deno.serve(async req => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   try {
+    if (new URL(req.url).searchParams.get("tg") === "1") return await webhook(req);
     const body = await req.json().catch(() => ({}));
     const K = await keys();
     if (body.mode === "init") return J({ pub: K.pub });
@@ -58,13 +105,12 @@ Deno.serve(async req => {
       const out: unknown[] = [];
       for (const r of due) {
         const to = (r.assignee_email || r.created_by || "").toLowerCase();
+        const res: string[] = [];
         const subs: Sub[] = to ? await db("pp_push_subs?select=endpoint,p256dh,auth&email=eq." + encodeURIComponent(to)) : [];
         const p = { t: "inst", id: r.id, tok: await tok(r.id), title: "🔧 عندك موعد تركيب مع " + (r.customer || "زبون") + (r.place ? " · " + r.place : ""), body: ["⏰ " + hm(r.at), r.number, r.note].filter(Boolean).join(" · ") };
-        const res = [];
         for (const s of subs) res.push(await send(s, p));
-        /* V336: WhatsApp reminder through CallMeBot (personal free API) for whoever set it up */
-        const wb: { phone: string; apikey: string }[] = to ? await db("pp_wa_bot?select=phone,apikey&email=eq." + encodeURIComponent(to)) : [];
-        for (const w of wb) res.push("wa " + await wa(w, "🔧 *عندك موعد تركيب* مع " + (r.customer || "زبون") + (r.place ? " · " + r.place : "") + "\n⏰ " + hm(r.at) + (r.number ? " · " + r.number : "") + (r.note ? "\n📝 " + r.note : "") + "\nhttps://petrapowerstore.com/q/#ins=" + r.id));
+        const links: { chat_id: number }[] = to ? await db("pp_tg_link?select=chat_id&email=eq." + encodeURIComponent(to)) : [];
+        for (const l of links) { const t = await tg("sendMessage", { chat_id: l.chat_id, parse_mode: "HTML", text: instText(r), reply_markup: instKb(r.id) }); res.push("tg " + (t.ok ? "ok" : t.description)); }
         await db("pp_installs?id=eq." + r.id, { method: "PATCH", body: JSON.stringify({ notified_at: new Date().toISOString() }) });
         out.push({ id: r.id, to, sent: res });
       }
@@ -73,28 +119,41 @@ Deno.serve(async req => {
 
     if (body.mode === "act") {
       if (!body.id || body.tok !== await tok(String(body.id))) return J({ error: "forbidden" }, 403);
-      const b = body.act === "done" ? { status: "done", done_at: new Date().toISOString(), done_by: "🔔", snooze_until: null }
-        : { snooze_until: new Date(Date.now() + (body.act === "snz60" ? 60 : 30) * 6e4).toISOString() };
+      const b = body.act === "done" ? { status: "done", done_at: new Date().toISOString(), done_by: "🔔", snooze_until: null } : { snooze_until: new Date(Date.now() + (body.act === "snz60" ? 60 : 30) * 6e4).toISOString() };
       await db("pp_installs?id=eq." + encodeURIComponent(body.id) + "&status=eq.planned", { method: "PATCH", body: JSON.stringify(b) });
       return J({ ok: true });
     }
 
+    const email = await userEmail(req);
+    if (!email) return J({ error: "login" }, 401);
+
     if (body.mode === "testme") {
-      const u = await fetch(URL_ + "/auth/v1/user", { headers: { apikey: SRK, Authorization: req.headers.get("authorization") || "" } });
-      if (!u.ok) return J({ error: "login" }, 401);
-      const email = String((await u.json()).email || "").toLowerCase();
       const subs: Sub[] = await db("pp_push_subs?select=endpoint,p256dh,auth&email=eq." + encodeURIComponent(email));
-      const res = [];
-      for (const s of subs) res.push(await send(s, { t: "test", title: "🔔 Petra Quotes", body: "الإشعارات شغّالة ✓" }));
+      const res = []; for (const s of subs) res.push(await send(s, { t: "test", title: "🔔 Petra Quotes", body: "الإشعارات شغّالة ✓" }));
       return J({ phones: subs.length, res });
     }
-    if (body.mode === "watest") {
-      const u = await fetch(URL_ + "/auth/v1/user", { headers: { apikey: SRK, Authorization: req.headers.get("authorization") || "" } });
-      if (!u.ok) return J({ error: "login" }, 401);
-      const email = String((await u.json()).email || "").toLowerCase();
-      const wb: { phone: string; apikey: string }[] = await db("pp_wa_bot?select=phone,apikey&email=eq." + encodeURIComponent(email));
-      if (!wb.length) return J({ r: "none" });
-      return J({ r: await wa(wb[0], "🔔 *Petra Quotes*\nتذكير الواتساب شغّال ✓") });
+    if (body.mode === "tgsetup") {
+      if (!(await isAdmin(email))) return J({ error: "owner only" }, 403);
+      const token = String(body.token || "").trim();
+      if (!/^\d+:[\w-]{30,}$/.test(token)) return J({ error: "token" }, 400);
+      const me = await (await fetch("https://api.telegram.org/bot" + token + "/getMe")).json();
+      if (!me.ok) return J({ error: "telegram: " + me.description }, 400);
+      const sec = b64u(crypto.getRandomValues(new Uint8Array(24)));
+      await setKey("tg", token); await setKey("tgsec", sec); await setKey("tgname", me.result.username); await keys(true);
+      const wh = await tg("setWebhook", { url: FN + "?tg=1", secret_token: sec, allowed_updates: ["message", "callback_query"] });
+      return J({ ok: wh.ok, bot: me.result.username, webhook: wh.description });
+    }
+    if (body.mode === "tglink") {
+      if (!K.tgname) return J({ error: "no bot" }, 400);
+      const code = b64u(crypto.getRandomValues(new Uint8Array(12))).replace(/[-_]/g, "x");
+      await db("pp_tg_codes", { method: "POST", body: JSON.stringify({ code, email }) });
+      return J({ url: "https://t.me/" + K.tgname + "?start=" + code });
+    }
+    if (body.mode === "tgtest") {
+      const links: { chat_id: number }[] = await db("pp_tg_link?select=chat_id&email=eq." + encodeURIComponent(email));
+      if (!links.length) return J({ r: "none" });
+      const t = await tg("sendMessage", { chat_id: links[0].chat_id, text: "🔔 Petra Quotes\nتذكيرات تيليغرام شغّالة ✓" });
+      return J({ r: t.ok ? "ok" : t.description });
     }
     return J({ error: "mode" }, 400);
   } catch (e) { return J({ error: (e as Error).message }, 500); }
