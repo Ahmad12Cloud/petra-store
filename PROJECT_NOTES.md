@@ -398,3 +398,8 @@
 - Invite screen + quotes login modal: ع / EN toggle; password fields LTR (class pp323-ltr, placeholder keeps page direction); phone left-aligned. Fix: «اكتب رقم تلفونك الصحيح أوّل» no longer shows when «احفظ وادخل» is pressed while the phone check is still running (chk returns the pending promise).
 - Drafts tab: 🗑️ per draft (own drafts, or sup/full/owner) → trash + 8s undo. Trash «↩️ رجّعه» puts a draft (no number) back to drafts, not to sent.
 - Install: /q/ keeps the Android `beforeinstallprompt` (window.ppBIP) and forwards pp-bip / pp-installed to the iframe. Banner «📲 تنزيل» above the tabs (hidden when standalone, installed or ✕). iPhone → 4-step sheet. Invite success screen gets the same button.
+
+## V324 (14 Dec 2026)
+- ☀️ editor: the row being written always moves to the top of the list (up323: scrolls .sm so the row sits 10px under its top, repeated at 120/300/600/900 ms while the keyboard animates; .sm.kb323 adds 75vh bottom room so even the last row can go up). Runs on new item, on tapping any row, and on viewport/keyboard resize.
+- /q/ viewport meta: interactive-widget=resizes-content → on Android the keyboard shrinks the app, so the total bar sits above the keyboard.
+- Tested on the real backend with a temp staff at 412×915 (+ keyboard simulated at 520px high): 7 new rows, each landed at the top. Temp data deleted.
