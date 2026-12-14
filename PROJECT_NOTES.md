@@ -439,3 +439,7 @@
 - admin/sw.js (V329 block at the end): push → notification (rtl, tag per appointment, requireInteraction) with 2 buttons «⏰ بعد ½ ساعة» / «✅ تم التركيب» → POST pp-push act with HMAC tok; tapping the body opens/focuses /q/.
 - App reloads installs when it comes back to the foreground (visibilitychange).
 - Android shows max 2 action buttons; iPhone shows none (tap opens the app).
+
+## V330 (14 Dec 2026) — small batch
+- Language: PP304_LANG() — a saved choice (pp303-lang) wins; with no saved choice the app follows the phone (navigator.language ar* → Arabic, anything else → English). Tested with en-US / ar-LB / fr-FR.
+- Open quote: no more «Valued Customer / عميلنا العزيز». New column pp_invoices.to_name; send-without-customer popup has «الاسم على العرض (اختياري)»; pp_public_invoice shows customer = company / name / to_name, else «—». Sent open quote: «✏️ الاسم على العرض» (same link). Tested in a rolled-back transaction.
