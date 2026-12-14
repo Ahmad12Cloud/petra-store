@@ -426,3 +426,10 @@
 - Send with no customer → popup «👤 إرسال لزبون» / «🌐 إرسال بدون زبون»; open send opens WhatsApp with no number (pick any contact).
 - Sent list/popup: «🌐 عرض عام» pill; popup «👤 تعيين زبون» = copy into a new draft (new number + own link on send) and opens the customer picker; the open quote stays unchanged. «🔗 مشاركة الرابط على واتساب» for open quotes.
 - /i/: a sent quote without customer shows «Valued Customer / عميلنا العزيز».
+
+## V329 step 1 (14 Dec 2026) — push notifications, SERVER side (app side = step 2, not yet)
+- Edge function pp-push (verify_jwt off; source supabase/functions/pp-push/index.ts). Modes: init → public VAPID key · cron (x-cron secret) → sends due reminders to the assignee's phones, sets pp_installs.notified_at · act {id,tok,act:snz30|snz60|done} (tok = HMAC of id) → used by the notification buttons · testme (user JWT) → test push to the caller's phones.
+- Keys: generated inside the function, stored in pp_push_keys (no access for anon/authenticated; service_role only). Public key also via rpc pp_push_pub().
+- pp_push_subs (endpoint, p256dh, auth, email; RLS own email).
+- cron «petra-install-push» every minute → pp_push_tick(): calls pp-push only when an appointment is due and not yet notified for that due time.
+- Tested: cron → function → encrypted push POST (201 «ok») → notified_at set; act snooze ok; wrong token → forbidden. Test rows deleted.
