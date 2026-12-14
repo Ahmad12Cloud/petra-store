@@ -211,7 +211,7 @@ async function go(){
       const d=await rpc('pp_public_invoice',{p_token:code});
       if(d){html=invoice(d);document.title='Quotation '+(d.number||'')+' — Petra Power Energy';}
       else{const own=await ownerDraft(code);if(own){html=own;}else{const o=await rpc('pp_public_order',{p_code:code});if(!o)throw 0;app.innerHTML=statusPage(o);return;}}}
-    else if(q.get('t')){const d=await rpc('pp_public_invoice',{p_token:q.get('t')});if(!d)throw 0;if(!d.customer&&d.kind!=='invoice')d.customer='Valued Customer / عميلنا العزيز';/* V328 open quote */html=invoice(d);document.title='Quotation '+(d.number||'')+' — Petra Power Energy';}
+    else if(q.get('t')){const d=await rpc('pp_public_invoice',{p_token:q.get('t')});if(!d)throw 0;/* V330: open quote shows the name typed on it (to_name, via pp_public_invoice) or «—» — no generic greeting */html=invoice(d);document.title='Quotation '+(d.number||'')+' — Petra Power Energy';}
     else if(q.get('s')){const d=await rpc('pp_public_statement',{p_token:q.get('s')});if(!d)throw 0;html=statement(d);document.title='Statement — '+(d.customer||'')+' — Petra Power Energy';}
     else throw 0;
     app.innerHTML=html;
