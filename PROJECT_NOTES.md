@@ -420,3 +420,9 @@
 ## V327 (14 Dec 2026)
 - Team: staff edit/new form has «🔧 التركيبات» checkbox → perms.installs (team card pill «🔧 تركيبات»). Staff with it get the 🔧 tab with only appointments assigned to them, and appear in the «المسؤول» list.
 - Classic editor (/i/?edit=1): button «🔧 تركيب» adds a line تركيب / Installation (qty 1), cursor goes straight to the price. Tested in the editor at 412px.
+
+## V328 (14 Dec 2026) — open quote (عرض عام)
+- DB: pp_invoice_send(p_id uuid, p_open boolean default false) — with p_open=true a quote without customer can be sent (old 1-arg version dropped; tested in a rolled-back transaction: without p_open → «choose a customer first», with p_open → number + sent).
+- Send with no customer → popup «👤 إرسال لزبون» / «🌐 إرسال بدون زبون»; open send opens WhatsApp with no number (pick any contact).
+- Sent list/popup: «🌐 عرض عام» pill; popup «👤 تعيين زبون» = copy into a new draft (new number + own link on send) and opens the customer picker; the open quote stays unchanged. «🔗 مشاركة الرابط على واتساب» for open quotes.
+- /i/: a sent quote without customer shows «Valued Customer / عميلنا العزيز».
