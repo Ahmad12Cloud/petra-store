@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V323">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V324">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1467,7 +1467,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V323';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V324';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -10476,7 +10476,7 @@ function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location
   /* ===== V323: compact solar editor, palette toggle, tap-to-write, draft delete, install button ===== */
   const PAL323=()=>{try{return localStorage.getItem('pp323-pal')==='1'}catch(_){return false}};
   (()=>{const c=document.createElement('style');c.textContent=`#pp280 .sm{padding:8px 8px 150px!important}#pp280 .smc{gap:6px;border-radius:12px;padding:8px 11px;font-size:15px;margin-bottom:8px}
-#pp280 .smr{gap:6px;border-radius:13px;padding:7px;margin-bottom:8px}#pp280 .smr.f323{border-color:#e8b53a;box-shadow:0 0 0 3px #e8b53a55}#pp280 .smx{top:-8px;left:-6px;width:20px;height:20px;font-size:10px}
+#pp280 .smr{gap:6px;border-radius:13px;padding:7px;margin-bottom:8px}#pp280 .sm.kb323{padding-bottom:75vh!important}#pp280 .smr.f323{border-color:#e8b53a;box-shadow:0 0 0 3px #e8b53a55}#pp280 .smx{top:-8px;left:-6px;width:20px;height:20px;font-size:10px}
 #pp280 .smi{width:37px;height:37px;border-radius:10px}#pp280 .smi span{font-size:21px}#pp280 .smi img{width:32px;height:32px}
 #pp280 .smt textarea[data-f=name]{font-size:15px}#pp280 .smt textarea[data-f=spec]{font-size:12.5px}
 #pp280 .smq,#pp280 .smp{height:36px;border-radius:8px;font-size:15px}#pp280 .smq{width:36px}#pp280 .smp{width:60px}
@@ -10494,10 +10494,11 @@ function pp304Set(l){try{localStorage.setItem('pp303-lang',l)}catch(_){}location
 #pp280 .ins323 .x{position:absolute;top:-9px;left:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#999;color:#fff;font:900 11px Arial;padding:0;cursor:pointer}
 #pp280 .btn.dd323{color:#c0392b!important;flex:none;width:40px;height:40px;border-radius:10px;border:1.5px solid #e5b1aa!important;background:#fdecec!important;font-size:18px;padding:0!important;margin-inline-end:8px;cursor:pointer}
 .pp323-ltr{direction:ltr;text-align:left;padding-left:46px!important}.pp323-ltr:placeholder-shown{direction:inherit;text-align:start}`+(QMODE?'#pp-dev-pass,#pp-dev-email{direction:ltr;text-align:left}#pp-dev-pass{padding-left:46px!important}#modal .pp-dev-login .pp304-lg{align-self:center;margin:0 auto 10px}#modal .pp-dev-login .pp304-lg button{font-size:14px;padding:5px 14px!important}#pp314-inv .pp304-lg button{font-size:14px;padding:4px 12px!important}':'');document.head.appendChild(c);})();
-  const foc323=k=>{const row=document.querySelector(`#pp280 .smr[data-k="${k}"]`);const t=row&&row.querySelector('textarea[data-f=spec]');if(!t)return;t.focus({preventScroll:true});try{const n=t.value.length;t.setSelectionRange(n,n);}catch(_){}row.scrollIntoView({block:'center'});};
-  document.addEventListener('focusin',e=>{const r=e.target.closest&&e.target.closest('#pp280 .smr');document.querySelectorAll('#pp280 .smr.f323').forEach(x=>{if(x!==r)x.classList.remove('f323')});if(r)r.classList.add('f323');if(e.target.closest&&e.target.closest('#pp280 .sm'))document.querySelector('#pp280 .smf')?.classList.add('typing');});
-  document.addEventListener('focusout',e=>{if(!(e.target.closest&&e.target.closest('#pp280 .sm')))return;setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#pp280 .sm'))return;document.querySelector('#pp280 .smf')?.classList.remove('typing');document.querySelectorAll('#pp280 .smr.f323').forEach(x=>x.classList.remove('f323'));},150);});
-  if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const a=document.activeElement;const r=a&&a.closest&&a.closest('#pp280 .smr');if(r)setTimeout(()=>r.scrollIntoView({block:'center'}),60);});
+  const up323=row=>{if(!row)return;const sc=row.closest('.sm');if(!sc)return;sc.classList.add('kb323');const go=()=>{if(!row.isConnected)return;const r=row.getBoundingClientRect(),c=sc.getBoundingClientRect();sc.scrollTop+=r.top-c.top-10;};go();[120,300,600,900].forEach(ms=>setTimeout(go,ms));};
+  const foc323=k=>{const row=document.querySelector(`#pp280 .smr[data-k="${k}"]`);const t=row&&row.querySelector('textarea[data-f=spec]');if(!t)return;t.focus({preventScroll:true});try{const n=t.value.length;t.setSelectionRange(n,n);}catch(_){}up323(row);};
+  document.addEventListener('focusin',e=>{const r=e.target.closest&&e.target.closest('#pp280 .smr');document.querySelectorAll('#pp280 .smr.f323').forEach(x=>{if(x!==r)x.classList.remove('f323')});if(r&&!r.classList.contains('f323')){r.classList.add('f323');up323(r);}if(e.target.closest&&e.target.closest('#pp280 .sm'))document.querySelector('#pp280 .smf')?.classList.add('typing');});
+  document.addEventListener('focusout',e=>{if(!(e.target.closest&&e.target.closest('#pp280 .sm')))return;setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#pp280 .sm'))return;document.querySelector('#pp280 .smf')?.classList.remove('typing');document.querySelectorAll('#pp280 .smr.f323').forEach(x=>x.classList.remove('f323'));document.querySelector('#pp280 .sm.kb323')?.classList.remove('kb323');},150);});
+  const kbr323=()=>{const a=document.activeElement;const r=a&&a.closest&&a.closest('#pp280 .smr');if(r)up323(r);};if(window.visualViewport)visualViewport.addEventListener('resize',kbr323);window.addEventListener('resize',kbr323);
   document.addEventListener('click',e=>{const r=e.target.closest('#pp280 .smr');if(!r||e.target.closest('textarea,input,button'))return;foc323(r.dataset.k);});
   /* install */
   const T323=()=>{try{return top}catch(_){return window}};
