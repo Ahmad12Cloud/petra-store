@@ -456,3 +456,8 @@
 ## V333 (14 Dec 2026)
 - Login screen ع/EN did nothing («pp304Set is not defined»): the buttons use inline onclick but pp304Set lives inside the main app closure → now also window.pp304Set. Tested: tap EN on the login popup → stored «en», popup becomes English.
 - ppEnsureToken: single-flight refresh (window.ppRefreshP) so several calls on wake-up don't refresh the same token twice.
+
+## V334 (14 Dec 2026) — notifications self-heal
+- Finding: 17:00 appointment → pp-push ran (notified_at set) but the phone's subscription answered 410 and was removed; at the same time the owner was logged out → the phone's site data for petrapowerstore.com was cleared (that also kills push subscriptions).
+- pushHeal(): on every app open (after instLoad), if notification permission is already «granted», re-subscribe silently if needed and upsert to pp_push_subs; also navigator.storage.persist() to ask Chrome not to clear the app's data.
+- pp_push_tick: pg_net timeout 30 s (5 s default cut the response while the function was still sending).
