@@ -484,3 +484,8 @@
 - pp-push v5: tgsetup (owner JWT + token → getMe, setWebhook with secret_token), tglink (deep link t.me/<bot>?start=<code>), tgtest; webhook ?tg=1 (checks X-Telegram-Bot-Api-Secret-Token): /start <code> links the chat; buttons snz30/snz60/done update pp_installs (only the assignee / creator / owner), answer + edit the message. Cron sends the reminder with buttons + «📄 افتح بالتطبيق».
 - 🔧 tab card: owner without bot → Token field «اربط البوت»; user → «🤖 ربط تيليغرام» (polls until linked) / linked → «تجربة» + «فكّ».
 - Pending: owner creates the bot in @BotFather (laptop session) and pastes the token.
+
+## V339 (14 Dec 2026)
+- Telegram works: bot @PetraPowerEnergyBot (token set server-side 14 Dec, webhook set, owner linked, test received). Token was typed in the Claude chat → rotate with /revoke when convenient and paste the new one in the 🔧 tab (owner card appears only if pp_push_keys.tgname is empty — to rotate, use tgsetup again).
+- Web-push retired from the UI: «فعّل الإشعارات» card gone, pushHeal off; on open the phone's old push subscription is removed (server rows deleted). Server web-push code stays but has no subscribers.
+- The «Petra Quotes» card with the Chrome icon is Chrome's own notice for an installed web app (copy URL / open in Chrome), not ours.
