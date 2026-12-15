@@ -510,3 +510,7 @@
 - 🔧 tab: dated appointments on top (sorted), then «⏳ بانتظار موعد (n)» with «📅 موعد» (sets date → status 'planned'), then «📜 السجل». Big «موعد تركيب جديد» button removed.
 - Tab flashes + badge while any installation is open (pending or planned), for everyone with access.
 - DB v343: at nullable, status adds 'pending', unique open row per invoice; staff with installs permission now SELECT all rows (update still own only).
+
+## V344 — compact Telegram card + 🗑️ in history (15 Dec 2026)
+- 🔧 tab Telegram card is one short line (linked: «🤖 تيليغرام ✓ @bot» + تجربة/فكّ; not linked: «ربط تيليغرام»).
+- «📜 السجل»: each done installation has a small 🗑️ (owner/full) → confirm → DELETE row.
