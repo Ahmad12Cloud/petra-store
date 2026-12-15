@@ -500,3 +500,7 @@
 ## V341 (15 Dec 2026) — English mode audit
 - Audited every quotes-app screen in English (mock session, en-US phone, no saved choice): tabs, drafts, quotes, customers, 🔧 + history, team, trash, appointment form, picker, sent-quote popup. Leftover Arabic fixed with T2(ar,en) for mixed lines (empty state, internal-appointment note, picker title, bot setup text, history back button). Re-audit: no Arabic left.
 - Telegram bot messages are still Arabic only.
+
+## V342 (15 Dec 2026) — Telegram messages in each user's language
+- pp_tg_link.lang / pp_tg_codes.lang (+ RLS update policy own row). App sends its language with «ربط تيليغرام» and, on every load, updates pp_tg_link.lang if the app language changed (phone language or ع/EN switch).
+- pp-push v6: all bot texts in TX.ar / TX.en (reminder text, buttons, link confirmation, expired link, hello, snooze/done replies, test). Fallback: Telegram language_code.
