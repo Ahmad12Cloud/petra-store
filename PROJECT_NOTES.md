@@ -504,3 +504,9 @@
 ## V342 (15 Dec 2026) — Telegram messages in each user's language
 - pp_tg_link.lang / pp_tg_codes.lang (+ RLS update policy own row). App sends its language with «ربط تيليغرام» and, on every load, updates pp_tg_link.lang if the app language changed (phone language or ع/EN switch).
 - pp-push v6: all bot texts in TX.ar / TX.en (reminder text, buttons, link confirmation, expired link, hello, snooze/done replies, test). Fallback: Telegram language_code.
+
+## V343 — «🔧 للتركيبات» (15 Dec 2026)
+- Drafts + sent quotes: «🔧 للتركيبات ←» (owner/full only) → pp_installs row status 'pending', at null; then badge «🔧 بالتركيبات ✓». Sent-quote popup button does the same.
+- 🔧 tab: dated appointments on top (sorted), then «⏳ بانتظار موعد (n)» with «📅 موعد» (sets date → status 'planned'), then «📜 السجل». Big «موعد تركيب جديد» button removed.
+- Tab flashes + badge while any installation is open (pending or planned), for everyone with access.
+- DB v343: at nullable, status adds 'pending', unique open row per invoice; staff with installs permission now SELECT all rows (update still own only).
