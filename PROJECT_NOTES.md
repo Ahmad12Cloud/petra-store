@@ -489,3 +489,10 @@
 - Telegram works: bot @PetraPowerEnergyBot (token set server-side 14 Dec, webhook set, owner linked, test received). Token was typed in the Claude chat → rotate with /revoke when convenient and paste the new one in the 🔧 tab (owner card appears only if pp_push_keys.tgname is empty — to rotate, use tgsetup again).
 - Web-push retired from the UI: «فعّل الإشعارات» card gone, pushHeal off; on open the phone's old push subscription is removed (server rows deleted). Server web-push code stays but has no subscribers.
 - The «Petra Quotes» card with the Chrome icon is Chrome's own notice for an installed web app (copy URL / open in Chrome), not ours.
+
+## V340 (15 Dec 2026) — installation policy
+- Drafts: «📅 موعد» button on every draft card (owner/full/installs) → same appointment form (title shows «مسودة»). The «📅 موعد تركيب جديد» picker now lists drafts first, then sent quotes.
+- Appointment card number: from the linked quote (insNum) — shows «مسودة» until the quote is sent, then its PPE number.
+- Done appointments leave the list; «📜 السجل — التركيبات يلّي خلصت (n)» button at the bottom opens the history (all done, newest first, no 30-day limit) with «→ رجوع للمواعيد».
+- Customer documents never show appointments (unchanged).
+- Tested with a local mock of the server (fake session + fake data): draft button, form, picker with drafts, history view.
