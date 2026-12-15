@@ -514,3 +514,7 @@
 ## V344 — compact Telegram card + 🗑️ in history (15 Dec 2026)
 - 🔧 tab Telegram card is one short line (linked: «🤖 تيليغرام ✓ @bot» + تجربة/فكّ; not linked: «ربط تيليغرام»).
 - «📜 السجل»: each done installation has a small 🗑️ (owner/full) → confirm → DELETE row.
+
+## V345 — straight tab boxes + one-line customer rows (15 Dec 2026)
+- Tabs: equal bordered boxes side by side (icon over label, T2 labels; «العروض»), active = navy, 🔧 flashes gold while installs open (navy when active), badge in the corner.
+- Customers: name + ✏️ تعديل + 🗑️ حذف always on one line (name ellipsis). Row buttons no longer wrap; draft row buttons smaller, «🔧 للتركيبات» without arrow.

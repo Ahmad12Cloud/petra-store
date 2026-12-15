@@ -2,7 +2,7 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11152 lines · 1767.5 KB
+## admin/index.html — 11152 lines · 1769.0 KB
 
 ⛔ do not read (huge single lines): L10 (8.6 KB), L1420 (24.4 KB), L1455 (33.3 KB), L1458 (50.4 KB), L1919 (46.2 KB), L9497 (8.3 KB), L9537 (51.1 KB), L9571 (9.3 KB)
 
@@ -252,7 +252,7 @@
 | 10261–10265 | V313 | smart customer search, info, undo toast, staff activity feed | 0.9 KB |
 | 10266–10357 | V314 | team — invite links (staff picks own password), devices, reset links | 32.1 KB |
 | 10358–10379 | V320 | opening splash (owner sets text + seconds) | 8.9 KB |
-| 10380–10436 | V285 | discount + TVA are per invoice (never stored on the customer). adj={dt | 13.9 KB |
+| 10380–10436 | V285 | discount + TVA are per invoice (never stored on the customer). adj={dt | 14.1 KB |
 | 10437–10440 | V300 | the editor IS the quotation — /i/?edit=1 in an iframe, talking by post | 0.7 KB |
 | 10441–10462 | V302 | never lose a quotation — local copy on every change + server autosave | 3.6 KB |
 | 10463–10467 | V326 | 🔧 installations — schedule from a sent quotation, flashing reminder in | 0.6 KB |
@@ -270,7 +270,8 @@
 | 10532–10535 | V342 | bot messages follow the app language | 1.4 KB |
 | 10536–10542 | V344 | Telegram card compact — one short line | 2.4 KB |
 | 10543–10560 | V339 | phone (web-push) notifications retired — Telegram does the reminders; | 4.1 KB |
-| 10561–10566 | V331 | «📅 موعد تركيب جديد» from the 🔧 tab — pick a sent quotation, then the s | 1.9 KB |
+| 10561–10565 | V331 | «📅 موعد تركيب جديد» from the 🔧 tab — pick a sent quotation, then the s | 1.1 KB |
+| 10566–10566 | V345 |  | 2.0 KB |
 | 10567–10583 | V307 | ☀️ Solar quotation — big & simple icon rows; same data, same standard | 5.6 KB |
 | 10584–10649 | V323 | compact solar editor, palette toggle, tap-to-write, draft delete, inst | 12.6 KB |
 | 10650–10659 | V312 | per-line weight & colour in the solar editor | 2.3 KB |
