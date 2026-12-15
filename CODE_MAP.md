@@ -2,7 +2,7 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11143 lines · 1764.9 KB
+## admin/index.html — 11143 lines · 1765.2 KB
 
 ⛔ do not read (huge single lines): L10 (8.6 KB), L1420 (24.4 KB), L1455 (33.3 KB), L1458 (50.4 KB), L1919 (46.2 KB), L9497 (8.3 KB), L9537 (51.1 KB), L9571 (9.3 KB)
 
@@ -265,7 +265,8 @@
 | 10509–10513 | V339 | retired | 0.9 KB |
 | 10514–10518 | V335 | notification tap → open 🔧 tab on that appointment (SW message, or #ins | 1.0 KB |
 | 10519–10521 | V337 | while typing in the quotes app, hide the floating buttons and the flas | 0.5 KB |
-| 10522–10533 | V338 | Telegram reminders (bot owned by the company; replaces the old WhatsAp | 4.1 KB |
+| 10522–10522 | V338 | Telegram reminders (bot owned by the company; replaces the old WhatsAp | 0.2 KB |
+| 10523–10533 | V342 | bot messages follow the app language | 4.2 KB |
 | 10534–10551 | V339 | phone (web-push) notifications retired — Telegram does the reminders; | 4.1 KB |
 | 10552–10557 | V331 | «📅 موعد تركيب جديد» from the 🔧 tab — pick a sent quotation, then the s | 1.5 KB |
 | 10558–10574 | V307 | ☀️ Solar quotation — big & simple icon rows; same data, same standard | 5.6 KB |

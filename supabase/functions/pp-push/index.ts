@@ -47,8 +47,13 @@ async function tg(method: string, body: unknown) {
   const r = await fetch("https://api.telegram.org/bot" + K.tg + "/" + method, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   return await r.json();
 }
-const instText = (r: any) => "🔧 <b>عندك موعد تركيب</b> مع " + esc(r.customer || "زبون") + (r.place ? " · " + esc(r.place) : "") + "\n⏰ " + hm(r.at) + (r.number ? " · " + esc(r.number) : "") + (r.note ? "\n📝 " + esc(r.note) : "");
-const instKb = (id: string) => ({ inline_keyboard: [[{ text: "⏰ بعد ½ ساعة", callback_data: "snz30:" + id }, { text: "⏰ بعد ساعة", callback_data: "snz60:" + id }], [{ text: "✅ تم التركيب", callback_data: "done:" + id }], [{ text: "📄 افتح بالتطبيق", url: "https://petrapowerstore.com/q/#ins=" + id }]] });
+/* V342: every message in the user's own language (app language saved on link, else Telegram's language) */
+const TX: Record<string, Record<string, string>> = {
+  ar: { has: "عندك موعد تركيب", with: "مع", cust: "زبون", s30: "⏰ بعد ½ ساعة", s60: "⏰ بعد ساعة", done: "✅ تم التركيب", open: "📄 افتح بالتطبيق", linked: "✅ تم ربط تيليغرام مع Petra Quotes.\nرح توصلك هون تذكيرات مواعيد التركيب.", expired: "⚠️ رابط الربط انتهى. ارجع على التطبيق ← 🔧 التركيبات ← «ربط تيليغرام».", hello: "👋 هيدا بوت تذكيرات Petra Power Energy.\nللربط: افتح Petra Quotes ← 🔧 التركيبات ← «ربط تيليغرام».", deny: "مش مسموح", already: "✅ مسجّل «تم» من قبل", cancelled: "انلغى", doneMsg: "✅ تم التركيب — انسجّل بالتطبيق", remind: "⏰ رح ذكّرك بعد ", h1: "ساعة", h05: "½ ساعة", test: "🔔 Petra Quotes\nتذكيرات تيليغرام شغّالة ✓" },
+  en: { has: "Installation appointment", with: "with", cust: "customer", s30: "⏰ In ½ hour", s60: "⏰ In 1 hour", done: "✅ Installed", open: "📄 Open in the app", linked: "✅ Telegram is linked to Petra Quotes.\nInstallation reminders will arrive here.", expired: "⚠️ This link has expired. Go back to the app → 🔧 Installations → «Link Telegram».", hello: "👋 This is the Petra Power Energy reminder bot.\nTo link: open Petra Quotes → 🔧 Installations → «Link Telegram».", deny: "Not allowed", already: "✅ Already marked as installed", cancelled: "Cancelled", doneMsg: "✅ Installed — saved in the app", remind: "⏰ I'll remind you in ", h1: "1 hour", h05: "½ hour", test: "🔔 Petra Quotes\nTelegram reminders are working ✓" } };
+const L = (l?: string | null) => TX[l === "en" ? "en" : "ar"];
+const instText = (r: any, l?: string | null) => { const t = L(l); return "🔧 <b>" + t.has + "</b> " + t.with + " " + esc(r.customer || t.cust) + (r.place ? " · " + esc(r.place) : "") + "\n⏰ " + hm(r.at) + (r.number ? " · " + esc(r.number) : "") + (r.note ? "\n📝 " + esc(r.note) : ""); };
+const instKb = (id: string, l?: string | null) => { const t = L(l); return { inline_keyboard: [[{ text: t.s30, callback_data: "snz30:" + id }, { text: t.s60, callback_data: "snz60:" + id }], [{ text: t.done, callback_data: "done:" + id }], [{ text: t.open, url: "https://petrapowerstore.com/q/#ins=" + id }]] }; };
 async function userEmail(req: Request) {
   const u = await fetch(URL_ + "/auth/v1/user", { headers: { apikey: SRK, Authorization: req.headers.get("authorization") || "" } });
   return u.ok ? String((await u.json()).email || "").toLowerCase() : "";
@@ -62,28 +67,30 @@ async function webhook(req: Request) {
   if (u.message && typeof u.message.text === "string") {
     const chat = u.message.chat.id, m = u.message.text.match(/^\/start\s+(\w+)/);
     if (m) {
-      const c: { email: string; created_at: string }[] = await db("pp_tg_codes?select=email,created_at&code=eq." + m[1]);
+      const c: { email: string; created_at: string; lang: string | null }[] = await db("pp_tg_codes?select=email,created_at,lang&code=eq." + m[1]);
+      const lang = (c[0]?.lang) || (String(u.message.from?.language_code || "").startsWith("ar") ? "ar" : "en");
       if (c.length && Date.now() - new Date(c[0].created_at).getTime() < 30 * 6e4) {
-        await db("pp_tg_link?on_conflict=email", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ email: c[0].email, chat_id: chat, tg_name: [u.message.from?.first_name, u.message.from?.last_name].filter(Boolean).join(" "), linked_at: new Date().toISOString() }) });
+        await db("pp_tg_link?on_conflict=email", { method: "POST", headers: { Prefer: "resolution=merge-duplicates" }, body: JSON.stringify({ email: c[0].email, chat_id: chat, lang, tg_name: [u.message.from?.first_name, u.message.from?.last_name].filter(Boolean).join(" "), linked_at: new Date().toISOString() }) });
         await db("pp_tg_codes?code=eq." + m[1], { method: "DELETE" });
-        await tg("sendMessage", { chat_id: chat, text: "✅ تم ربط تيليغرام مع Petra Quotes.\nرح توصلك هون تذكيرات مواعيد التركيب." });
-      } else await tg("sendMessage", { chat_id: chat, text: "⚠️ رابط الربط انتهى. ارجع على التطبيق ← 🔧 التركيبات ← «ربط تيليغرام»." });
-    } else await tg("sendMessage", { chat_id: chat, text: "👋 هيدا بوت تذكيرات Petra Power Energy.\nللربط: افتح Petra Quotes ← 🔧 التركيبات ← «ربط تيليغرام»." });
+        await tg("sendMessage", { chat_id: chat, text: L(lang).linked });
+      } else await tg("sendMessage", { chat_id: chat, text: L(lang).expired });
+    } else await tg("sendMessage", { chat_id: chat, text: L(String(u.message.from?.language_code || "").startsWith("ar") ? "ar" : "en").hello });
   }
   if (u.callback_query) {
     const q = u.callback_query, [act, id] = String(q.data || "").split(":"), chat = q.message?.chat?.id;
-    const link: { email: string }[] = await db("pp_tg_link?select=email&chat_id=eq." + chat);
+    const link: { email: string; lang: string | null }[] = await db("pp_tg_link?select=email,lang&chat_id=eq." + chat);
+    const t = L(link[0]?.lang);
     const rows: any[] = id ? await db("pp_installs?select=*&id=eq." + encodeURIComponent(id)) : [];
     const r = rows[0], who = link[0]?.email || "";
     const allowed = r && who && (who === (r.assignee_email || "").toLowerCase() || who === (r.created_by || "").toLowerCase() || await isAdmin(who));
-    if (!allowed) { await tg("answerCallbackQuery", { callback_query_id: q.id, text: "مش مسموح" }); return new Response("ok"); }
-    if (r.status !== "planned") { await tg("answerCallbackQuery", { callback_query_id: q.id, text: r.status === "done" ? "✅ مسجّل «تم» من قبل" : "انلغى" }); return new Response("ok"); }
+    if (!allowed) { await tg("answerCallbackQuery", { callback_query_id: q.id, text: t.deny }); return new Response("ok"); }
+    if (r.status !== "planned") { await tg("answerCallbackQuery", { callback_query_id: q.id, text: r.status === "done" ? t.already : t.cancelled }); return new Response("ok"); }
     const now = new Date().toISOString();
     const b = act === "done" ? { status: "done", done_at: now, done_by: "تيليغرام", snooze_until: null } : { snooze_until: new Date(Date.now() + (act === "snz60" ? 60 : 30) * 6e4).toISOString() };
     await db("pp_installs?id=eq." + encodeURIComponent(id) + "&status=eq.planned", { method: "PATCH", body: JSON.stringify(b) });
-    const msg = act === "done" ? "✅ تم التركيب — انسجّل بالتطبيق" : "⏰ رح ذكّرك بعد " + (act === "snz60" ? "ساعة" : "½ ساعة") + " (" + hm((b as any).snooze_until) + ")";
+    const msg = act === "done" ? t.doneMsg : t.remind + (act === "snz60" ? t.h1 : t.h05) + " (" + hm((b as any).snooze_until) + ")";
     await tg("answerCallbackQuery", { callback_query_id: q.id, text: msg });
-    await tg("editMessageText", { chat_id: chat, message_id: q.message.message_id, parse_mode: "HTML", text: instText(r) + "\n\n" + msg, reply_markup: act === "done" ? { inline_keyboard: [[{ text: "📄 افتح بالتطبيق", url: "https://petrapowerstore.com/q/#ins=" + id }]] } : undefined });
+    await tg("editMessageText", { chat_id: chat, message_id: q.message.message_id, parse_mode: "HTML", text: instText(r, link[0]?.lang) + "\n\n" + msg, reply_markup: act === "done" ? { inline_keyboard: [[{ text: t.open, url: "https://petrapowerstore.com/q/#ins=" + id }]] } : undefined });
   }
   return new Response("ok");
 }
@@ -109,8 +116,8 @@ Deno.serve(async req => {
         const subs: Sub[] = to ? await db("pp_push_subs?select=endpoint,p256dh,auth&email=eq." + encodeURIComponent(to)) : [];
         const p = { t: "inst", id: r.id, tok: await tok(r.id), title: "🔧 عندك موعد تركيب مع " + (r.customer || "زبون") + (r.place ? " · " + r.place : ""), body: ["⏰ " + hm(r.at), r.number, r.note].filter(Boolean).join(" · ") };
         for (const s of subs) res.push(await send(s, p));
-        const links: { chat_id: number }[] = to ? await db("pp_tg_link?select=chat_id&email=eq." + encodeURIComponent(to)) : [];
-        for (const l of links) { const t = await tg("sendMessage", { chat_id: l.chat_id, parse_mode: "HTML", text: instText(r), reply_markup: instKb(r.id) }); res.push("tg " + (t.ok ? "ok" : t.description)); }
+        const links: { chat_id: number; lang: string | null }[] = to ? await db("pp_tg_link?select=chat_id,lang&email=eq." + encodeURIComponent(to)) : [];
+        for (const l of links) { const t = await tg("sendMessage", { chat_id: l.chat_id, parse_mode: "HTML", text: instText(r, l.lang), reply_markup: instKb(r.id, l.lang) }); res.push("tg " + (t.ok ? "ok" : t.description)); }
         await db("pp_installs?id=eq." + r.id, { method: "PATCH", body: JSON.stringify({ notified_at: new Date().toISOString() }) });
         out.push({ id: r.id, to, sent: res });
       }
@@ -146,13 +153,13 @@ Deno.serve(async req => {
     if (body.mode === "tglink") {
       if (!K.tgname) return J({ error: "no bot" }, 400);
       const code = b64u(crypto.getRandomValues(new Uint8Array(12))).replace(/[-_]/g, "x");
-      await db("pp_tg_codes", { method: "POST", body: JSON.stringify({ code, email }) });
+      await db("pp_tg_codes", { method: "POST", body: JSON.stringify({ code, email, lang: body.lang === "en" ? "en" : "ar" }) });
       return J({ url: "https://t.me/" + K.tgname + "?start=" + code });
     }
     if (body.mode === "tgtest") {
-      const links: { chat_id: number }[] = await db("pp_tg_link?select=chat_id&email=eq." + encodeURIComponent(email));
+      const links: { chat_id: number; lang: string | null }[] = await db("pp_tg_link?select=chat_id,lang&email=eq." + encodeURIComponent(email));
       if (!links.length) return J({ r: "none" });
-      const t = await tg("sendMessage", { chat_id: links[0].chat_id, text: "🔔 Petra Quotes\nتذكيرات تيليغرام شغّالة ✓" });
+      const t = await tg("sendMessage", { chat_id: links[0].chat_id, text: L(links[0].lang).test });
       return J({ r: t.ok ? "ok" : t.description });
     }
     return J({ error: "mode" }, 400);
