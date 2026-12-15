@@ -496,3 +496,7 @@
 - Done appointments leave the list; «📜 السجل — التركيبات يلّي خلصت (n)» button at the bottom opens the history (all done, newest first, no 30-day limit) with «→ رجوع للمواعيد».
 - Customer documents never show appointments (unchanged).
 - Tested with a local mock of the server (fake session + fake data): draft button, form, picker with drafts, history view.
+
+## V341 (15 Dec 2026) — English mode audit
+- Audited every quotes-app screen in English (mock session, en-US phone, no saved choice): tabs, drafts, quotes, customers, 🔧 + history, team, trash, appointment form, picker, sent-quote popup. Leftover Arabic fixed with T2(ar,en) for mixed lines (empty state, internal-appointment note, picker title, bot setup text, history back button). Re-audit: no Arabic left.
+- Telegram bot messages are still Arabic only.
