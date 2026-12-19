@@ -521,3 +521,7 @@
 
 ## V346 — note alignment (19 Dec 2026)
 - i/index.html: each quotation note has يمين / وسط / شمال buttons beside the colours (n.a = r|c|l, default r); saved with the note and applied in the editor, preview and the customer link (text now on its own line under «Note / ملاحظة:»). Page keeps its scroll position on click.
+
+## V347 — note font toolbar, phase 1 (19 Dec 2026)
+- i/index.html: tapping a note shows a navy bar: الحجم − n + (9–36px, default 14), السماكة غامق/عادي/فاتح (800/400/300), اللون 6 dots (k,n,g,o,r,e), ↺ الأصلي, ✓ تمّ. Saved on the note as fs/fw/fc; applied in editor, preview and customer link.
+- Phase 2 (pending): same bar on item lines with scope هالسطر بس / كل الأسطر / كل الفاتورة.
