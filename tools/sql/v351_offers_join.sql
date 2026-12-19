@@ -1,0 +1,2 @@
+-- V351: «تابع عروضنا» — the customer joins the offers list (pp_customers.offers=true, source='offers'). Public RPC, returns only true.
+-- Applied as migration v351_offers_join (see Supabase migrations for the body).
