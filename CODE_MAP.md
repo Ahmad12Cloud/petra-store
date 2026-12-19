@@ -2,7 +2,7 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11152 lines · 1769.0 KB
+## admin/index.html — 11152 lines · 1769.3 KB
 
 ⛔ do not read (huge single lines): L10 (8.6 KB), L1420 (24.4 KB), L1455 (33.3 KB), L1458 (50.4 KB), L1919 (46.2 KB), L9497 (8.3 KB), L9537 (51.1 KB), L9571 (9.3 KB)
 
@@ -275,7 +275,8 @@
 | 10567–10583 | V307 | ☀️ Solar quotation — big & simple icon rows; same data, same standard | 5.6 KB |
 | 10584–10649 | V323 | compact solar editor, palette toggle, tap-to-write, draft delete, inst | 12.6 KB |
 | 10650–10659 | V312 | per-line weight & colour in the solar editor | 2.3 KB |
-| 10660–10731 | V325 | icon language — tap an icon, pick English or عربي; the chosen word is | 16.9 KB |
+| 10660–10717 | V325 | icon language — tap an icon, pick English or عربي; the chosen word is | 14.7 KB |
+| 10718–10731 | V348 | keep note alignment + font (V346/V347) when saving | 2.5 KB |
 | 10732–10770 | V308 | countries, trash bin, delete customer | 8.8 KB |
 | 10771–10786 | V298 | custom (non-store) line + my saved custom items | 3.5 KB |
 | 10787–10803 | V298 | drag ⇕ to resize a note box (finger or mouse) | 7.1 KB |

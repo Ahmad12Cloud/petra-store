@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V347">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V348">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1467,7 +1467,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V347';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V348';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -10715,7 +10715,7 @@ ${v.status==='sent'?`<div class="mu" style="margin-top:8px;text-align:center">ب
   function refreshTot(){readInputs();const K=calc(S.cur),g=id=>document.getElementById(id);if(!g('pp285-tot'))return;g('pp285-sub').textContent='$'+m2(K.sub);g('pp285-disc').textContent=K.disc>0?'−$'+m2(K.disc):'—';g('pp285-vatv').textContent=K.vat>0?'+$'+m2(K.vat):'—';g('pp285-tot').textContent='$'+m2(K.total);}
   document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#pp280 .it, #pp285-box'))refreshTot();},true);
   async function saveCur(){
-    readInputs();const v=S.cur;const row={branch:v.branch,kind:v.kind||'quote',customer_id:v.customer_id||null,items:v.items||[],total:calc(v).total,adj:adjRow(v),sign:signOf(v),fx:v.fx||{show:false},note:v.note||'',notes:(v.notes||[]).filter(n=>String(n.t||'').trim()).map(n=>({t:String(n.t).trim(),h:Number(n.h)||80,c:n.c||'w'}))};
+    readInputs();const v=S.cur;const row={branch:v.branch,kind:v.kind||'quote',customer_id:v.customer_id||null,items:v.items||[],total:calc(v).total,adj:adjRow(v),sign:signOf(v),fx:v.fx||{show:false},note:v.note||'',notes:(v.notes||[]).filter(n=>String(n.t||'').trim()).map(n=>{/* V348: keep note alignment + font (V346/V347) when saving */const o={t:String(n.t).trim(),h:Number(n.h)||80,c:n.c||'w'};if(n.a==='c'||n.a==='l')o.a=n.a;if(+n.fs)o.fs=Math.min(36,Math.max(9,+n.fs));if(n.fw==='b'||n.fw==='l')o.fw=n.fw;if(['k','n','g','o','r','e'].includes(n.fc))o.fc=n.fc;return o;})};
     if(v.fx&&v.fx.show&&v.fx.rate)localStorage.setItem('pp280-rate-'+v.branch,String(v.fx.rate));
     if(v.id){await api('/rest/v1/pp_invoices?id=eq.'+v.id,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(row)});}
     else{const r=await api('/rest/v1/pp_invoices',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({...row,status:'draft',source:'admin'})});v.id=r[0].id;v.token=r[0].token;v.code=r[0].code;v.created_at=r[0].created_at;}
