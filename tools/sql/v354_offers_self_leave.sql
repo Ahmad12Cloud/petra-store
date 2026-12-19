@@ -1,0 +1,2 @@
+-- V354 (migration v354_offers_self_leave): pp_customers.offers_off_at + offers_key, trigger pp_offers_guard (a cancelled customer is not re-added by an order),
+-- pp_offers_join returns the key, pp_offers_state(p_key, p_on): null=read, true=follow, false=cancel.
