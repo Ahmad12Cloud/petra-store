@@ -2,7 +2,7 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11186 lines · 1776.2 KB
+## admin/index.html — 11186 lines · 1776.1 KB
 
 ⛔ do not read (huge single lines): L10 (8.6 KB), L1420 (24.4 KB), L1455 (33.3 KB), L1458 (50.4 KB), L1919 (46.2 KB), L9531 (8.3 KB), L9571 (51.1 KB), L9605 (9.3 KB)
 
@@ -110,7 +110,7 @@
 | 5394–5418 | V226 | brand/model chips only when «إظهار الماركة والموديل» is ticked | 2.6 KB |
 | 5419–5483 | V69 | owner controls each size box — add / delete per product (form + produc | 7.3 KB |
 | 5484–5496 | V71 | owner-controlled products-per-row for the whole home page | 0.7 KB |
-| 5497–5564 | V349 | customer home = search + category tiles + featured + slider + every ma | 10.3 KB |
+| 5497–5564 | V349 | customer home = search + category tiles + featured + slider + every ma | 10.1 KB |
 | 5565–5573 | V72 | visible "out of stock" checkbox in the product form, synced with the s | 0.9 KB |
 | 5574–5586 | V74 | move the sizes editor to the top of the product form (under price / ou | 0.8 KB |
 | 5587–5706 | V75 | owner-editable "order directly" rows (product page + cart) | 12.4 KB |
