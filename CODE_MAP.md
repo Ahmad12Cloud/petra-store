@@ -2,7 +2,7 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11321 lines · 1828.2 KB
+## admin/index.html — 11358 lines · 1837.0 KB
 
 ⛔ do not read (huge single lines): L10 (8.6 KB), L1421 (24.4 KB), L1456 (33.3 KB), L1459 (50.4 KB), L1920 (46.2 KB), L9519 (10.8 KB), L9594 (8.3 KB), L9634 (51.1 KB), L9668 (9.3 KB)
 
@@ -291,15 +291,16 @@
 | 10921–10940 | V328 | open quote — send without a customer | 4.6 KB |
 | 10941–10952 | V328 | a copy in the customer's name (new number, own link); the open quote s | 1.5 KB |
 | 10953–11068 | V297 | quotations list for this customer (accounting lives in the company sys | 18.4 KB |
-| 11069–11153 | V352 | «📣 العروض» (owner) — pick customers who joined the offers list, prepar | 21.6 KB |
-| 11154–11156 | V148 | customers can't long-press / drag-save product photos (screenshots sti | 0.3 KB |
-| 11157–11164 | V224 | size / price boxes all the same width, lined up under each other | 0.7 KB |
-| 11165–11176 | V226 | every card in a row ends on the same line — names may take 2 or 3 line | 0.9 KB |
-| 11177–11232 | V181 | auto-update. Checks version.json on open / return / every 5 min. Idle | 4.0 KB |
-| 11233–11242 | V225 | the "⚡ fill breaker sizes 2→63A" button shows only for breakers (قاطع | 1.1 KB |
-| 11243–11281 | V230 | trust editor — each brand / certificate / "why" line on its own with ✕ | 5.6 KB |
-| 11282–11316 | V279 | product page photos — swipe, arrows, dots and «1 من N» counter (Amazon | 3.3 KB |
-| 11317–11321 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
+| 11069–11090 | V352 | «📣 العروض» (owner) — pick customers who joined the offers list, prepar | 3.7 KB |
+| 11091–11190 | V357 | the picture is drawn for each site's own size | 26.7 KB |
+| 11191–11193 | V148 | customers can't long-press / drag-save product photos (screenshots sti | 0.3 KB |
+| 11194–11201 | V224 | size / price boxes all the same width, lined up under each other | 0.7 KB |
+| 11202–11213 | V226 | every card in a row ends on the same line — names may take 2 or 3 line | 0.9 KB |
+| 11214–11269 | V181 | auto-update. Checks version.json on open / return / every 5 min. Idle | 4.0 KB |
+| 11270–11279 | V225 | the "⚡ fill breaker sizes 2→63A" button shows only for breakers (قاطع | 1.1 KB |
+| 11280–11318 | V230 | trust editor — each brand / certificate / "why" line on its own with ✕ | 5.6 KB |
+| 11319–11353 | V279 | product page photos — swipe, arrows, dots and «1 من N» counter (Amazon | 3.3 KB |
+| 11354–11358 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
 
 ## i/index.html — 339 lines · 56.0 KB
 
