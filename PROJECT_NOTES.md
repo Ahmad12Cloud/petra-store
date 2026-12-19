@@ -525,3 +525,6 @@
 ## V347 — note font toolbar, phase 1 (19 Dec 2026)
 - i/index.html: tapping a note shows a navy bar: الحجم − n + (9–36px, default 14), السماكة غامق/عادي/فاتح (800/400/300), اللون 6 dots (k,n,g,o,r,e), ↺ الأصلي, ✓ تمّ. Saved on the note as fs/fw/fc; applied in editor, preview and customer link.
 - Phase 2 (pending): same bar on item lines with scope هالسطر بس / كل الأسطر / كل الفاتورة.
+
+## V348 — fix: note alignment/font were dropped on save (19 Dec 2026)
+- admin/shop invoice save mapped notes to {t,h,c} only, stripping a/fs/fw/fc → now kept (validated). Tested end-to-end: PATCH body carries a:c, fs, fw.
