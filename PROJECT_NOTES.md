@@ -537,3 +537,4 @@
 - الرجوع للترتيب القديم: `state.settings.pp349={on:false}`. `homeSections` ما تغيّرت.
 - «منتجات مختارة» الافتراضي صار: PP-0001, 0015, 0030, 0025, 0009, 0011, 0003, B20.
 - 19 Dec 2026: سلايد مفتاح العزل PP-0009 تبدّل بنسخة المنتج فيها أكبر (img/products/slide-dc-isolator-1.webp، 1600x900)، وسرعة السلايدر pp46AutoSeconds = 5. القديم: storage product-images/site/mx6qxcav-jov277.webp.
+- 19 Dec 2026: السلايدر صار 5 منتجات بموافقة المالك: slide-dc-isolator-1 (PP-0009)، slide-ats-1 (PP-0025، صورة 2P أمامية مع جنب)، slide-protector-1 (PP-0030)، slide-wifi-1 (PP-0011)، slide-b20-1 (B20). الأسعار مكتوبة بالصورة: إذا تغيّر السعر لازم تتبدّل الصورة.
