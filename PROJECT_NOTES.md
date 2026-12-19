@@ -518,3 +518,6 @@
 ## V345 — straight tab boxes + one-line customer rows (15 Dec 2026)
 - Tabs: equal bordered boxes side by side (icon over label, T2 labels; «العروض»), active = navy, 🔧 flashes gold while installs open (navy when active), badge in the corner.
 - Customers: name + ✏️ تعديل + 🗑️ حذف always on one line (name ellipsis). Row buttons no longer wrap; draft row buttons smaller, «🔧 للتركيبات» without arrow.
+
+## V346 — note alignment (19 Dec 2026)
+- i/index.html: each quotation note has يمين / وسط / شمال buttons beside the colours (n.a = r|c|l, default r); saved with the note and applied in the editor, preview and the customer link (text now on its own line under «Note / ملاحظة:»). Page keeps its scroll position on click.

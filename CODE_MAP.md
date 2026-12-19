@@ -294,14 +294,15 @@
 | 11113–11147 | V279 | product page photos — swipe, arrows, dots and «1 من N» counter (Amazon | 3.3 KB |
 | 11148–11152 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
 
-## i/index.html — 329 lines · 51.0 KB
+## i/index.html — 330 lines · 52.4 KB
 
 | lines | marker | what | size |
 |---|---|---|---|
 | 62–213 | V285 | /V286 look | 22.7 KB |
 | 214–229 | V330 | open quote shows the name typed on it (to_name, via pp_public_invoice) | 5.4 KB |
-| 230–252 | V300 | edit mode — the quotation itself is the editor (opened by Petra Admin | 4.3 KB |
-| 253–286 | V305 | online translation when the built-in dictionary doesn't know the words | 6.0 KB |
+| 230–252 | V300 | edit mode — the quotation itself is the editor (opened by Petra Admin | 5.2 KB |
+| 253–286 | V305 | online translation when the built-in dictionary doesn't know the words | 6.4 KB |
 | 287–304 | V312 | per-line weight & colour | 2.2 KB |
-| 305–329 | V327 | installation line — تركيب / Installation, price typed by hand | 2.3 KB |
+| 305–311 | V327 | installation line — تركيب / Installation, price typed by hand | 0.9 KB |
+| 312–330 | V346 | note alignment r/c/l | 1.5 KB |
 
