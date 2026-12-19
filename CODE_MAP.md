@@ -2,9 +2,9 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11152 lines · 1769.3 KB
+## admin/index.html — 11186 lines · 1776.2 KB
 
-⛔ do not read (huge single lines): L10 (8.6 KB), L1420 (24.4 KB), L1455 (33.3 KB), L1458 (50.4 KB), L1919 (46.2 KB), L9497 (8.3 KB), L9537 (51.1 KB), L9571 (9.3 KB)
+⛔ do not read (huge single lines): L10 (8.6 KB), L1420 (24.4 KB), L1455 (33.3 KB), L1458 (50.4 KB), L1919 (46.2 KB), L9531 (8.3 KB), L9571 (51.1 KB), L9605 (9.3 KB)
 
 | lines | marker | what | size |
 |---|---|---|---|
@@ -109,191 +109,192 @@
 | 5381–5393 | V68 | product card brand chip + spec line; product page spec table + datashe | 1.3 KB |
 | 5394–5418 | V226 | brand/model chips only when «إظهار الماركة والموديل» is ticked | 2.6 KB |
 | 5419–5483 | V69 | owner controls each size box — add / delete per product (form + produc | 7.3 KB |
-| 5484–5530 | V71 | owner-controlled products-per-row for the whole home page | 4.1 KB |
-| 5531–5539 | V72 | visible "out of stock" checkbox in the product form, synced with the s | 0.9 KB |
-| 5540–5552 | V74 | move the sizes editor to the top of the product form (under price / ou | 0.8 KB |
-| 5553–5672 | V75 | owner-editable "order directly" rows (product page + cart) | 12.4 KB |
-| 5673–5677 | V76 | multi-size selection (+select all), note on top of WhatsApp message, o | 0.2 KB |
-| 5678–5752 | V188 | short professional WhatsApp message — bold titles, code kept small aft | 9.3 KB |
-| 5753–5799 | V78 | per-size prices | 5.7 KB |
-| 5800–5802 | V79 | product page photo shows fully (frame follows the image height) | 0.4 KB |
-| 5803–5805 | V80 | bell chip matches the cart button (gold icon on black by default, owne | 0.6 KB |
-| 5806–5861 | V81 | top-row buttons — gold frame on all / none, owner-controlled size (ico | 5.9 KB |
-| 5862–5943 | V82 | bell inside the same row; equal squares; per-button colours/order; liv | 10.6 KB |
-| 5944–6030 | V83 | move the four squares together, strip background, brand words, extra w | 9.5 KB |
-| 6031–6065 | V84 | drag the buttons in the panel row to reorder; Save button | 2.3 KB |
-| 6066–6073 | V85 | delete a product from inside its edit form | 0.7 KB |
-| 6074–6078 | V217 |  | 0.2 KB |
-| 6079–6082 | V86 | delete button on its own row under Save/Cancel | 0.5 KB |
-| 6083–6141 | V87 | smarter search (spoken numbers, amps, typo tolerance, suggestions) + v | 7.1 KB |
-| 6142–6147 | V222 | best of 5 voice guesses | 0.7 KB |
-| 6148–6192 | V88 | re-order the last order (stored only on the customer's phone) | 6.1 KB |
-| 6193–6207 | V89 | restore the saved cart after products arrive (it was dropped at page l | 0.7 KB |
-| 6208–6240 | V91 | English translation review (pending -> owner approves; customers see E | 4.1 KB |
-| 6241–6258 | V92 | strict amps / poles / AC-DC filtering in search, with "not available" | 1.1 KB |
-| 6259–6303 | V93 | English for home-section texts (owner approves, customers see English | 4.9 KB |
-| 6304–6359 | V94 | quick translation sheet from the product card (owner only) | 5.1 KB |
-| 6360–6382 | V95 | (phase 1): simplified product edit form (hide-only; every field stays | 2.1 KB |
-| 6383–6490 | V96 | (phase 2): product detail blocks — note / extra description / spec tab | 11.0 KB |
-| 6491–6516 | V97 | visible failure reports (owner only): any error is shown with its reas | 2.5 KB |
-| 6517–6519 | V99 | price range (from – to) + tall description box | 0.2 KB |
-| 6520–6612 | V104 | price text style (numbers + words): size / weight / width / color, liv | 10.3 KB |
-| 6613–6616 | V105 | fixed-height description box (scrolls inside), caret kept in view abov | 0.6 KB |
-| 6617–6647 | V108 | 📋 copy button for every text field / read-only text box in the owner i | 2.6 KB |
-| 6648–6714 | V111 | "افتتاحية المتجر" — owner controls how long the splash stays (0-10 s) | 7.7 KB |
-| 6715–6792 | V112 | permanent "＋ أضف منتجاً هنا" slot in the empty cell of a manual produc | 7.3 KB |
-| 6793–6793 | V114 | product ✥ handle always visible (owner, home page) beside ✎ and 🌐; wor | 0.1 KB |
-| 6794–6811 | V113 | finger drag-and-drop — ⠿ handles to reorder home rows, products (withi | 3.1 KB |
-| 6812–6844 | V114 | ✎ 🌐 ✥ same size, same line (home page, owner only) | 3.3 KB |
-| 6845–6848 | V127 | instant scroll (page has smooth scrolling, which made drag auto-scroll | 0.3 KB |
-| 6849–6893 | V127 | bigger edge zones + speeds up the longer the finger stays at the edge | 2.8 KB |
-| 6894–6988 | V128 | finger over another product = swap target (A↔B), nothing else moves | 6.7 KB |
-| 6989–7026 | V128 | swap A↔B — each takes the other's exact place | 3.5 KB |
-| 7027–7027 | V116 | each suggested size chip is a toggle (tap ✓ to remove, tap ＋ to add), | 0.1 KB |
-| 7028–7050 | V115 | read the amp range from the product name (e.g. "من 6A إلى 125A") and f | 2.3 KB |
-| 7051–7130 | V228 | the «📐 read from name» size helper is for breakers only (its size seri | 7.2 KB |
-| 7131–7131 | V119 | sliding text lines (unlimited; every message has its own text, colour+ | 0.2 KB |
-| 7132–7137 | V117 | owner-designed top bar — background (colour / gradient / photo + dim) | 0.8 KB |
-| 7138–7338 | V118 | with a custom background, the brand and the header buttons show letter | 25.3 KB |
-| 7339–7339 | V121 | owner sees hidden products (marked) and switches them shown/hidden fro | 0.2 KB |
-| 7340–7414 | V217 | home product rows never keep a gap after a delete, and a new product a | 6.4 KB |
-| 7415–7476 | V122 | owner "＋" cells in product rows (always visible, not only in edit mode | 7.2 KB |
-| 7477–7523 | V229 | slider / wide image → ✏️ edit (inside: add, delete, replace, reorder e | 7.0 KB |
-| 7524–7545 | V123 | staff accounts — a staff login only PROPOSES changes (server-enforced) | 2.3 KB |
-| 7546–7574 | V207 | staff may show/hide their department's products | 3.3 KB |
-| 7575–7585 | V198 | product adds/edits saved directly (adds stay hidden until the owner sh | 0.9 KB |
-| 7586–7589 | V199 | staff delete directly inside their department | 0.8 KB |
-| 7590–7680 | V245 | keep the code the server gave | 10.8 KB |
-| 7681–7684 | V191 | small gold chip under the logo — «👷 جمال · ❄️ المكيفات» | 0.6 KB |
-| 7685–7704 | V138 | owner login screen gets «نسيت كلمة المرور؟»; dev menu gets «تغيير كلمة | 2.6 KB |
-| 7705–7794 | V189 | simple staff screen — one-step «add + send on WhatsApp», compact cards | 15.4 KB |
-| 7795–7802 | V126 | owner "تحديث الموقع" button — always on screen; saves pending edits, r | 1.1 KB |
-| 7803–7851 | V160 | staff see «تحديث الموقع» too | 2.9 KB |
-| 7852–7870 | V139 | departments (⚡ الكهرباء / ❄️ المكيفات …) — editable bottom bar, depart | 2.8 KB |
-| 7871–7884 | V200 | «كل المتجر» | 6.2 KB |
-| 7885–7901 | V140 | WhatsApp numbers — main numbers on the general store, each department | 4.0 KB |
-| 7902–7926 | V141 | orders and product WhatsApp go to the department of the product (by it | 4.2 KB |
-| 7927–7934 | V142 | department code series (PP- / MK- …), owner-controlled; manual codes a | 1.2 KB |
-| 7935–7942 | V143 | air-conditioner options in the product form — BTU/ton capacities, sing | 0.9 KB |
-| 7943–7946 | V196 | BTU/phase/copper fillers only for AC units, not accessories | 1.2 KB |
-| 7947–8005 | V197 | no amp / breaker hints in the AC department | 10.9 KB |
-| 8006–8016 | V135 | owner-only product code — gold badge under the name when a product is | 1.5 KB |
-| 8017–8047 | V137 | in the add/edit form the badge follows the «كود هذا المنتج» field (a n | 3.3 KB |
-| 8048–8062 | V132 | owner "قفل التحريك" — moving products/rows is locked by default so scr | 3.0 KB |
-| 8063–8070 | V129 | cart badge hidden when the cart is empty (no "0"); shows the count as | 0.7 KB |
-| 8071–8156 | V130 | «📷 فحص قبل الإضافة» — owner/staff photo or gallery image → reads the m | 9.5 KB |
-| 8157–8165 | V131 | several crops in ONE model run (faster on phones) | 0.9 KB |
-| 8166–8247 | V131 | warm the AI + OCR in the background as soon as the add-product form op | 7.1 KB |
-| 8248–8307 | V131 | fast path: model text found → show the answer right away, shape compar | 6.6 KB |
-| 8308–8380 | V150 | anonymous customer stats · customer sharing · deleted-photo trash (own | 10.3 KB |
-| 8381–8517 | V247 | old / deleted codes | 25.9 KB |
-| 8518–8526 | V154 | install the app — small dismissible pill (✕ = gone for good) + «📲 نزّل | 0.9 KB |
-| 8527–8533 | V202 | staff get the install pill too | 0.9 KB |
-| 8534–8563 | V183 | one pill, three stages – button → «جاري التثبيت…» → «تم التثبيت» | 5.0 KB |
-| 8564–8566 | V156 | staff department — each employee works inside the department(s) the ow | 0.4 KB |
-| 8567–8580 | V193 | uncategorised products stay editable so staff can move them into their | 2.3 KB |
-| 8581–8584 | V193 | staff must pick one of their department's categories — no «بدون قسم» | 0.5 KB |
-| 8585–8586 | V194 | «＋ قسم جديد…» — staff can add a category; it joins their department wh | 0.3 KB |
-| 8587–8616 | V245 | the new category is created on the server right away (staff_cat), like | 5.8 KB |
-| 8617–8618 | V235 | staff outside his department edits nothing; the top header stays owner | 0.9 KB |
-| 8619–8620 | V238 | staff row sheet: compact slots, no extra settings | 0.7 KB |
-| 8621–8629 | V157 | sliders / images / product rows added from a department live on that d | 1.3 KB |
-| 8630–8638 | V194 | approving a staff product whose category is new → create the category | 1.2 KB |
-| 8639–8640 | V198 | approve = show to customers | 0.2 KB |
-| 8641–8641 | V195 | products approved from staff stay in their department only — never aut | 0.1 KB |
-| 8642–8643 | V204 | products of a separate department (e.g. ❄️ المكيفات) never land on the | 0.3 KB |
-| 8644–8653 | V198 | «🗂 أقسامي» — staff add / rename / delete the categories of their own d | 3.2 KB |
-| 8654–8654 | V245 | staff — create a category of their department on the server from the p | 0.2 KB |
-| 8655–8675 | V245 | staff — tap the product code to type your own code (switches the code | 3.5 KB |
-| 8676–8685 | V200 | «🏪 كل المتجر» view + compact department header / chips + darker bottom | 3.5 KB |
-| 8686–8692 | V203 | staff «＋ أضف» in their department front — only a 2-products row unless | 2.0 KB |
-| 8693–8719 | V238 | staff (non-electrical department, e.g. ❄️ المكيفات) — row slots open t | 3.0 KB |
-| 8720–8726 | V207 | staff own new products stay hidden until the owner approves; after tha | 0.8 KB |
-| 8727–8733 | V206 | «ظاهر / مخفي» at the top of the product pencil — synced with the form' | 1.9 KB |
-| 8734–8743 | V208 | product counts per department (owner: all + every department; staff: t | 1.8 KB |
-| 8744–8772 | V210 | one owner-managed contact list — name, number, and where it shows (توا | 6.2 KB |
-| 8773–8774 | V209 | empty department → «قريباً» + contact sheet for customers; «تواصل معنا | 2.0 KB |
-| 8775–8793 | V270 | no country flags anywhere (owner, Dec 2026) | 3.9 KB |
-| 8794–8798 | V191 | staff mode — tidy bottom pills (no drag-lock, short labels) | 1.2 KB |
-| 8799–8807 | V190 | 👁 show / hide on every password field | 2.2 KB |
-| 8808–8839 | V189 | one-step staff add + send login on WhatsApp | 4.6 KB |
-| 8840–8867 | V158 | staff log in with their WhatsApp number; owner shares the app + passwo | 4.6 KB |
-| 8868–8872 | V159 | iPhone (notch / Dynamic Island) — keep the top bar below the status ba | 0.7 KB |
-| 8873–8887 | V162 | bottom bar — «التصنيفات» lights while the categories menu is open, «تو | 1.5 KB |
-| 8888–8897 | V163 | the categories menu always ends above the bottom bar, and the bar stay | 1.2 KB |
-| 8898–8907 | V164 | two-option products (e.g. «مع واي فاي / بدون واي فاي»): sizes written | 2.8 KB |
-| 8908–8968 | V165 | any number of levels — "النوع · التيار · الأقطاب · الأمبير": one row o | 9.3 KB |
-| 8969–8990 | V168 | "مواصفات اختيارك" — per-option details (extra.optDetails) shown only f | 3.1 KB |
-| 8991–9002 | V166 | prices — "$" after the number (31$) everywhere instead of "USD", darke | 1.0 KB |
-| 9003–9019 | V167 | price style back under the owner's control (🔠 panel) + orange family; | 2.1 KB |
-| 9020–9027 | V172 | customer note boxes — no manual resize/drag; they grow downward automa | 0.9 KB |
-| 9028–9031 | V173 | quantity-per-size rows on ONE compact line (smaller label, tight − 1 + | 1.7 KB |
-| 9032–9037 | V174 | product details show the FULL photo (the 520px card copy was being reu | 0.6 KB |
-| 9038–9042 | V177 | short branded product links — petrapowergroup.github.io/p/<CODE> (What | 0.6 KB |
-| 9043–9045 | V178 | laptop/desktop header — full width, bigger brand (right) and icons (le | 1.3 KB |
-| 9046–9054 | V227 | tap the 🙈 hidden count → list of hidden products (what is missing · op | 2.7 KB |
-| 9055–9076 | V247 | archive = once-visible products | 4.0 KB |
-| 9077–9110 | V232 | nested categories — a main section opens its sub-sections, then the pr | 9.0 KB |
-| 9111–9165 | V241 | cover image of each main section on the Google landing page (owner onl | 10.2 KB |
-| 9166–9307 | V244 | customer reviews — product page section, write sheet, gentle reminder, | 19.9 KB |
-| 9308–9409 | V247 | permanent store codes · extra code · delete with replacement · archive | 13.5 KB |
-| 9410–9438 | V248 | shipping & returns policy — one quiet line on the product, details in | 4.4 KB |
-| 9439–9458 | V249 | «من نحن» page — opens from the bottom «تواصل معنا», the ☰ menu and #ab | 5.2 KB |
-| 9459–9507 | V264 | about hero (Gemini design) + about nav button | 27.6 KB |
-| 9508–9535 | V264 | one-time hint above the «من نحن» nav button (skipped while the install | 4.2 KB |
-| 9536–9602 | V252 | «من نحن» — «اعرف أكثر» on a card opens its full explanation in a botto | 80.3 KB |
-| 9603–9648 | V250 | owner panel «واجهة الصفحة الرئيسية» — text, colour, size and slider ph | 7.5 KB |
-| 9649–9649 | V304 | Petra Quotes language (ع / EN), per phone | 0.1 KB |
-| 9650–9652 | V330 | no choice saved yet → follow the phone's language (Arabic phone → عربي | 0.5 KB |
-| 9653–10070 | V321 | full English for the quotes app | 26.8 KB |
-| 10071–10081 | V326 |  | 6.4 KB |
-| 10082–10082 | V333 | the ع/EN buttons on the login screen call it from onclick — it lives i | 0.2 KB |
-| 10083–10260 | V280 | invoices (owner) + store orders as drafts + maintenance mode | 23.7 KB |
-| 10261–10265 | V313 | smart customer search, info, undo toast, staff activity feed | 0.9 KB |
-| 10266–10357 | V314 | team — invite links (staff picks own password), devices, reset links | 32.1 KB |
-| 10358–10379 | V320 | opening splash (owner sets text + seconds) | 8.9 KB |
-| 10380–10436 | V285 | discount + TVA are per invoice (never stored on the customer). adj={dt | 14.1 KB |
-| 10437–10440 | V300 | the editor IS the quotation — /i/?edit=1 in an iframe, talking by post | 0.7 KB |
-| 10441–10462 | V302 | never lose a quotation — local copy on every change + server autosave | 3.6 KB |
-| 10463–10467 | V326 | 🔧 installations — schedule from a sent quotation, flashing reminder in | 0.6 KB |
-| 10468–10478 | V343 | «🔧 للتركيبات» — only quotes the owner sends there; they wait (pending, | 2.9 KB |
-| 10479–10484 | V332 | countdown on each planned appointment — «⏳ باقي 4 أيام · 3 ساعات · 12 | 2.3 KB |
-| 10485–10485 | V340 | done appointments leave the list and go to «📜 السجل» (history, kept fo | 0.1 KB |
-| 10486–10504 | V341 | texts written in both languages (dictionary can't split mixed lines) | 5.2 KB |
-| 10505–10512 | V332 | saved on the server — refreshing the list must never report «ما انحفظ» | 2.4 KB |
-| 10513–10516 | V329 | phone notifications for installations — subscribe this phone (pp_push_ | 0.6 KB |
-| 10517–10517 | V334 | self-healing — every app open: if notifications are allowed, make sure | 0.2 KB |
-| 10518–10522 | V339 | retired | 0.9 KB |
-| 10523–10527 | V335 | notification tap → open 🔧 tab on that appointment (SW message, or #ins | 1.0 KB |
-| 10528–10530 | V337 | while typing in the quotes app, hide the floating buttons and the flas | 0.5 KB |
-| 10531–10531 | V338 | Telegram reminders (bot owned by the company; replaces the old WhatsAp | 0.2 KB |
-| 10532–10535 | V342 | bot messages follow the app language | 1.4 KB |
-| 10536–10542 | V344 | Telegram card compact — one short line | 2.4 KB |
-| 10543–10560 | V339 | phone (web-push) notifications retired — Telegram does the reminders; | 4.1 KB |
-| 10561–10565 | V331 | «📅 موعد تركيب جديد» from the 🔧 tab — pick a sent quotation, then the s | 1.1 KB |
-| 10566–10566 | V345 |  | 2.0 KB |
-| 10567–10583 | V307 | ☀️ Solar quotation — big & simple icon rows; same data, same standard | 5.6 KB |
-| 10584–10649 | V323 | compact solar editor, palette toggle, tap-to-write, draft delete, inst | 12.6 KB |
-| 10650–10659 | V312 | per-line weight & colour in the solar editor | 2.3 KB |
-| 10660–10717 | V325 | icon language — tap an icon, pick English or عربي; the chosen word is | 14.7 KB |
-| 10718–10731 | V348 | keep note alignment + font (V346/V347) when saving | 2.5 KB |
-| 10732–10770 | V308 | countries, trash bin, delete customer | 8.8 KB |
-| 10771–10786 | V298 | custom (non-store) line + my saved custom items | 3.5 KB |
-| 10787–10803 | V298 | drag ⇕ to resize a note box (finger or mouse) | 7.1 KB |
-| 10804–10807 | V299 | Petra Quotes mode (/q/ → /admin/?q=1): open quotations straight after | 2.8 KB |
-| 10808–10809 | V299 | a staff member who may only write quotations is sent to Petra Quotes | 0.3 KB |
-| 10810–10823 | V299 | staff password requests (owner) | 1.6 KB |
-| 10824–10843 | V328 | open quote — send without a customer | 4.6 KB |
-| 10844–10855 | V328 | a copy in the customer's name (new number, own link); the open quote s | 1.5 KB |
-| 10856–10984 | V297 | quotations list for this customer (accounting lives in the company sys | 19.6 KB |
-| 10985–10987 | V148 | customers can't long-press / drag-save product photos (screenshots sti | 0.3 KB |
-| 10988–10995 | V224 | size / price boxes all the same width, lined up under each other | 0.7 KB |
-| 10996–11007 | V226 | every card in a row ends on the same line — names may take 2 or 3 line | 0.9 KB |
-| 11008–11063 | V181 | auto-update. Checks version.json on open / return / every 5 min. Idle | 4.0 KB |
-| 11064–11073 | V225 | the "⚡ fill breaker sizes 2→63A" button shows only for breakers (قاطع | 1.1 KB |
-| 11074–11112 | V230 | trust editor — each brand / certificate / "why" line on its own with ✕ | 5.6 KB |
-| 11113–11147 | V279 | product page photos — swipe, arrows, dots and «1 من N» counter (Amazon | 3.3 KB |
-| 11148–11152 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
+| 5484–5496 | V71 | owner-controlled products-per-row for the whole home page | 0.7 KB |
+| 5497–5564 | V349 | customer home = search + category tiles + featured + slider + every ma | 10.3 KB |
+| 5565–5573 | V72 | visible "out of stock" checkbox in the product form, synced with the s | 0.9 KB |
+| 5574–5586 | V74 | move the sizes editor to the top of the product form (under price / ou | 0.8 KB |
+| 5587–5706 | V75 | owner-editable "order directly" rows (product page + cart) | 12.4 KB |
+| 5707–5711 | V76 | multi-size selection (+select all), note on top of WhatsApp message, o | 0.2 KB |
+| 5712–5786 | V188 | short professional WhatsApp message — bold titles, code kept small aft | 9.3 KB |
+| 5787–5833 | V78 | per-size prices | 5.7 KB |
+| 5834–5836 | V79 | product page photo shows fully (frame follows the image height) | 0.4 KB |
+| 5837–5839 | V80 | bell chip matches the cart button (gold icon on black by default, owne | 0.6 KB |
+| 5840–5895 | V81 | top-row buttons — gold frame on all / none, owner-controlled size (ico | 5.9 KB |
+| 5896–5977 | V82 | bell inside the same row; equal squares; per-button colours/order; liv | 10.6 KB |
+| 5978–6064 | V83 | move the four squares together, strip background, brand words, extra w | 9.5 KB |
+| 6065–6099 | V84 | drag the buttons in the panel row to reorder; Save button | 2.3 KB |
+| 6100–6107 | V85 | delete a product from inside its edit form | 0.7 KB |
+| 6108–6112 | V217 |  | 0.2 KB |
+| 6113–6116 | V86 | delete button on its own row under Save/Cancel | 0.5 KB |
+| 6117–6175 | V87 | smarter search (spoken numbers, amps, typo tolerance, suggestions) + v | 7.1 KB |
+| 6176–6181 | V222 | best of 5 voice guesses | 0.7 KB |
+| 6182–6226 | V88 | re-order the last order (stored only on the customer's phone) | 6.1 KB |
+| 6227–6241 | V89 | restore the saved cart after products arrive (it was dropped at page l | 0.7 KB |
+| 6242–6274 | V91 | English translation review (pending -> owner approves; customers see E | 4.1 KB |
+| 6275–6292 | V92 | strict amps / poles / AC-DC filtering in search, with "not available" | 1.1 KB |
+| 6293–6337 | V93 | English for home-section texts (owner approves, customers see English | 4.9 KB |
+| 6338–6393 | V94 | quick translation sheet from the product card (owner only) | 5.1 KB |
+| 6394–6416 | V95 | (phase 1): simplified product edit form (hide-only; every field stays | 2.1 KB |
+| 6417–6524 | V96 | (phase 2): product detail blocks — note / extra description / spec tab | 11.0 KB |
+| 6525–6550 | V97 | visible failure reports (owner only): any error is shown with its reas | 2.5 KB |
+| 6551–6553 | V99 | price range (from – to) + tall description box | 0.2 KB |
+| 6554–6646 | V104 | price text style (numbers + words): size / weight / width / color, liv | 10.3 KB |
+| 6647–6650 | V105 | fixed-height description box (scrolls inside), caret kept in view abov | 0.6 KB |
+| 6651–6681 | V108 | 📋 copy button for every text field / read-only text box in the owner i | 2.6 KB |
+| 6682–6748 | V111 | "افتتاحية المتجر" — owner controls how long the splash stays (0-10 s) | 7.7 KB |
+| 6749–6826 | V112 | permanent "＋ أضف منتجاً هنا" slot in the empty cell of a manual produc | 7.3 KB |
+| 6827–6827 | V114 | product ✥ handle always visible (owner, home page) beside ✎ and 🌐; wor | 0.1 KB |
+| 6828–6845 | V113 | finger drag-and-drop — ⠿ handles to reorder home rows, products (withi | 3.1 KB |
+| 6846–6878 | V114 | ✎ 🌐 ✥ same size, same line (home page, owner only) | 3.3 KB |
+| 6879–6882 | V127 | instant scroll (page has smooth scrolling, which made drag auto-scroll | 0.3 KB |
+| 6883–6927 | V127 | bigger edge zones + speeds up the longer the finger stays at the edge | 2.8 KB |
+| 6928–7022 | V128 | finger over another product = swap target (A↔B), nothing else moves | 6.7 KB |
+| 7023–7060 | V128 | swap A↔B — each takes the other's exact place | 3.5 KB |
+| 7061–7061 | V116 | each suggested size chip is a toggle (tap ✓ to remove, tap ＋ to add), | 0.1 KB |
+| 7062–7084 | V115 | read the amp range from the product name (e.g. "من 6A إلى 125A") and f | 2.3 KB |
+| 7085–7164 | V228 | the «📐 read from name» size helper is for breakers only (its size seri | 7.2 KB |
+| 7165–7165 | V119 | sliding text lines (unlimited; every message has its own text, colour+ | 0.2 KB |
+| 7166–7171 | V117 | owner-designed top bar — background (colour / gradient / photo + dim) | 0.8 KB |
+| 7172–7372 | V118 | with a custom background, the brand and the header buttons show letter | 25.3 KB |
+| 7373–7373 | V121 | owner sees hidden products (marked) and switches them shown/hidden fro | 0.2 KB |
+| 7374–7448 | V217 | home product rows never keep a gap after a delete, and a new product a | 6.4 KB |
+| 7449–7510 | V122 | owner "＋" cells in product rows (always visible, not only in edit mode | 7.2 KB |
+| 7511–7557 | V229 | slider / wide image → ✏️ edit (inside: add, delete, replace, reorder e | 7.0 KB |
+| 7558–7579 | V123 | staff accounts — a staff login only PROPOSES changes (server-enforced) | 2.3 KB |
+| 7580–7608 | V207 | staff may show/hide their department's products | 3.3 KB |
+| 7609–7619 | V198 | product adds/edits saved directly (adds stay hidden until the owner sh | 0.9 KB |
+| 7620–7623 | V199 | staff delete directly inside their department | 0.8 KB |
+| 7624–7714 | V245 | keep the code the server gave | 10.8 KB |
+| 7715–7718 | V191 | small gold chip under the logo — «👷 جمال · ❄️ المكيفات» | 0.6 KB |
+| 7719–7738 | V138 | owner login screen gets «نسيت كلمة المرور؟»; dev menu gets «تغيير كلمة | 2.6 KB |
+| 7739–7828 | V189 | simple staff screen — one-step «add + send on WhatsApp», compact cards | 15.4 KB |
+| 7829–7836 | V126 | owner "تحديث الموقع" button — always on screen; saves pending edits, r | 1.1 KB |
+| 7837–7885 | V160 | staff see «تحديث الموقع» too | 2.9 KB |
+| 7886–7904 | V139 | departments (⚡ الكهرباء / ❄️ المكيفات …) — editable bottom bar, depart | 2.8 KB |
+| 7905–7918 | V200 | «كل المتجر» | 6.2 KB |
+| 7919–7935 | V140 | WhatsApp numbers — main numbers on the general store, each department | 4.0 KB |
+| 7936–7960 | V141 | orders and product WhatsApp go to the department of the product (by it | 4.2 KB |
+| 7961–7968 | V142 | department code series (PP- / MK- …), owner-controlled; manual codes a | 1.2 KB |
+| 7969–7976 | V143 | air-conditioner options in the product form — BTU/ton capacities, sing | 0.9 KB |
+| 7977–7980 | V196 | BTU/phase/copper fillers only for AC units, not accessories | 1.2 KB |
+| 7981–8039 | V197 | no amp / breaker hints in the AC department | 10.9 KB |
+| 8040–8050 | V135 | owner-only product code — gold badge under the name when a product is | 1.5 KB |
+| 8051–8081 | V137 | in the add/edit form the badge follows the «كود هذا المنتج» field (a n | 3.3 KB |
+| 8082–8096 | V132 | owner "قفل التحريك" — moving products/rows is locked by default so scr | 3.0 KB |
+| 8097–8104 | V129 | cart badge hidden when the cart is empty (no "0"); shows the count as | 0.7 KB |
+| 8105–8190 | V130 | «📷 فحص قبل الإضافة» — owner/staff photo or gallery image → reads the m | 9.5 KB |
+| 8191–8199 | V131 | several crops in ONE model run (faster on phones) | 0.9 KB |
+| 8200–8281 | V131 | warm the AI + OCR in the background as soon as the add-product form op | 7.1 KB |
+| 8282–8341 | V131 | fast path: model text found → show the answer right away, shape compar | 6.6 KB |
+| 8342–8414 | V150 | anonymous customer stats · customer sharing · deleted-photo trash (own | 10.3 KB |
+| 8415–8551 | V247 | old / deleted codes | 25.9 KB |
+| 8552–8560 | V154 | install the app — small dismissible pill (✕ = gone for good) + «📲 نزّل | 0.9 KB |
+| 8561–8567 | V202 | staff get the install pill too | 0.9 KB |
+| 8568–8597 | V183 | one pill, three stages – button → «جاري التثبيت…» → «تم التثبيت» | 5.0 KB |
+| 8598–8600 | V156 | staff department — each employee works inside the department(s) the ow | 0.4 KB |
+| 8601–8614 | V193 | uncategorised products stay editable so staff can move them into their | 2.3 KB |
+| 8615–8618 | V193 | staff must pick one of their department's categories — no «بدون قسم» | 0.5 KB |
+| 8619–8620 | V194 | «＋ قسم جديد…» — staff can add a category; it joins their department wh | 0.3 KB |
+| 8621–8650 | V245 | the new category is created on the server right away (staff_cat), like | 5.8 KB |
+| 8651–8652 | V235 | staff outside his department edits nothing; the top header stays owner | 0.9 KB |
+| 8653–8654 | V238 | staff row sheet: compact slots, no extra settings | 0.7 KB |
+| 8655–8663 | V157 | sliders / images / product rows added from a department live on that d | 1.3 KB |
+| 8664–8672 | V194 | approving a staff product whose category is new → create the category | 1.2 KB |
+| 8673–8674 | V198 | approve = show to customers | 0.2 KB |
+| 8675–8675 | V195 | products approved from staff stay in their department only — never aut | 0.1 KB |
+| 8676–8677 | V204 | products of a separate department (e.g. ❄️ المكيفات) never land on the | 0.3 KB |
+| 8678–8687 | V198 | «🗂 أقسامي» — staff add / rename / delete the categories of their own d | 3.2 KB |
+| 8688–8688 | V245 | staff — create a category of their department on the server from the p | 0.2 KB |
+| 8689–8709 | V245 | staff — tap the product code to type your own code (switches the code | 3.5 KB |
+| 8710–8719 | V200 | «🏪 كل المتجر» view + compact department header / chips + darker bottom | 3.5 KB |
+| 8720–8726 | V203 | staff «＋ أضف» in their department front — only a 2-products row unless | 2.0 KB |
+| 8727–8753 | V238 | staff (non-electrical department, e.g. ❄️ المكيفات) — row slots open t | 3.0 KB |
+| 8754–8760 | V207 | staff own new products stay hidden until the owner approves; after tha | 0.8 KB |
+| 8761–8767 | V206 | «ظاهر / مخفي» at the top of the product pencil — synced with the form' | 1.9 KB |
+| 8768–8777 | V208 | product counts per department (owner: all + every department; staff: t | 1.8 KB |
+| 8778–8806 | V210 | one owner-managed contact list — name, number, and where it shows (توا | 6.2 KB |
+| 8807–8808 | V209 | empty department → «قريباً» + contact sheet for customers; «تواصل معنا | 2.0 KB |
+| 8809–8827 | V270 | no country flags anywhere (owner, Dec 2026) | 3.9 KB |
+| 8828–8832 | V191 | staff mode — tidy bottom pills (no drag-lock, short labels) | 1.2 KB |
+| 8833–8841 | V190 | 👁 show / hide on every password field | 2.2 KB |
+| 8842–8873 | V189 | one-step staff add + send login on WhatsApp | 4.6 KB |
+| 8874–8901 | V158 | staff log in with their WhatsApp number; owner shares the app + passwo | 4.6 KB |
+| 8902–8906 | V159 | iPhone (notch / Dynamic Island) — keep the top bar below the status ba | 0.7 KB |
+| 8907–8921 | V162 | bottom bar — «التصنيفات» lights while the categories menu is open, «تو | 1.5 KB |
+| 8922–8931 | V163 | the categories menu always ends above the bottom bar, and the bar stay | 1.2 KB |
+| 8932–8941 | V164 | two-option products (e.g. «مع واي فاي / بدون واي فاي»): sizes written | 2.8 KB |
+| 8942–9002 | V165 | any number of levels — "النوع · التيار · الأقطاب · الأمبير": one row o | 9.3 KB |
+| 9003–9024 | V168 | "مواصفات اختيارك" — per-option details (extra.optDetails) shown only f | 3.1 KB |
+| 9025–9036 | V166 | prices — "$" after the number (31$) everywhere instead of "USD", darke | 1.0 KB |
+| 9037–9053 | V167 | price style back under the owner's control (🔠 panel) + orange family; | 2.1 KB |
+| 9054–9061 | V172 | customer note boxes — no manual resize/drag; they grow downward automa | 0.9 KB |
+| 9062–9065 | V173 | quantity-per-size rows on ONE compact line (smaller label, tight − 1 + | 1.7 KB |
+| 9066–9071 | V174 | product details show the FULL photo (the 520px card copy was being reu | 0.6 KB |
+| 9072–9076 | V177 | short branded product links — petrapowergroup.github.io/p/<CODE> (What | 0.6 KB |
+| 9077–9079 | V178 | laptop/desktop header — full width, bigger brand (right) and icons (le | 1.3 KB |
+| 9080–9088 | V227 | tap the 🙈 hidden count → list of hidden products (what is missing · op | 2.7 KB |
+| 9089–9110 | V247 | archive = once-visible products | 4.0 KB |
+| 9111–9144 | V232 | nested categories — a main section opens its sub-sections, then the pr | 9.0 KB |
+| 9145–9199 | V241 | cover image of each main section on the Google landing page (owner onl | 10.2 KB |
+| 9200–9341 | V244 | customer reviews — product page section, write sheet, gentle reminder, | 19.9 KB |
+| 9342–9443 | V247 | permanent store codes · extra code · delete with replacement · archive | 13.5 KB |
+| 9444–9472 | V248 | shipping & returns policy — one quiet line on the product, details in | 4.4 KB |
+| 9473–9492 | V249 | «من نحن» page — opens from the bottom «تواصل معنا», the ☰ menu and #ab | 5.2 KB |
+| 9493–9541 | V264 | about hero (Gemini design) + about nav button | 27.6 KB |
+| 9542–9569 | V264 | one-time hint above the «من نحن» nav button (skipped while the install | 4.2 KB |
+| 9570–9636 | V252 | «من نحن» — «اعرف أكثر» on a card opens its full explanation in a botto | 80.3 KB |
+| 9637–9682 | V250 | owner panel «واجهة الصفحة الرئيسية» — text, colour, size and slider ph | 7.5 KB |
+| 9683–9683 | V304 | Petra Quotes language (ع / EN), per phone | 0.1 KB |
+| 9684–9686 | V330 | no choice saved yet → follow the phone's language (Arabic phone → عربي | 0.5 KB |
+| 9687–10104 | V321 | full English for the quotes app | 26.8 KB |
+| 10105–10115 | V326 |  | 6.4 KB |
+| 10116–10116 | V333 | the ع/EN buttons on the login screen call it from onclick — it lives i | 0.2 KB |
+| 10117–10294 | V280 | invoices (owner) + store orders as drafts + maintenance mode | 23.7 KB |
+| 10295–10299 | V313 | smart customer search, info, undo toast, staff activity feed | 0.9 KB |
+| 10300–10391 | V314 | team — invite links (staff picks own password), devices, reset links | 32.1 KB |
+| 10392–10413 | V320 | opening splash (owner sets text + seconds) | 8.9 KB |
+| 10414–10470 | V285 | discount + TVA are per invoice (never stored on the customer). adj={dt | 14.1 KB |
+| 10471–10474 | V300 | the editor IS the quotation — /i/?edit=1 in an iframe, talking by post | 0.7 KB |
+| 10475–10496 | V302 | never lose a quotation — local copy on every change + server autosave | 3.6 KB |
+| 10497–10501 | V326 | 🔧 installations — schedule from a sent quotation, flashing reminder in | 0.6 KB |
+| 10502–10512 | V343 | «🔧 للتركيبات» — only quotes the owner sends there; they wait (pending, | 2.9 KB |
+| 10513–10518 | V332 | countdown on each planned appointment — «⏳ باقي 4 أيام · 3 ساعات · 12 | 2.3 KB |
+| 10519–10519 | V340 | done appointments leave the list and go to «📜 السجل» (history, kept fo | 0.1 KB |
+| 10520–10538 | V341 | texts written in both languages (dictionary can't split mixed lines) | 5.2 KB |
+| 10539–10546 | V332 | saved on the server — refreshing the list must never report «ما انحفظ» | 2.4 KB |
+| 10547–10550 | V329 | phone notifications for installations — subscribe this phone (pp_push_ | 0.6 KB |
+| 10551–10551 | V334 | self-healing — every app open: if notifications are allowed, make sure | 0.2 KB |
+| 10552–10556 | V339 | retired | 0.9 KB |
+| 10557–10561 | V335 | notification tap → open 🔧 tab on that appointment (SW message, or #ins | 1.0 KB |
+| 10562–10564 | V337 | while typing in the quotes app, hide the floating buttons and the flas | 0.5 KB |
+| 10565–10565 | V338 | Telegram reminders (bot owned by the company; replaces the old WhatsAp | 0.2 KB |
+| 10566–10569 | V342 | bot messages follow the app language | 1.4 KB |
+| 10570–10576 | V344 | Telegram card compact — one short line | 2.4 KB |
+| 10577–10594 | V339 | phone (web-push) notifications retired — Telegram does the reminders; | 4.1 KB |
+| 10595–10599 | V331 | «📅 موعد تركيب جديد» from the 🔧 tab — pick a sent quotation, then the s | 1.1 KB |
+| 10600–10600 | V345 |  | 2.0 KB |
+| 10601–10617 | V307 | ☀️ Solar quotation — big & simple icon rows; same data, same standard | 5.6 KB |
+| 10618–10683 | V323 | compact solar editor, palette toggle, tap-to-write, draft delete, inst | 12.6 KB |
+| 10684–10693 | V312 | per-line weight & colour in the solar editor | 2.3 KB |
+| 10694–10751 | V325 | icon language — tap an icon, pick English or عربي; the chosen word is | 14.7 KB |
+| 10752–10765 | V348 | keep note alignment + font (V346/V347) when saving | 2.5 KB |
+| 10766–10804 | V308 | countries, trash bin, delete customer | 8.8 KB |
+| 10805–10820 | V298 | custom (non-store) line + my saved custom items | 3.5 KB |
+| 10821–10837 | V298 | drag ⇕ to resize a note box (finger or mouse) | 7.1 KB |
+| 10838–10841 | V299 | Petra Quotes mode (/q/ → /admin/?q=1): open quotations straight after | 2.8 KB |
+| 10842–10843 | V299 | a staff member who may only write quotations is sent to Petra Quotes | 0.3 KB |
+| 10844–10857 | V299 | staff password requests (owner) | 1.6 KB |
+| 10858–10877 | V328 | open quote — send without a customer | 4.6 KB |
+| 10878–10889 | V328 | a copy in the customer's name (new number, own link); the open quote s | 1.5 KB |
+| 10890–11018 | V297 | quotations list for this customer (accounting lives in the company sys | 19.6 KB |
+| 11019–11021 | V148 | customers can't long-press / drag-save product photos (screenshots sti | 0.3 KB |
+| 11022–11029 | V224 | size / price boxes all the same width, lined up under each other | 0.7 KB |
+| 11030–11041 | V226 | every card in a row ends on the same line — names may take 2 or 3 line | 0.9 KB |
+| 11042–11097 | V181 | auto-update. Checks version.json on open / return / every 5 min. Idle | 4.0 KB |
+| 11098–11107 | V225 | the "⚡ fill breaker sizes 2→63A" button shows only for breakers (قاطع | 1.1 KB |
+| 11108–11146 | V230 | trust editor — each brand / certificate / "why" line on its own with ✕ | 5.6 KB |
+| 11147–11181 | V279 | product page photos — swipe, arrows, dots and «1 من N» counter (Amazon | 3.3 KB |
+| 11182–11186 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
 
 ## i/index.html — 339 lines · 56.0 KB
 
