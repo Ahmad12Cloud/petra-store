@@ -2,9 +2,9 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11360 lines · 1838.3 KB
+## admin/index.html — 11421 lines · 1849.1 KB
 
-⛔ do not read (huge single lines): L10 (8.6 KB), L1421 (24.4 KB), L1456 (33.3 KB), L1459 (50.4 KB), L1920 (46.2 KB), L9519 (10.8 KB), L9594 (8.3 KB), L9634 (51.1 KB), L9668 (9.3 KB)
+⛔ do not read (huge single lines): L10 (8.6 KB), L1421 (24.4 KB), L1456 (33.3 KB), L1459 (50.4 KB), L1920 (46.2 KB), L9519 (10.8 KB), L9600 (8.3 KB), L9640 (51.1 KB), L9674 (9.3 KB)
 
 | lines | marker | what | size |
 |---|---|---|---|
@@ -239,69 +239,73 @@
 | 9152–9206 | V241 | cover image of each main section on the Google landing page (owner onl | 10.2 KB |
 | 9207–9348 | V244 | customer reviews — product page section, write sheet, gentle reminder, | 19.9 KB |
 | 9349–9450 | V247 | permanent store codes · extra code · delete with replacement · archive | 13.5 KB |
-| 9451–9479 | V248 | shipping & returns policy — one quiet line on the product, details in | 4.4 KB |
+| 9451–9479 | V248 | shipping & returns policy — one quiet line on the product, details in | 4.7 KB |
 | 9480–9499 | V249 | «من نحن» page — opens from the bottom «تواصل معنا», the ☰ menu and #ab | 5.2 KB |
 | 9500–9517 | V264 | about hero (Gemini design) + about nav button | 10.7 KB |
-| 9518–9543 | V351 | «الدعم والتواصل» — support panel under the store and at the end of «من | 19.0 KB |
+| 9518–9543 | V351 | «الدعم والتواصل» — support panel under the store and at the end of «من | 19.3 KB |
 | 9544–9566 | V354 | the customer follows / cancels the offers himself — link /shop/#off=<k | 4.9 KB |
-| 9567–9604 | V352 | link petrapowerstore.com/shop/#offers opens the join sheet | 23.2 KB |
-| 9605–9632 | V264 | one-time hint above the «من نحن» nav button (skipped while the install | 4.2 KB |
-| 9633–9699 | V252 | «من نحن» — «اعرف أكثر» on a card opens its full explanation in a botto | 80.3 KB |
-| 9700–9745 | V250 | owner panel «واجهة الصفحة الرئيسية» — text, colour, size and slider ph | 7.5 KB |
-| 9746–9746 | V304 | Petra Quotes language (ع / EN), per phone | 0.1 KB |
-| 9747–9749 | V330 | no choice saved yet → follow the phone's language (Arabic phone → عربي | 0.5 KB |
-| 9750–10167 | V321 | full English for the quotes app | 26.8 KB |
-| 10168–10178 | V326 |  | 6.4 KB |
-| 10179–10179 | V333 | the ع/EN buttons on the login screen call it from onclick — it lives i | 0.2 KB |
-| 10180–10357 | V280 | invoices (owner) + store orders as drafts + maintenance mode | 23.7 KB |
-| 10358–10362 | V313 | smart customer search, info, undo toast, staff activity feed | 0.9 KB |
-| 10363–10454 | V314 | team — invite links (staff picks own password), devices, reset links | 32.1 KB |
-| 10455–10476 | V320 | opening splash (owner sets text + seconds) | 8.9 KB |
-| 10477–10533 | V285 | discount + TVA are per invoice (never stored on the customer). adj={dt | 14.1 KB |
-| 10534–10537 | V300 | the editor IS the quotation — /i/?edit=1 in an iframe, talking by post | 0.7 KB |
-| 10538–10559 | V302 | never lose a quotation — local copy on every change + server autosave | 3.6 KB |
-| 10560–10564 | V326 | 🔧 installations — schedule from a sent quotation, flashing reminder in | 0.6 KB |
-| 10565–10575 | V343 | «🔧 للتركيبات» — only quotes the owner sends there; they wait (pending, | 2.9 KB |
-| 10576–10581 | V332 | countdown on each planned appointment — «⏳ باقي 4 أيام · 3 ساعات · 12 | 2.3 KB |
-| 10582–10582 | V340 | done appointments leave the list and go to «📜 السجل» (history, kept fo | 0.1 KB |
-| 10583–10601 | V341 | texts written in both languages (dictionary can't split mixed lines) | 5.2 KB |
-| 10602–10609 | V332 | saved on the server — refreshing the list must never report «ما انحفظ» | 2.4 KB |
-| 10610–10613 | V329 | phone notifications for installations — subscribe this phone (pp_push_ | 0.6 KB |
-| 10614–10614 | V334 | self-healing — every app open: if notifications are allowed, make sure | 0.2 KB |
-| 10615–10619 | V339 | retired | 0.9 KB |
-| 10620–10624 | V335 | notification tap → open 🔧 tab on that appointment (SW message, or #ins | 1.0 KB |
-| 10625–10627 | V337 | while typing in the quotes app, hide the floating buttons and the flas | 0.5 KB |
-| 10628–10628 | V338 | Telegram reminders (bot owned by the company; replaces the old WhatsAp | 0.2 KB |
-| 10629–10632 | V342 | bot messages follow the app language | 1.4 KB |
-| 10633–10639 | V344 | Telegram card compact — one short line | 2.4 KB |
-| 10640–10657 | V339 | phone (web-push) notifications retired — Telegram does the reminders; | 4.1 KB |
-| 10658–10662 | V331 | «📅 موعد تركيب جديد» from the 🔧 tab — pick a sent quotation, then the s | 1.1 KB |
-| 10663–10663 | V345 |  | 2.0 KB |
-| 10664–10680 | V307 | ☀️ Solar quotation — big & simple icon rows; same data, same standard | 5.6 KB |
-| 10681–10746 | V323 | compact solar editor, palette toggle, tap-to-write, draft delete, inst | 12.6 KB |
-| 10747–10756 | V312 | per-line weight & colour in the solar editor | 2.3 KB |
-| 10757–10814 | V325 | icon language — tap an icon, pick English or عربي; the chosen word is | 14.7 KB |
-| 10815–10828 | V348 | keep note alignment + font (V346/V347) when saving | 2.5 KB |
-| 10829–10867 | V308 | countries, trash bin, delete customer | 8.8 KB |
-| 10868–10883 | V298 | custom (non-store) line + my saved custom items | 3.5 KB |
-| 10884–10900 | V298 | drag ⇕ to resize a note box (finger or mouse) | 7.1 KB |
-| 10901–10904 | V299 | Petra Quotes mode (/q/ → /admin/?q=1): open quotations straight after | 2.8 KB |
-| 10905–10906 | V299 | a staff member who may only write quotations is sent to Petra Quotes | 0.3 KB |
-| 10907–10920 | V299 | staff password requests (owner) | 1.6 KB |
-| 10921–10940 | V328 | open quote — send without a customer | 4.6 KB |
-| 10941–10952 | V328 | a copy in the customer's name (new number, own link); the open quote s | 1.5 KB |
-| 10953–11068 | V297 | quotations list for this customer (accounting lives in the company sys | 18.4 KB |
-| 11069–11090 | V352 | «📣 العروض» (owner) — pick customers who joined the offers list, prepar | 3.7 KB |
-| 11091–11190 | V357 | the picture is drawn for each site's own size | 26.7 KB |
-| 11191–11193 | V148 | customers can't long-press / drag-save product photos (screenshots sti | 0.3 KB |
-| 11194–11201 | V224 | size / price boxes all the same width, lined up under each other | 0.7 KB |
-| 11202–11213 | V226 | every card in a row ends on the same line — names may take 2 or 3 line | 0.9 KB |
-| 11214–11269 | V181 | auto-update. Checks version.json on open / return / every 5 min. Idle | 4.0 KB |
-| 11270–11279 | V225 | the "⚡ fill breaker sizes 2→63A" button shows only for breakers (قاطع | 1.1 KB |
-| 11280–11318 | V230 | trust editor — each brand / certificate / "why" line on its own with ✕ | 5.6 KB |
-| 11319–11353 | V279 | product page photos — swipe, arrows, dots and «1 من N» counter (Amazon | 3.3 KB |
-| 11354–11356 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
-| 11357–11360 | V359 | more products on the first screen — compact black header, tighter home | 0.5 KB |
+| 9567–9569 | V352 | link petrapowerstore.com/shop/#offers opens the join sheet | 0.5 KB |
+| 9570–9571 | V362 | at the very end of the page the install pill steps aside, so the links | 0.2 KB |
+| 9572–9610 | V363 | the support panel fills exactly the space between the top bar and the | 24.8 KB |
+| 9611–9638 | V264 | one-time hint above the «من نحن» nav button (skipped while the install | 4.2 KB |
+| 9639–9705 | V252 | «من نحن» — «اعرف أكثر» on a card opens its full explanation in a botto | 80.3 KB |
+| 9706–9751 | V250 | owner panel «واجهة الصفحة الرئيسية» — text, colour, size and slider ph | 7.5 KB |
+| 9752–9752 | V304 | Petra Quotes language (ع / EN), per phone | 0.1 KB |
+| 9753–9755 | V330 | no choice saved yet → follow the phone's language (Arabic phone → عربي | 0.5 KB |
+| 9756–10173 | V321 | full English for the quotes app | 26.8 KB |
+| 10174–10184 | V326 |  | 6.4 KB |
+| 10185–10185 | V333 | the ع/EN buttons on the login screen call it from onclick — it lives i | 0.2 KB |
+| 10186–10363 | V280 | invoices (owner) + store orders as drafts + maintenance mode | 23.7 KB |
+| 10364–10368 | V313 | smart customer search, info, undo toast, staff activity feed | 0.9 KB |
+| 10369–10460 | V314 | team — invite links (staff picks own password), devices, reset links | 32.1 KB |
+| 10461–10482 | V320 | opening splash (owner sets text + seconds) | 8.9 KB |
+| 10483–10539 | V285 | discount + TVA are per invoice (never stored on the customer). adj={dt | 14.1 KB |
+| 10540–10543 | V300 | the editor IS the quotation — /i/?edit=1 in an iframe, talking by post | 0.7 KB |
+| 10544–10565 | V302 | never lose a quotation — local copy on every change + server autosave | 3.6 KB |
+| 10566–10570 | V326 | 🔧 installations — schedule from a sent quotation, flashing reminder in | 0.6 KB |
+| 10571–10581 | V343 | «🔧 للتركيبات» — only quotes the owner sends there; they wait (pending, | 2.9 KB |
+| 10582–10587 | V332 | countdown on each planned appointment — «⏳ باقي 4 أيام · 3 ساعات · 12 | 2.3 KB |
+| 10588–10588 | V340 | done appointments leave the list and go to «📜 السجل» (history, kept fo | 0.1 KB |
+| 10589–10607 | V341 | texts written in both languages (dictionary can't split mixed lines) | 5.2 KB |
+| 10608–10615 | V332 | saved on the server — refreshing the list must never report «ما انحفظ» | 2.4 KB |
+| 10616–10619 | V329 | phone notifications for installations — subscribe this phone (pp_push_ | 0.6 KB |
+| 10620–10620 | V334 | self-healing — every app open: if notifications are allowed, make sure | 0.2 KB |
+| 10621–10625 | V339 | retired | 0.9 KB |
+| 10626–10630 | V335 | notification tap → open 🔧 tab on that appointment (SW message, or #ins | 1.0 KB |
+| 10631–10633 | V337 | while typing in the quotes app, hide the floating buttons and the flas | 0.5 KB |
+| 10634–10634 | V338 | Telegram reminders (bot owned by the company; replaces the old WhatsAp | 0.2 KB |
+| 10635–10638 | V342 | bot messages follow the app language | 1.4 KB |
+| 10639–10645 | V344 | Telegram card compact — one short line | 2.4 KB |
+| 10646–10663 | V339 | phone (web-push) notifications retired — Telegram does the reminders; | 4.1 KB |
+| 10664–10668 | V331 | «📅 موعد تركيب جديد» from the 🔧 tab — pick a sent quotation, then the s | 1.1 KB |
+| 10669–10669 | V345 |  | 2.0 KB |
+| 10670–10686 | V307 | ☀️ Solar quotation — big & simple icon rows; same data, same standard | 5.6 KB |
+| 10687–10752 | V323 | compact solar editor, palette toggle, tap-to-write, draft delete, inst | 12.6 KB |
+| 10753–10762 | V312 | per-line weight & colour in the solar editor | 2.3 KB |
+| 10763–10820 | V325 | icon language — tap an icon, pick English or عربي; the chosen word is | 14.7 KB |
+| 10821–10834 | V348 | keep note alignment + font (V346/V347) when saving | 2.5 KB |
+| 10835–10873 | V308 | countries, trash bin, delete customer | 8.8 KB |
+| 10874–10889 | V298 | custom (non-store) line + my saved custom items | 3.5 KB |
+| 10890–10906 | V298 | drag ⇕ to resize a note box (finger or mouse) | 7.1 KB |
+| 10907–10910 | V299 | Petra Quotes mode (/q/ → /admin/?q=1): open quotations straight after | 2.8 KB |
+| 10911–10912 | V299 | a staff member who may only write quotations is sent to Petra Quotes | 0.3 KB |
+| 10913–10926 | V299 | staff password requests (owner) | 1.6 KB |
+| 10927–10946 | V328 | open quote — send without a customer | 4.6 KB |
+| 10947–10958 | V328 | a copy in the customer's name (new number, own link); the open quote s | 1.5 KB |
+| 10959–11074 | V297 | quotations list for this customer (accounting lives in the company sys | 18.4 KB |
+| 11075–11096 | V352 | «📣 العروض» (owner) — pick customers who joined the offers list, prepar | 3.7 KB |
+| 11097–11190 | V357 | the picture is drawn for each site's own size | 26.4 KB |
+| 11191–11214 | V360 | (Dec 2026): EUR products (Legrand) — price per chosen size in €, ≈ $ a | 3.5 KB |
+| 11215–11251 | V364 | (Dec 2026): codes in one store-wide style — a small grey line under th | 4.6 KB |
+| 11252–11254 | V148 | customers can't long-press / drag-save product photos (screenshots sti | 0.3 KB |
+| 11255–11262 | V224 | size / price boxes all the same width, lined up under each other | 0.7 KB |
+| 11263–11274 | V226 | every card in a row ends on the same line — names may take 2 or 3 line | 0.9 KB |
+| 11275–11330 | V181 | auto-update. Checks version.json on open / return / every 5 min. Idle | 4.0 KB |
+| 11331–11340 | V225 | the "⚡ fill breaker sizes 2→63A" button shows only for breakers (قاطع | 1.1 KB |
+| 11341–11379 | V230 | trust editor — each brand / certificate / "why" line on its own with ✕ | 5.6 KB |
+| 11380–11414 | V279 | product page photos — swipe, arrows, dots and «1 من N» counter (Amazon | 3.3 KB |
+| 11415–11417 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
+| 11418–11421 | V359 | more products on the first screen — compact black header, tighter home | 0.5 KB |
 
 ## i/index.html — 339 lines · 56.0 KB
 
