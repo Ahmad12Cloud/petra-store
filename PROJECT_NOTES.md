@@ -605,3 +605,4 @@
 - PP-0054 خلص (ADAV): `adav-all` (واجهة 3 قياسات) + `adav-60/100/250` من صور المالك (Gemini، مصلّحة على الكاتالوج: k و237 وشريط زايد). ضايل: فتحة حلقة CT300 بالحقيقة أوسع؛ ناطرين صورة. القديمة بالـ storage: a8c01b16…/mwvz8o03-2poekq + mwvz8onf-bzqoct (صفحة الكاتالوج).
 - 2026-12-20: PP-0056 GEYA GYJ1-22: كرت أبيض للواجهة gyj1-22-front.webp
 - 2026-12-20: PP-0056 GEYA GYJ1-22: كرت الجنب gyj1-22-side.webp
+- 2026-12-20: PP-0047 ICHYTI AVP-150: كروت بيضاء avp-150-front / wiring / symbol (.webp)
