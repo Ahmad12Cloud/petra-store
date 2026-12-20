@@ -2,7 +2,7 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11358 lines · 1837.7 KB
+## admin/index.html — 11360 lines · 1838.2 KB
 
 ⛔ do not read (huge single lines): L10 (8.6 KB), L1421 (24.4 KB), L1456 (33.3 KB), L1459 (50.4 KB), L1920 (46.2 KB), L9519 (10.8 KB), L9594 (8.3 KB), L9634 (51.1 KB), L9668 (9.3 KB)
 
@@ -111,7 +111,7 @@
 | 5401–5425 | V226 | brand/model chips only when «إظهار الماركة والموديل» is ticked | 2.6 KB |
 | 5426–5490 | V69 | owner controls each size box — add / delete per product (form + produc | 7.3 KB |
 | 5491–5503 | V71 | owner-controlled products-per-row for the whole home page | 0.7 KB |
-| 5504–5571 | V349 | customer home = search + category tiles + featured + slider + every ma | 10.1 KB |
+| 5504–5571 | V349 | customer home = search + category tiles + featured + slider + every ma | 10.2 KB |
 | 5572–5580 | V72 | visible "out of stock" checkbox in the product form, synced with the s | 0.9 KB |
 | 5581–5593 | V74 | move the sizes editor to the top of the product form (under price / ou | 0.8 KB |
 | 5594–5713 | V75 | owner-editable "order directly" rows (product page + cart) | 12.4 KB |
@@ -300,7 +300,8 @@
 | 11270–11279 | V225 | the "⚡ fill breaker sizes 2→63A" button shows only for breakers (قاطع | 1.1 KB |
 | 11280–11318 | V230 | trust editor — each brand / certificate / "why" line on its own with ✕ | 5.6 KB |
 | 11319–11353 | V279 | product page photos — swipe, arrows, dots and «1 من N» counter (Amazon | 3.3 KB |
-| 11354–11358 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
+| 11354–11356 | V293 | legacy owner tools grouped under one collapsible row | 1.1 KB |
+| 11357–11360 | V359 | more products on the first screen — compact black header, tighter home | 0.5 KB |
 
 ## i/index.html — 339 lines · 56.0 KB
 
