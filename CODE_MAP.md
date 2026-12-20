@@ -2,7 +2,7 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11358 lines · 1837.0 KB
+## admin/index.html — 11358 lines · 1837.7 KB
 
 ⛔ do not read (huge single lines): L10 (8.6 KB), L1421 (24.4 KB), L1456 (33.3 KB), L1459 (50.4 KB), L1920 (46.2 KB), L9519 (10.8 KB), L9594 (8.3 KB), L9634 (51.1 KB), L9668 (9.3 KB)
 
@@ -242,9 +242,9 @@
 | 9451–9479 | V248 | shipping & returns policy — one quiet line on the product, details in | 4.4 KB |
 | 9480–9499 | V249 | «من نحن» page — opens from the bottom «تواصل معنا», the ☰ menu and #ab | 5.2 KB |
 | 9500–9517 | V264 | about hero (Gemini design) + about nav button | 10.7 KB |
-| 9518–9543 | V351 | «الدعم والتواصل» — support panel under the store and at the end of «من | 18.5 KB |
+| 9518–9543 | V351 | «الدعم والتواصل» — support panel under the store and at the end of «من | 19.0 KB |
 | 9544–9566 | V354 | the customer follows / cancels the offers himself — link /shop/#off=<k | 4.9 KB |
-| 9567–9604 | V352 | link petrapowerstore.com/shop/#offers opens the join sheet | 23.0 KB |
+| 9567–9604 | V352 | link petrapowerstore.com/shop/#offers opens the join sheet | 23.2 KB |
 | 9605–9632 | V264 | one-time hint above the «من نحن» nav button (skipped while the install | 4.2 KB |
 | 9633–9699 | V252 | «من نحن» — «اعرف أكثر» on a card opens its full explanation in a botto | 80.3 KB |
 | 9700–9745 | V250 | owner panel «واجهة الصفحة الرئيسية» — text, colour, size and slider ph | 7.5 KB |
