@@ -677,12 +677,12 @@ def codes_html(code, code2):
 
 
 # V248: shipping & returns — one quiet line, details open on tap (works without JavaScript)
-POLICY = ('<details class="pol"><summary><b>🚚 الشحن والإرجاع</b><span>عرض السياسة ‹</span></summary><div class="in2">'
+POLICY = ('<details class="pol"><summary><b>🚚 الشحن والاستبدال</b><span>عرض السياسة ‹</span></summary><div class="in2">'
           '<div class="t">الشحن</div><div class="r"><span>🚚 الشحن داخل لبنان</span><b class="n">$2 – $10</b></div>'
           '<div class="r"><span>🚚 الشحن داخل سوريا</span><b class="n">$2 – $10</b></div>'
           '<p class="s">تُحدَّد التكلفة حسب المنطقة وتُؤكَّد قبل الإرسال.</p><div class="hr"></div>'
-          '<div class="t">الاسترجاع والاستبدال</div><div class="r"><span>↩️ الاسترجاع أو الاستبدال</span><b>خلال 7 أيام</b></div>'
-          '<p class="s">في حال تلف المنتج فقط، وتكاليف الشحن على العميل.</p>'
+          '<div class="t">إذا وصل المنتج تالفاً</div><div class="r"><span>↩️ استبدال المنتج التالف</span><b>خلال 48 ساعة</b></div>'
+          '<p class="s">إذا وصلك المنتج تالفاً، فأبلغنا خلال 48 ساعة من الاستلام مع صورة للمنتج، ونستبدله وتكاليف الشحن علينا. وإذا لم يعد المنتج متوفراً، نعيد لك ثمنه، أو تختار منتجاً آخر وتدفع فرق السعر إن وُجد.</p>'
           '<p class="s" style="color:#4a3a1c">للاستفسار بشكل مفصّل، يمكنك التواصل معنا.</p></div></details>')
 
 
