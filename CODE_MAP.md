@@ -2,7 +2,7 @@
 
 **How to use (saves credit):** find the section here → `grep -n "V323" admin/index.html` to get today's line → read only that range (e.g. 60–150 lines). Never read the ⛔ lines (embedded data / minified blobs). Line numbers shift after edits — the marker text (`/* V323`) is the stable anchor. Re-run `python3 tools/codemap.py` after each release. shop/index.html = same code and markers as admin/index.html (about 11 lines earlier). Cheapest: `grep -n "word" CODE_MAP.md` instead of reading this whole file.
 
-## admin/index.html — 11360 lines · 1838.2 KB
+## admin/index.html — 11360 lines · 1838.3 KB
 
 ⛔ do not read (huge single lines): L10 (8.6 KB), L1421 (24.4 KB), L1456 (33.3 KB), L1459 (50.4 KB), L1920 (46.2 KB), L9519 (10.8 KB), L9594 (8.3 KB), L9634 (51.1 KB), L9668 (9.3 KB)
 
@@ -54,7 +54,7 @@
 | 1860–1863 | V223 | a product whose own name carries the group's key term ranks first (DPN | 0.4 KB |
 | 1864–1866 | V218 | a product code typed in search shows exactly that product; old leftove | 0.4 KB |
 | 1867–1869 | V219 | tags | 1.6 KB |
-| 1870–1921 | V201 | «حسب الترتيب» = the order the owner arranged on the home page (1P, 2P, | 53.6 KB |
+| 1870–1921 | V201 | «حسب الترتيب» = the order the owner arranged on the home page (1P, 2P, | 53.7 KB |
 | 1922–1941 | V24 | • Modular owner controlled storefront. Layout is stored in state.setti | 3.0 KB |
 | 1942–2025 | V34 | owner may delete every default block and rebuild from blank. | 8.7 KB |
 | 2026–2132 | V273 | «منتجات مختارة» — owner-picked swipe row under the header (Featured, l | 34.3 KB |
