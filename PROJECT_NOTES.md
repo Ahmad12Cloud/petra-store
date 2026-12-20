@@ -603,3 +603,4 @@
 - PP-0055 خلص (AEM-06-DIN): `aem-06-din-front` + `aem-06-din-side` من صور المالك بدل 3 قديمة (3252ad79…/mwvz06u7-yqcs9l, mwvz0744-cdoiqo, mwvz07c8-6us3gl بالـ storage). الوصف كامل (الفيوزات كانت مذكورة).
 - PP-0052 خلص (AEM-06N): `aem-06n-front/back/side` من صور المالك بدل 3 قديمة بالـ storage (b0d0293e…/mwvyuzkk-li1kup أول وحدة). الوصف مطابق للقطعة.
 - PP-0054 خلص (ADAV): `adav-all` (واجهة 3 قياسات) + `adav-60/100/250` من صور المالك (Gemini، مصلّحة على الكاتالوج: k و237 وشريط زايد). ضايل: فتحة حلقة CT300 بالحقيقة أوسع؛ ناطرين صورة. القديمة بالـ storage: a8c01b16…/mwvz8o03-2poekq + mwvz8onf-bzqoct (صفحة الكاتالوج).
+- 2026-12-20: PP-0056 GEYA GYJ1-22: كرت أبيض للواجهة gyj1-22-front.webp
