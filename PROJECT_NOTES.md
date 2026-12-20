@@ -606,3 +606,4 @@
 - 2026-12-20: PP-0056 GEYA GYJ1-22: كرت أبيض للواجهة gyj1-22-front.webp
 - 2026-12-20: PP-0056 GEYA GYJ1-22: كرت الجنب gyj1-22-side.webp
 - 2026-12-20: PP-0047 ICHYTI AVP-150: كروت بيضاء avp-150-front / wiring / symbol (.webp)
+- 2026-12-20: PP-0045 ICHYTI LW4R: كرت أبيض مؤقت lw4r-ats-front.webp (صورة معدّلة، تُبدّل بصورة حقيقية)
