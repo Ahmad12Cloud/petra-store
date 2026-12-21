@@ -5241,7 +5241,7 @@ const ppDefaultsFor=(type)=>({
 
 function pp24SecHtml(s,forPreview){
   if(!PP66_TYPES.includes(s.type))return pp24SecHtmlBase66(s,forPreview);
-  const d=ppDefaultsFor(s.type),g=(k)=>s[k]===undefined||s[k]===''&&k!=='btnCat'?d[k]:s[k];
+  const d=ppDefaultsFor(s.type),g=(k)=>s[k]===undefined||s[k]===''&&!['btnCat','brands','certs','why'].includes(k)?d[k]:s[k];
   const FF={Tahoma:'Tahoma,Arial',Georgia:'Georgia,serif','system-ui':'system-ui,Arial'};const sty=pp24VisibleStyle({...s,padding:g('padding')})+`--tw:${[300,400,700,900].includes(+s.tw)?+s.tw:900};--bw:${[300,400,700,900].includes(+s.bw)?+s.bw:400};--bs:${p66_N(s.bs,10,30,14)}px;--hs:${p66_N(s.hs,10,40,15)}px;font-family:${FF[s.fontFamily]||'inherit'};`;const pad=p66_N(g('padding'),0,80,12);
   if(s.type==='hero'){
     const img=safeImg(s.image),acc=p66_C(g('accent'),'#c8962e'),lay=g('layout')==='stack'?'stack':'side';
