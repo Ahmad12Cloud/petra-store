@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V375">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V376">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1468,7 +1468,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V375';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V376';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -2042,14 +2042,17 @@ function renderHomeSectionsBase71(){
  pp24Ensure();
  const live=ppLiveMode&&MANAGER&&ownerUnlocked&&!preview;
   const easy=pp49EditMode&&visibleAdmin();
- const content=state.settings.homeSections.filter(s=>s.visible!==false&&(easy||!s.dept)).map(s=>{ // V157: department sections stay off the main page
+ const own=!easy&&!live&&visibleAdmin();let done376=false; // V376: the owner's home also ends with «كل المنتجات»
+ const all376=()=>{done376=true;try{return pp375All({type:'products',width:100,padding:0,radius:0,background:'#ffffff',foreground:'#332515',fontSize:24,fontWeight:'900',fontFamily:'Arial'},true)}catch(e){console.warn('pp376',e);return ''}};
+ let content=state.settings.homeSections.filter(s=>s.visible!==false&&(easy||!s.dept)).map(s=>{ // V157: department sections stay off the main page
    const html=(s.dept&&easy?'<div class="pp157-tag">'+esc((pp139Dept(s.dept)||{}).icon||'')+' بيطلع بقسم '+esc((pp139Dept(s.dept)||{}).name||s.dept)+' بس</div>':'')+pp24SecHtml(s);
    if(easy)return `<div class="pp49-block" data-pp49-block="${esc(s.id)}">${html}<button class="pp49-pencil" type="button" data-pp49-edit="${esc(s.id)}">✏️ تعديل</button></div><button type="button" class="pp49-between" data-pp49-add-after="${esc(s.id)}">＋ إضافة قسم هنا</button>`;
     if(!live&&!visibleAdmin()&&['products','new'].includes(s.type)&&/class="empty"/.test(html))return ''; // V124: no empty boxes for customers
-    if(!live)return (visibleAdmin()?'<i hidden class="pp122-mk" data-sec="'+esc(s.id)+'" data-mem="'+esc((s._members||[s.id]).join(','))+'"></i>':'')+html;
+    if(!live)return (own&&!done376&&s.type==='trust'?all376():'')+(visibleAdmin()?'<i hidden class="pp122-mk" data-sec="'+esc(s.id)+'" data-mem="'+esc((s._members||[s.id]).join(','))+'"></i>':'')+html;
    const title=pp24Types()[s.type]?.name||'قسم';
    return `<div class="pp-live-frame ${s.id===ppLiveSelectedId?'pp-live-selected':''}" data-live-id="${esc(s.id)}" style="--live-width:${pp34SectionWidth(s)};"><button type="button" class="pp-live-grip" data-live-grip="${esc(s.id)}" aria-label="اضغط مطولاً واسحب القسم بإصبعك">☷ امسك واسحب · ${esc(title)}</button>${html}</div>`;
  }).join('');
+ if(own&&!done376)content+=all376();
  return `${easy||live?'':pp273Html()}<div class="pp24-home">${easy?`<div class="pp49-toolbar"><b>✏️ تعديل واجهة الكتالوج</b><button data-pp49-add-after="@header">＋ إضافة</button><button data-pp49-save>💾 حفظ</button><button data-pp49-finish>✓ انتهاء ومعاينة</button></div><button class="pp49-between" data-pp49-add-after="@header">＋ إضافة قسم بأول الصفحة</button>`:''}${content}</div>`;
 }
 function pp24EditorInput(label,name,value,kind='text',opts={}){if(kind==='select')return `<label>${esc(label)}<select data-pp24-field="${name}">${opts.values.map(([v,title])=>`<option value="${esc(v)}" ${String(value)===String(v)?'selected':''}>${esc(title)}</option>`).join('')}</select></label>`;
@@ -5585,8 +5588,8 @@ function pp349Html(){
 (function(){const st=document.createElement('style');st.textContent='.pp349-s{margin:14px 14px 4px;height:48px;border:1.5px solid #d9c48d;border-radius:14px;display:flex;align-items:center;background:#fff;overflow:hidden}.pp349-s button{border:0;background:transparent;height:100%;display:flex;align-items:center;gap:10px;padding:0 14px;font:inherit;cursor:pointer}.pp349-s .b{flex:1;min-width:0;color:#6b645d;font-size:15px;text-align:start}.pp349-s .b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp349-s svg{width:21px;height:21px;flex:none;fill:none;stroke:#b8891d;stroke-width:2.1;stroke-linecap:round}.pp349-c h3{margin:16px 14px 10px;font-size:17px;font-weight:800;color:#1a1a1a}.pp349-c .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;padding:0 12px 6px}.pp349-c .g button{border:0;background:transparent;padding:0;font:inherit;cursor:pointer;text-align:center;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;min-width:0}.pp349-c .g i{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:14px;border:1px solid #ece7db;background:#fafbfc;margin-bottom:6px;overflow:hidden;font-style:normal;font-size:24px}.pp349-c .g img{width:100%;height:100%;object-fit:cover;display:block}.pp349-c .g b{display:block;font-size:12.5px;font-weight:700;line-height:1.35;color:#26201a}.pp349-c .all i{border-color:#e0bd62;background:#fbefcf}@media(min-width:760px){.pp349-c .g{grid-template-columns:repeat(8,minmax(0,1fr))}}';document.head.appendChild(st);})();
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-pp349="mic"]');if(!b)return;e.preventDefault();e.stopPropagation();try{openSearch();document.getElementById('pp87-mic')?.click();}catch(_){}},true);
 /* V375: «كل المنتجات» continues under the home sections (customers), so scrolling down shows everything; images load lazily */
-function pp375All(tpl){const hid=pp183Hidden(state),other=new Set();pp139Depts().forEach(d=>{if(!d.rest)(d.cats||[]).forEach(c=>other.add(c));});
-  const all=state.products.filter(p=>p.active!==false&&!hid.includes(p.category)&&!other.has(p.category));if(!all.length)return '';
+function pp375All(tpl,owner){const hid=pp183Hidden(state),other=new Set();pp139Depts().forEach(d=>{if(!d.rest)(d.cats||[]).forEach(c=>other.add(c));});
+  const all=state.products.filter(p=>(owner||p.active!==false&&!hid.includes(p.category))&&!other.has(p.category)); // V376: the owner also sees hidden ones hereif(!all.length)return '';
   const s=Object.assign({},tpl,{id:'pp375-all',title:'كل المنتجات',titleEn:'All products',enOk:true,category:'',productIds:all.map(p=>p.id),pp49Manual:true,showAll:true,count:all.length,columns:2,pp49Cols:2,customColumns:2,pp45RowPattern:'2',visible:true});
   return pp24SecHtml(s).replace(/<h2>[^<]*<\/h2><button class="pp24-see-all"[^>]*>[^<]*<\/button>/,()=>`<h2>${T('كل المنتجات','All products')} (${all.length})</h2>`);}
 function renderHomeSections(){
