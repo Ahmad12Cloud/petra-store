@@ -5592,7 +5592,8 @@ function pp349Html(){
   try{if(!pp24HomeMode())return '';pp24Ensure();const d=pp349Data();if(d.groups.length<2)return '';
     const ss=state.settings.homeSections.filter(s=>s&&s.visible!==false&&!s.dept),pr=s=>s.type==='products'&&s.pp49Manual&&['','منتجاتنا'].includes(String(s.title||'').trim());
     const i0=ss.findIndex(pr),tpl=i0>=0?ss[i0]:{type:'products',width:100,padding:0,radius:0,background:'#ffffff',foreground:'#332515',fontSize:24,fontWeight:'900',fontFamily:'Arial'};
-    const one=s=>{const h=pp24SecHtml(s);return ['products','new'].includes(s.type)&&/class="empty"/.test(h)?'':h;};
+    const one=s=>{const h=pp24SecHtml(s);if(['products','new'].includes(s.type)&&/class="empty"/.test(h))return '';
+      return h&&visibleAdmin()&&['showcase','image','slider'].includes(s.type)?'<i hidden class="pp122-mk" data-sec="'+esc(s.id)+'" data-mem="'+esc(s.id)+'"></i>'+h:h;}; // V384: the owner's ✎ on the slider (lost in V378)
     const A=ss.filter((s,i)=>!pr(s)&&(i0<0||i<i0)),B=i0<0?[]:ss.filter((s,i)=>!pr(s)&&i>i0);
     return `${pp349Top(d)}${pp273Html()}<div class="pp24-home">${A.map(one).join('')}${pp381Bar()}${pp375All(tpl,visibleAdmin())}${B.map(one).join('')}</div>`;
   }catch(e){console.warn('pp349',e);return '';}}
