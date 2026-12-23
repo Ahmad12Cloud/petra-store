@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V387">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V388">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1333,6 +1333,7 @@ body.pp-live-mode .pp-live-frame .pp46-showcase,#pp40-preview-scaler .pp-live-fr
 #pp49-sheet .pp49-advanced{border:1px solid #e7dcce;border-radius:12px;padding:12px;margin:13px 0;background:#fffdfb}
 #pp49-sheet summary{font-weight:bold;cursor:pointer}
 #pp49-sheet .pp49-slide-card{border:1px solid #e0c78b;border-radius:15px;padding:12px;margin:14px 0;background:#fffefd}
+#pp49-sheet .pp388-up{display:block;text-align:center;cursor:pointer}#pp49-sheet .pp388-up input{display:none!important}#pp49-sheet .pp388-link{width:100%}
 #pp49-sheet .pp49-slide-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #pp49-sheet .pp49-slide-head button{min-width:34px;padding:4px 7px;min-height:32px}
 #pp49-sheet .pp49-slide-img{height:155px;background:#f5f5f5;display:grid;place-items:center;border-radius:10px;overflow:hidden;margin:8px 0;color:#777}
@@ -1468,7 +1469,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V387';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V388';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -4111,10 +4112,9 @@ function pp49SlideCard(s,i){
  const p=state.products.find(p=>p.id===meta.productId);
  return `<article class="pp49-slide-card" data-pp49-slide="${i}"><div class="pp49-slide-head"><b>🖼️ الصورة ${i+1}</b><div><button data-pp49-slide-up="${i}" ${i===0?'disabled':''}>↑</button><button data-pp49-slide-down="${i}" ${i===s.pp46Slides.length-1?'disabled':''}>↓</button><button data-pp49-remove-slide="${i}">🗑</button></div></div>
    <div class="pp49-slide-img">${img?`<img src="${img}" alt="صورة ${i+1}">`:'<span>لا توجد صورة بعد</span>'}</div>
-   ${pp50TinySize(s)}<label class="pp49-upload">📷 ${img?'استبدال هذه الصورة':'إضافة صورة'}<input data-pp49-replace-slide="${i}" type="file" accept="image/*"></label>
-   <div class="pp49-grid">${pp49Field('اسم / عنوان الشريحة',`slide-${i}-title`,meta.title||p?.nameAr||'')}${pp49Field('وصف الشريحة',`slide-${i}-description`,meta.description||'','textarea')}</div>
-   <div class="pp49-linked">${p?`<span>المنتج المرتبط: <b>${esc(p.nameAr||p.nameEn)}</b> — ${money(p.price,p.currency)}</span><button data-pp49-edit-product="${esc(p.id)}">✏️ تعديل المنتج</button><button data-pp49-unlink="${i}">فك الارتباط</button>`:'<span>يمكنك ربط الشريحة بمنتج موجود أو إنشاء منتج جديد بسعر وصور ووصف</span>'}</div>
-   <div class="pp49-row"><button data-pp49-select-product="${i}">🔎 اختيار منتج موجود</button><button data-pp49-new-product="${i}">＋ إنشاء منتج لهذه الشريحة</button></div>
+   <label class="pp49-upload pp388-up">📷 ${img?'استبدال هذه الصورة':'إضافة صورة'}<input data-pp49-replace-slide="${i}" type="file" accept="image/*"></label>
+   <div class="pp49-linked">${p?`<span>المنتج المرتبط: <b>${esc(p.nameAr||p.nameEn)}</b></span>`:'<span>هذه الشريحة غير مربوطة بمنتج</span>'}</div>
+   <div class="pp49-row"><button class="pp388-link" data-pp49-select-product="${i}">🔗 ${p?'تغيير المنتج':'اختيار منتج'}</button></div>
    <div data-pp49-picker-target="${i}"></div>
  </article>`;
 }
@@ -4203,7 +4203,7 @@ function pp49ProductSearch(target,term=''){
 function pp49MoveCurrent(delta){const a=state.settings.homeSections,i=a.findIndex(s=>s.id===pp49SheetSection),j=i+delta;if(i<0||j<0||j>=a.length)return;
  [a[i],a[j]]=[a[j],a[i]];pp49Persist();render();pp49OpenBlock(pp49SheetSection);
 }
-function pp49RefreshSheet(){render();if(pp49SheetSection&&state.settings.homeSections.find(s=>s.id===pp49SheetSection))pp49OpenBlock(pp49SheetSection)}
+function pp49RefreshSheet(){const y=document.querySelector('#pp49-sheet .pp49-sheet-scroll')?.scrollTop||0;render();if(pp49SheetSection&&state.settings.homeSections.find(s=>s.id===pp49SheetSection)){pp49OpenBlock(pp49SheetSection);const b=document.querySelector('#pp49-sheet .pp49-sheet-scroll');if(b)b.scrollTop=y}}
 function pp49Finish(){pp49EditMode=false;pp49SheetSection=null;document.getElementById('pp49-sheet')?.remove();render();note('معاينة الكتالوج — أقلام التعديل مخفية');}
 function pp49Toggle(){if(!visibleAdmin())return;pp40Open&&pp40Close(true);pp49EditMode=true;pp49SheetSection=null;tab='catalog';q='';cat='';pp24ShowAllProducts=false;setMenu(false);render();note('وضع التعديل شغّال: اضغط القلم فوق أي قسم أو زر + إضافة');}
 function pp52QuickProduct(name,price,photo){
@@ -4289,7 +4289,7 @@ document.addEventListener('click',async e=>{
  if(b.hasAttribute('data-pp49-add-slide')){s.pp46Slides=Array.isArray(s.pp46Slides)?s.pp46Slides:[];if(s.pp46Slides.length>=30){note('الحد الأعلى 30 صورة في السلايدر');return;}s.pp46Slides.push('');s.pp49SlideMeta=Array.isArray(s.pp49SlideMeta)?s.pp49SlideMeta:[];s.pp49SlideMeta.push({});s.pp46Mode='slider';pp49Persist();pp49RefreshSheet();return;}
  if(b.hasAttribute('data-pp49-remove-slide')){const i=+b.dataset.pp49RemoveSlide;s.pp46Slides.splice(i,1);s.pp49SlideMeta?.splice(i,1);pp49Persist();pp49RefreshSheet();return;}
  if(b.hasAttribute('data-pp49-slide-up')||b.hasAttribute('data-pp49-slide-down')){const i=+(b.dataset.pp49SlideUp??b.dataset.pp49SlideDown),j=i+(b.hasAttribute('data-pp49-slide-up')?-1:1);if(j<0||j>=s.pp46Slides.length)return;
-  [s.pp46Slides[i],s.pp46Slides[j]]=[s.pp46Slides[j],s.pp46Slides[i]];s.pp49SlideMeta=s.pp49SlideMeta||[];[s.pp49SlideMeta[i],s.pp49SlideMeta[j]]=[s.pp49SlideMeta[j],s.pp49SlideMeta[i]];pp49Persist();pp49RefreshSheet();return;
+  [s.pp46Slides[i],s.pp46Slides[j]]=[s.pp46Slides[j],s.pp46Slides[i]];s.pp49SlideMeta=s.pp49SlideMeta||[];[s.pp49SlideMeta[i],s.pp49SlideMeta[j]]=[s.pp49SlideMeta[j],s.pp49SlideMeta[i]];pp49Persist();/* V388: the screen follows the moved slide */const before=b.closest('.pp49-slide-card')?.getBoundingClientRect().top;pp49RefreshSheet();const box=document.querySelector('#pp49-sheet .pp49-sheet-scroll'),card=document.querySelector(`#pp49-sheet [data-pp49-slide="${j}"]`);if(box&&card&&before!=null){const keep=()=>{if(card.isConnected)box.scrollTop+=card.getBoundingClientRect().top-before};keep();box.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',keep,{once:true})});setTimeout(keep,120);setTimeout(keep,350)}return;
  }
  if(b.hasAttribute('data-pp49-select-product'))return pp49ProductSearch(b.dataset.pp49SelectProduct);
  if(b.hasAttribute('data-pp49-link')){const p=state.products.find(x=>x.id===b.dataset.pp49ProductId);if(!p)return;
