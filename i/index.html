@@ -343,10 +343,25 @@ body.ed .pick{cursor:pointer;outline:1px dashed #a8791a;outline-offset:3px}body.
 }
 
 document.getElementById('pdf').onclick=()=>window.print();
+/* V393: PDF copy — html2canvas shifts the page when scrolled, drops inline SVG, misplaces underlines and glues Arabic words; fix them on a clone */
+async function pdfCopy(pg){
+  const c=pg.cloneNode(true),tn=el=>{const w=document.createTreeWalker(el,4),a=[];while(w.nextNode())a.push(w.currentNode);return a;};
+  const A=tn(pg),B=tn(c);A.forEach((n,i)=>{if(!/[\u0600-\u06ff]/.test(n.data)||!/\S +\S/.test(n.data))return;const g=document.createRange();g.selectNodeContents(n);const r=[...g.getClientRects()];if(!r.length)return;
+    const h=Math.max(...r.map(x=>x.height)),b=g.getBoundingClientRect();if(b.height<h*1.5){const t=n.data.replace(/ /g,'\u00a0'),L=(/[A-Za-z\u0600-\u06ff]/.exec(t)||[''])[0];B[i].data=/[\u0600-\u06ff]/.test(L)?'\u202b'+t+'\u202c':t;}});
+  c.querySelectorAll('.pim+td.it b').forEach(b=>b.setAttribute('style',(b.getAttribute('style')||'')+';position:relative;top:-5px'));
+  const url=async u=>{const b=await (await fetch(u)).blob();return new Promise(k=>{const f=new FileReader();f.onload=()=>k(f.result);f.readAsDataURL(b);});};
+  const S=[...pg.querySelectorAll('svg')],T=[...c.querySelectorAll('svg')];
+  for(let i=0;i<S.length;i++)try{const o=S[i].getBoundingClientRect(),z=pg.getBoundingClientRect().width/pg.offsetWidth||1,w=o.width/z,h=o.height/z,v=S[i].cloneNode(true);v.setAttribute('xmlns','http://www.w3.org/2000/svg');v.setAttribute('width',w*4);v.setAttribute('height',h*4);
+    for(const m of v.querySelectorAll('image'))m.setAttribute('href',await url(m.getAttribute('href')));
+    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(v));await im.decode();
+    const cv=document.createElement('canvas');cv.width=w*4;cv.height=h*4;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+    const p=document.createElement('img');p.src=cv.toDataURL();p.setAttribute('style',`width:${w}px!important;height:${h}px!important;display:block;flex:none;background:none;padding:0;filter:none`);T[i].replaceWith(p);}catch(_){}
+  const nm=c.querySelector('.strip>div:first-child b');if(nm){nm.style.setProperty('text-decoration','none','important');const u=document.createElement('span');u.setAttribute('style','display:inline-block;border-bottom:3px solid #13213f;padding-bottom:9px;line-height:1.1');u.append(...nm.childNodes);nm.append(u);}
+  return c;}
 document.getElementById('dl').onclick=async function(){const b=this,t=b.textContent;b.disabled=true;b.textContent='⏳ …';
   try{if(!window.html2pdf)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='/vendor/html2pdf.bundle.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});
-    const m=/(PPE-\S+|[A-Z]{2}-[\d-]+)/.exec(document.title)||[];const pg=document.querySelector('.pg');
-    await html2pdf().set({filename:'Quotation-'+(m[1]||'Petra-Power')+'.pdf',margin:0,image:{type:'jpeg',quality:.95},enableLinks:true,html2canvas:{scale:2,useCORS:true,windowWidth:1100},jsPDF:{unit:'px',format:[pg.offsetWidth,pg.offsetHeight],hotfixes:['px_scaling']}}).from(pg).save();}
+    const m=/(PPE-\S+|[A-Z]{2}-[\d-]+)/.exec(document.title)||[];const pg=document.querySelector('.pg');const Y=scrollY;
+    await html2pdf().set({filename:'Quotation-'+(m[1]||'Petra-Power')+'.pdf',margin:0,image:{type:'jpeg',quality:.95},enableLinks:true,html2canvas:{scale:2,useCORS:true,windowWidth:1100},jsPDF:{unit:'px',format:[pg.offsetWidth,pg.offsetHeight+2],hotfixes:['px_scaling']}}).from(await pdfCopy(pg)).toContainer().then(()=>scrollTo(0,0)).save();scrollTo(0,Y);}
   catch(_){window.print();}finally{b.disabled=false;b.textContent=t;}};
 if(q.get('edit'))edInit();else go();
 })();
