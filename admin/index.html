@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V390">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V391">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1469,7 +1469,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V390';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V391';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -5668,6 +5668,8 @@ function pp375All(tpl,owner,skip){const hid=pp183Hidden(state),other=new Set();p
   /* V390: anything added from now on goes to the END of the list; what was already there keeps its order */
   const NEW=1798021000000,late=p=>Number(p.createdAt)>NEW;
   all.splice(0,all.length,...all.filter(p=>!late(p)),...all.filter(late).sort((a,b)=>Number(a.createdAt)-Number(b.createdAt)));
+  const ord=state.settings.homeOrder;if(Array.isArray(ord)&&ord.length){const pos=new Map(ord.map((x,i)=>[String(x),i])),at=p=>pos.has(String(p.id))?pos.get(String(p.id)):Infinity; /* V391: the owner's own order; the rest after it */
+    all.sort((a,b)=>at(a)===at(b)?(Number(a.createdAt)||0)-(Number(b.createdAt)||0):at(a)-at(b));}
   if(!all.length)return '';
   const off=all.filter(p=>p.active===false||hid.includes(p.category)).length;
   const s=Object.assign({},tpl,{id:'pp375-all',title:'كل المنتجات',titleEn:'All products',enOk:true,category:'',productIds:all.map(p=>p.id),pp49Manual:true,showAll:true,count:all.length,columns:2,pp49Cols:2,customColumns:2,pp45RowPattern:'2',visible:true});
@@ -7108,7 +7110,7 @@ body.pp113-on,body.pp113-on *{user-select:none!important;-webkit-user-select:non
     }
     g=t.closest('.pp114-move');
     if(g&&visAdm()){
-      const card=g.closest('article.product');if(!card||!card.closest('.pp24-home'))return;
+      const card=g.closest('article.product');if(!card||!card.closest('.pp24-home')||card.closest('.pp381-bar ~ .pp24-products-unit'))return;
       const map=homeMap(),sid=map&&map.get(card),s=secOf(sid);
       if(!s||s.type!=='products'){e.preventDefault();e.stopImmediatePropagation();blockClickUntil=Date.now()+450;
         if(!map){try{pp97Err('تحريك المنتج','ترتيب الصفحة على الشاشة مختلف عن المحفوظ. سكّر التطبيق وافتحه من جديد ثم جرّب مرة تانية.')}catch(_){note('تعذّر التحريك: أعد فتح التطبيق وجرّب')}}
@@ -9312,6 +9314,39 @@ let pp365Block=0;
   window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true);
   document.addEventListener('touchmove',e=>{if(h&&h.on)e.preventDefault();},{capture:true,passive:false});
   document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.pp365-t'))e.preventDefault();},true);
+})();
+/* V391: owner — hold a product on the home list for a second, then drag it to another place (needs «التحريك مفتوح»).
+   The order is saved in settings.homeOrder, so customers see it too; products not in it go to the end. */
+(function(){const st=document.createElement('style');st.textContent='.pp391-own article.product{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.pp391-src{opacity:.3}.pp391-to{outline:4px dashed #c9971f!important;outline-offset:2px;background:#fdf3d6!important}.pp391-ghost{position:fixed;z-index:2147483000;pointer-events:none;width:150px;padding:8px;background:#fff;border:3px solid #c9971f;border-radius:16px;box-shadow:0 14px 30px #0006;text-align:center;font-size:12px;font-weight:800;line-height:1.5;color:#30261e}.pp391-ghost img{display:block;width:100%;height:110px;object-fit:contain}.pp391-ghost b{display:block;max-height:36px;overflow:hidden}';document.head.appendChild(st);
+  let h=null,block=0;
+  const own=()=>visibleAdmin()&&!pp123Staff&&!pp49EditMode&&!ppLiveMode;
+  const list=()=>document.querySelector('.pp24-home .pp381-bar ~ .pp24-products-unit'); // the «all products» list under the bar
+  const inList=t=>{const a=t&&t.closest&&t.closest('article.product'),u=list();return a&&u&&u.contains(a)?a:null;};
+  const cardAt=(x,y)=>inList(document.elementFromPoint(x,y));
+  function stop(){if(!h)return;clearTimeout(h.t);cancelAnimationFrame(h.raf);h.ghost&&h.ghost.remove();h.el.classList.remove('pp391-src');h.to&&h.to.classList.remove('pp391-to');h=null;}
+  function paint(){if(!h||!h.on)return;h.ghost.style.left=(h.x-h.w/2)+'px';h.ghost.style.top=(h.y-h.h/2)+'px';
+    const o=cardAt(h.x,h.y),to=o&&o!==h.el?o:null;if(to!==h.to){h.to&&h.to.classList.remove('pp391-to');to&&to.classList.add('pp391-to');h.to=to;}}
+  function roll(){if(!h||!h.on)return;const top=150,bottom=window.innerHeight-170;const v=h.y<top?-Math.min(18,(top-h.y)/5+4):h.y>bottom?Math.min(18,(h.y-bottom)/5+4):0;if(v){window.scrollBy({top:v,behavior:'instant'});paint();}h.raf=requestAnimationFrame(roll);}
+  async function save(src,to){const box=list(),ids=[...box.querySelectorAll('article.product')].map(a=>a.dataset.id);
+    const i=ids.indexOf(src.dataset.id),j=ids.indexOf(to.dataset.id);if(i<0||j<0||i===j)return;ids.splice(j,0,ids.splice(i,1)[0]);
+    state.settings.homeOrder=ids;const y=window.scrollY;await changed();render();window.scrollTo({top:y,behavior:'instant'});note('✅ '+T('تغيّر الترتيب — محفوظ تلقائياً','Order saved'));}
+  window.addEventListener('pointerdown',e=>{const t=e.target;if(h||!t||!t.closest||(e.pointerType==='mouse'&&e.button!==0)||(!t.closest('.pp114-move')&&t.closest('button,a,input,select,textarea')))return;
+    const el=inList(t);if(!el||!own())return;list().classList.add('pp391-own');
+    h={el,id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,on:false};
+    h.t=setTimeout(()=>{if(!h)return;block=Date.now()+600000;
+      if(document.body.classList.contains('pp132-lock')){h.locked=true;note('🔒 '+T('افتح التحريك أولاً (زر «التحريك مقفول»)','Unlock moving first'));return;}
+      const pr=state.products.find(p=>String(p.id)===el.dataset.id),im=[...el.querySelectorAll('img')].find(x=>x.naturalWidth>60),g=document.createElement('div');g.className='pp391-ghost';
+      g.innerHTML=(im?'<img src="'+esc(im.src)+'" alt="">':'')+'<b>'+esc((pr&&(pr.nameAr||pr.nameEn))||'')+'</b>';document.body.appendChild(g);h.w=g.offsetWidth;h.h=g.offsetHeight;
+      h.ghost=g;h.on=true;el.classList.add('pp391-src');try{navigator.vibrate&&navigator.vibrate(40)}catch(_){}paint();roll();},t.closest('.pp114-move')?0:1000);if(t.closest('.pp114-move'))e.preventDefault();},{capture:true,passive:false});
+  window.addEventListener('pointermove',e=>{if(!h||e.pointerId!==h.id)return;h.x=e.clientX;h.y=e.clientY;
+    if(!h.on){if(!h.locked&&Math.hypot(h.x-h.x0,h.y-h.y0)>10)stop();return;}
+    e.preventDefault();e.stopImmediatePropagation();paint();},{capture:true,passive:false});
+  window.addEventListener('pointerup',e=>{if(!h||e.pointerId!==h.id)return;const {el,to,on,locked}=h;block=on||locked?Date.now()+450:0;stop();
+    if(on&&to)save(el,to).catch(err=>note('صار خطأ: '+(err&&err.message||err)));},true);
+  window.addEventListener('pointercancel',e=>{if(!h||e.pointerId!==h.id)return;block=h.on||h.locked?Date.now()+450:0;stop();},true);
+  window.addEventListener('click',e=>{if(Date.now()<block&&inList(e.target)){e.preventDefault();e.stopImmediatePropagation();}},true);
+  document.addEventListener('touchmove',e=>{if(h&&h.on)e.preventDefault();},{capture:true,passive:false});
+  for(const ev of ['contextmenu','dragstart'])document.addEventListener(ev,e=>{if(own()&&inList(e.target))e.preventDefault();},true);
 })();
 /* V368: small back-to-top arrow after two screens of scrolling; sits above the install pill / bottom bar */
 (function(){const st=document.createElement('style');st.textContent='#pp368-up{position:fixed;left:14px;z-index:90;width:44px;height:44px;border-radius:50%;background:#111;border:1.5px solid #c9971f;color:#e0b552;box-shadow:0 3px 10px #0004;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}#pp368-up.on{opacity:1;visibility:visible}@media print{#pp368-up{display:none}}';document.head.appendChild(st);
