@@ -656,7 +656,7 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
 <div class="sv"><div>☀️ تصميم وتنفيذ أنظمة شمسية<small>On-Grid · Off-Grid</small></div><div>🎛️ تابلوهات تحكّم<small>Control Panels</small></div><div>⛽ توفير وقود المولدات<small>Fuel Save</small></div><div>🔌 معدات كهربائية أصلية<small>MCB · MCCB · ATS</small></div></div><a class="rm" href="/shop/#about">📖 اقرأ المزيد عنّا</a></div>
 <h2>تابع مشاريعنا</h2><div class="soc">{social}</div>
 </main>
-<footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}" dir="ltr">{lb}</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}" dir="ltr">{sy}</a></div></div>{mail}<a href="{store}">petrapowerstore.com</a></footer>
+<footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}">فرعنا في لبنان</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}">فرعنا في سوريا</a></div></div>{mail}<a href="{store}">petrapowerstore.com</a></footer>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, logo=LOGO, ogimg=OG_IMG, site=SITE, store=html.escape(STORE),
            ld=ldj, font=FONT_CSS, css=HOME_CSS, wa="".join(wa), cats=cat_html, secs="".join(secs),
@@ -931,7 +931,7 @@ def build_categories(pub, contact_list):
 {chips}<div class="p3">{grid}</div>
 <div class="more"><a class="go" href="{store}">🛒 اكتشف منتجات أكثر</a></div>
 </main>
-<footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}" dir="ltr">{lb}</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}" dir="ltr">{sy}</a></div></div>{mail}<a href="{store}">petrapowerstore.com</a></footer>
+<footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}">فرعنا في لبنان</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}">فرعنا في سوريا</a></div></div>{mail}<a href="{store}">petrapowerstore.com</a></footer>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, ogimg=OG_IMG, url=html.escape(url), ld=ldj,
                font=FONT_CSS, css=HOME_CSS, ccss=CAT_CSS, store=html.escape(STORE), bc=bc, h1=html.escape(name),
