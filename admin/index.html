@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V398">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V399">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1469,7 +1469,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V398';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V399';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -1855,6 +1855,7 @@ function pp219UnitHit(p,word){
 function pp219Hit(p,hay,word){
   const u=pp219UnitHit(p,word);if(u!==null)return u;
   if(/^zz[a-z0-9]+$/.test(word))return pp219Prod(p).tags.includes(' '+word+' ');
+  if(/^(حمايه|حمايات|حامي|حاميه|protection|protector|protectors)$/.test(word))return /حماي|حامي|protect/.test(pp219Prod(p).nm); /* V399: «حماية» means a protection device by name, not a word inside any description */
   return hay.includes(word);
 }
 function pp219Hay(p){return pp219Prod(p).tags;}
@@ -2134,7 +2135,13 @@ const SMART_CONCEPTS=[
  ['panel','علبه توزيع','علبة توزيع','لوحه','لوحه تحكم','لوحات','enclosure','distribution box']
 ];
 const SMART_STOP=new Set(['بدي','اريد','ابحث','بحث','عن','عندي','عندكم','عندكن','عندك','في','هل','يوجد','عطيني','اعطيني','جيب','شوي','من','شو','عندك','بدي','بديك','محتاج','عايز','بشوف','شراء','ممكن','please','want','need','show','me','a','the','an','for','do','you','have','i','looking']);
-function searchProductsSmart(userText){const pp222r=pp222Core(userText);if(pp222r.exact)return pp222r;const pp222u=pp219Q(userText).split(' ').filter(w=>/^\d+(?:d\d+)?(?:a|v|mm2|w|ah)$/.test(w));if(pp222u.length){const loose=pp222Core(pp219Q(userText).split(' ').filter(w=>!pp222u.includes(w)).join(' '));if(loose.exact&&loose.matches.length)return {matches:loose.matches,exact:false,missing:pp222u.map(w=>w.replace('d','.').toUpperCase().replace('MM2','mm²'))};}return pp222r;}
+function searchProductsSmart(userText){userText=pp399Hear(userText);const pp222r=pp222Core(userText);if(pp222r.exact)return pp222r;const pp222u=pp219Q(userText).split(' ').filter(w=>/^\d+(?:d\d+)?(?:a|v|mm2|w|ah)$/.test(w));if(pp222u.length){const loose=pp222Core(pp219Q(userText).split(' ').filter(w=>!pp222u.includes(w)).join(' '));if((loose.exact||loose.part)&&loose.matches.length)return {matches:loose.matches,exact:false,missing:pp222u.map(w=>w.replace('d','.').toUpperCase().replace('MM2','mm²'))};}return pp222r;}
+/* V399: 1 = single phase, 3 = three phase, 0 = both / not a phase product — read from the product's own name */
+function pp399Ph(p){const n=' '+pp219N(pp219Units([p.nameAr,p.nameEn].join(' ')))+' ';
+ const t3=/ (3p|4p|3p n|380v|400v) | 3 (فاز|phase|ph) |ثلاثي|تريفاز|three phase|3phase/.test(n),t1=/ (1p|2p|1p n|dpn) |سنجل|مونو|single phase/.test(n)||(!t3&&/فاز (و)?(نيوترال|نوتر|نيوتر)/.test(n));
+ return t3&&!t1?3:t1&&!t3?1:0;}
+/* V399: words the phone's speech engine often mishears */
+function pp399Hear(t){return String(t||'').replace(/(^|\s)(?:سعد|ساعد|سعت|ساعت|سعة|ساعه|سعه)(?=\s+(?:ال)?(?:حماي|حمايه|فولت|كهرب|قياس|توقيت|[اأ]مبير))/g,'$1ساعة');}
 function pp222Core(userText){{const k=pp218Key(userText);if(k.length>=3){const ex=state.products.filter(p=>(p.active||visibleAdmin())&&pp218Key(p.productCode)===k);if(ex.length)return {matches:ex,exact:true,missing:[]};}} /* V219: exact code */
  const pp219raw=normalizeSearch(userText),query=normalizeSearch(pp219Q(userText)),remaining=new Set(query.split(' ').filter(w=>w&&!SMART_STOP.has(w)&&w.length>1));
  const concepts=[];
@@ -2143,8 +2150,11 @@ function pp222Core(userText){{const k=pp218Key(userText);if(k.length>=3){const e
   const found=options.some(x=>x&&(' '+query+' ').includes(' '+x+' '));
   if(found){concepts.push(options);for(const x of options)if((' '+query+' ').includes(' '+x+' '))for(const word of x.split(' '))remaining.delete(word)}
  }
- const words=[...remaining];const results=[];
- for(const p of state.products){if(!p.active&&!visibleAdmin())continue;const hay=searchable(p);const title=normalizeSearch([p.nameAr,p.nameEn,p.model,p.sku].join(' '));let hits=0;let score=0;
+ let words=[...remaining];const results=[];
+ /* V399: a word no product knows (misheard / filler) no longer opens the gate to every loose match; single-phase and three-phase never mix */
+ const pp399n=words.length;if(words.length+concepts.length>1){const vis=state.products.filter(p=>p.active||visibleAdmin());words=words.filter(w=>/\d/.test(w)||/^zz/.test(w)||vis.some(p=>pp219Hit(p,searchable(p),w)));if(!words.length&&!concepts.length)words=[...remaining];}
+ const pp399p=words.includes('zz1ph')===words.includes('zz3ph')?0:words.includes('zz1ph')?1:3;
+ for(const p of state.products){if(!p.active&&!visibleAdmin())continue;if(pp399p){const ph=pp399Ph(p);if(ph&&ph!==pp399p)continue;}const hay=searchable(p);const title=normalizeSearch([p.nameAr,p.nameEn,p.model,p.sku].join(' '));let hits=0;let score=0;
   for(const opts of concepts){if(opts.some(k=>k&&(' '+hay+' ').includes(' '+k+' '))){hits++;score+=8}else if(opts.some(k=>k&&hay.includes(k))){hits++;score+=6}}
   for(const word of words){if(pp219Hit(p,hay,word)){hits++;score+=/^zz/.test(word)?7+pp219Bonus(p,word):(title.includes(word)?5:2);if(/^[1-4]p$/.test(word)&&new RegExp('(^|[^a-z0-9+\\-])'+word+'(?![a-z0-9+\\-])','i').test(String(p.nameAr||'')))score+=4; /* V239: exact pole count (1P, not 1P+N / 1P-4P) ranks first */}}
   if(pp219raw&&title.includes(pp219raw))score+=16;
@@ -2153,6 +2163,7 @@ function pp222Core(userText){{const k=pp218Key(userText);if(k.length>=3){const e
  const required=concepts.length+words.length;
  results.sort((a,b)=>b.score-a.score||Number(b.p.stock!==0)-Number(a.p.stock!==0));
  const exact=required>0&&results.some(r=>r.hits>=required);
+ if(exact&&words.length<pp399n){const f=pp92Finish(userText,results.filter(r=>r.hits>=required),false);if(f)f.part=true;return f;}
  return pp92Finish(userText,exact?results.filter(r=>r.hits>=required):results,exact); /* V219: only full matches when they exist */
 }
 function doSmartSearch(text){const val=clean(text);if(!val){note(T('اكتب اسم المنتج للبحث','Type a product to search'));return}assistantQuery=val;const found=searchProductsSmart(val);assistantMatches=found.matches;assistantExact=found.exact;try{pp92Note(found)}catch(_){}assistantSearched=true;goto('assistant');}
@@ -5624,7 +5635,7 @@ function pp398Voice(){
   const set=(h,s)=>{el.querySelector('h4').textContent=h;el.querySelector('.s').textContent=s;};
   set(T('عم نسمعك…','Listening…'),T('احكي اسم المنتج أو الأمبير','Say the product name or amps'));document.body.appendChild(el);
   let txt='',err='';
-  r.onresult=ev=>{if(pp398R!==r)return;txt='';for(const res of ev.results){let best=res[0].transcript;if(res.isFinal&&res.length>1){try{for(let k=0;k<res.length;k++){const c=res[k].transcript;if(searchProductsSmart(txt+c).exact){best=c;break;}}}catch(_){}}txt+=best;}el.querySelector('.tx').textContent=txt?'«'+txt.trim()+'»':'';};
+  r.onresult=ev=>{if(pp398R!==r)return;txt='';for(const res of ev.results){let best=res[0].transcript;if(res.isFinal&&res.length>1){try{for(let k=0;k<res.length;k++){const c=res[k].transcript;if(searchProductsSmart(txt+c).exact){best=c;break;}}}catch(_){}}txt+=best;}txt=pp399Hear(txt);el.querySelector('.tx').textContent=txt?'«'+txt.trim()+'»':'';};
   r.onerror=ev=>{err=ev.error||'x';};
   const fail=()=>{pp398R=null;el.querySelector('.mc').classList.remove('on');const no=err==='not-allowed'||err==='service-not-allowed';
     set(no?T('المايك مسكّر','Microphone is blocked'):T('ما سمعنا شي','We didn’t hear anything'),no?T('اسمح للمتصفح يستعمل المايك، وجرّب من جديد','Allow the browser to use the microphone, then try again'):T('اكبس على المايك واحكي من جديد','Tap the microphone and speak again'));};
@@ -6352,7 +6363,7 @@ window.addEventListener('click',e=>{
   if(pp87Rec){try{pp87Rec.stop()}catch(_){}return;}
   const r=new SR();pp87Rec=r;r.lang=lang==='ar'?'ar-LB':'en-US';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
   const ph=inp?inp.placeholder:'';t.classList.add('on');if(inp)inp.placeholder=T('جاري الاستماع…','Listening…');
-  r.onresult=ev=>{let txt='';for(const res of ev.results){let best=res[0].transcript;if(res.isFinal&&res.length>1){try{for(let k=0;k<res.length;k++){const c=res[k].transcript;if(searchProductsSmart(txt+c).exact){best=c;break;}}}catch(_){}}txt+=best;}if(inp){inp.value=txt;updateSearchHints(txt);}}; /* V222: best of 5 voice guesses */
+  r.onresult=ev=>{let txt='';for(const res of ev.results){let best=res[0].transcript;if(res.isFinal&&res.length>1){try{for(let k=0;k<res.length;k++){const c=res[k].transcript;if(searchProductsSmart(txt+c).exact){best=c;break;}}}catch(_){}}txt+=best;}txt=pp399Hear(txt);if(inp){inp.value=txt;updateSearchHints(txt);}}; /* V222: best of 5 voice guesses */
   r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')note(T('اسمح للمتصفح باستخدام الميكروفون','Please allow microphone access'));};
   r.onend=()=>{pp87Rec=null;t.classList.remove('on');if(inp)inp.placeholder=ph;};
   try{r.start()}catch(_){pp87Rec=null;t.classList.remove('on');}
