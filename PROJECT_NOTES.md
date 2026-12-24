@@ -655,4 +655,4 @@
 
 ## V397 — canonical لصفحة المتجر (24 Dec 2026)
 - `/shop/` صار فيها `<link rel="canonical" href="https://petrapowerstore.com/shop/">` (ثابت بالـ HTML، مش بالـ JS) لأن Search Console عدّ 10 روابط `/shop/?p=CODE&src=link` نسخ مكررة. صفحات `/p/` فيها canonical من قبل. روابط 404 بـ Search Console متل `/rest/v1/...` هني نصوص من الكود، مش صفحات.
-- مشاريع الزباين `/golden-plaza/` و `/chiyah-1720/`: مخفيين عن محركات البحث (`noindex`) بطلب المالك 24 Dec 2026. ما تنشال العلامة ولا ينحطوا بـ sitemap. لا تحجبهم بـ robots.txt (Google لازم يقرأ noindex). مؤجّل: قفل كامل بس للمالك.
+- مشاريع الزباين `/golden-plaza/` و `/chiyah-1720/`: انشالوا عن الموقع بطلب المالك 24 Dec 2026 (عنده ملفات HTML). ما ينحط مشروع زبون على الموقع بلا موافقته.
