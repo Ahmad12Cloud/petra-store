@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-store-theme="light" data-edition="manager" data-demo="false" style="--pp-card-default: #ffffff; --pp-photo-default: #ffffff; --pp-banner-default: #fff8ed; --pp-intro-bg: #fffdfa; --pp-intro-text: #2d2f33; --pp-page-bg: #f9f6ef; --pp-banner-text: #ffffff; --pp29-page-bg: #f9f6ef; --pp29-card-bg: #ffffff; --pp29-photo-bg: #ffffff;"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Petra Admin"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="light">
-<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V400">
+<title>Petra Admin — المالك</title><meta name="petrapower-build" content="V65"><meta name="pp-app-version" content="V401">
 <style>
 .pp-sy,.contact-branch .flag:empty,.pp75-row .f{display:none!important}
 .pp-sy{display:inline-block;width:1.4em;height:.93em;vertical-align:-.12em;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyMCI+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDdhM2QiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjYuNjciIGZpbGw9IiMwMDAiLz48ZyBmaWxsPSIjY2UxMTI2Ij48cGF0aCBpZD0icyIgZD0iTTAtMS45bC41NiAxLjcyaDEuODFsLTEuNDYgMS4wNi41NiAxLjcyTDAgMS41NGwtMS40NyAxLjA2LjU2LTEuNzItMS40Ni0xLjA2aDEuODF6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDEwKSIvPjx1c2UgaHJlZj0iI3MiIHg9IjciLz48dXNlIGhyZWY9IiNzIiB4PSIxNCIvPjwvZz48L3N2Zz4=) center/100% 100% no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);font-style:normal}
@@ -1469,7 +1469,7 @@ body .dialog{z-index:7200}
 'use strict';
 (function(){
 const $=(id)=>document.getElementById(id);
-const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V400';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
+const MANAGER=document.documentElement.dataset.edition==='manager';const PETRA_APP_VERSION='V401';const PP_IMG_RE=/^https:\/\/(akkshuvvgjqkattbxvvk\.supabase\.co\/storage\/v1\/object\/public\/product-images\/[\w\-./%]+|petrapowerstore\.com\/img\/products\/[\w\-.]+\.webp)$/;
 // V26 favorites: customer-side convenience, never edits owner inventory.
 const pp26Favs=new Set((()=>{try{return JSON.parse(localStorage.getItem('petra-v26-favorites')||'[]')}catch(e){return []}})());
 
@@ -4481,6 +4481,89 @@ async function ppIsAdmin(){
   const r=await ppFetch('/rest/v1/rpc/is_admin',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
   return (await r.json())===true;
 }
+/* ===== V401: second lock (TOTP code from the phone) for the owner account — Supabase MFA over REST. Staff and customers are untouched. ===== */
+const PP401_CSS=`body:has(#modal:not(.hide) .pp401) :is(#pp154-pill,#pp126){display:none!important}.pp401{display:grid;gap:14px;text-align:center;font-size:15.5px;line-height:1.75;color:#382f22}.pp401 p{margin:0}.pp401 h4{margin:0;font-size:19px;color:#1d1b16}.pp401 .mu{color:#6b5a42;font-size:14px}.pp401 .ic{width:62px;height:62px;border-radius:50%;background:#111;display:grid;place-items:center;margin:2px auto 0}.pp401 .bx{position:relative;display:flex;gap:8px;justify-content:center;direction:ltr;max-width:330px;width:100%;margin:0 auto}.pp401 .bx i{flex:1;max-width:46px;height:56px;border:2px solid #d8c6a5;border-radius:12px;background:#fff;display:grid;place-items:center;font:800 25px Arial,sans-serif;color:#1d1b16}.pp401 .bx i.on{border-color:#C9971F;box-shadow:0 0 0 3px #f2b63233}.pp401 .bx input{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:.01;border:0;padding:0;margin:0;font-size:16px;color:transparent;caret-color:transparent;background:transparent}.pp401 .st{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;text-align:start;align-items:start}.pp401 .st>b{width:30px;height:30px;border-radius:50%;background:#111;color:#F2B632;display:grid;place-items:center;font:800 15px Arial,sans-serif}.pp401 .key{display:flex;gap:8px;align-items:center;border:1px dashed #C9971F;border-radius:12px;padding:9px 10px;background:#fffaf0;direction:ltr;margin-top:6px}.pp401 .key code{flex:1;min-width:0;font:700 14px Consolas,monospace;text-align:left;overflow-wrap:anywhere;color:#1d1b16}.pp401 .key button{background:#111;color:#F2B632;border:0;border-radius:9px;padding:8px 12px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;direction:rtl;white-space:nowrap}.pp401 .qr{display:none;margin:8px auto 0;width:170px;height:170px;background:#fff;border-radius:10px}@media(min-width:760px){.pp401 .qr{display:block}}.pp401 .go{border:0;border-radius:13px;padding:14px;font:inherit;font-weight:800;font-size:17px;background:linear-gradient(#F2B632,#C9971F);color:#1d1b16;cursor:pointer;width:100%}.pp401 .go[disabled]{opacity:.5}.pp401 .lk{color:#a06a00;font:inherit;font-weight:800;text-decoration:underline;font-size:14.5px;background:none;border:0;cursor:pointer;padding:6px}.pp401 .er{color:#b3261e;font-weight:800;font-size:14.5px;min-height:0}.pp401 .er:empty{display:none}.pp401 .cd{border:1px solid #e6d8bd;border-radius:14px;padding:12px 14px;text-align:start;background:#fff;display:flex;gap:12px;align-items:center}.pp401 .cd div{flex:1;min-width:0}.pp401 .cd small{display:block;color:#6b5a42;font-size:13px}.pp401 .ok,.pp401 .no{font-weight:800;border-radius:20px;padding:3px 12px;font-size:13px;white-space:nowrap}.pp401 .ok{background:#e7f6ea;color:#17682c}.pp401 .no{background:#fdecea;color:#b3261e}`;
+const PP401_IC='<div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2B632" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg></div>';
+const PP401_BX='<div class="bx pp108-skip"><i></i><i></i><i></i><i></i><i></i><i></i><input type="text" id="pp401-code" class="pp108-skip" inputmode="numeric" autocomplete="one-time-code" maxlength="12" dir="ltr" aria-label="6"></div><div class="er" role="alert"></div>';
+function pp401Has(u){return ((u&&u.factors)||[]).filter(f=>f&&f.status==='verified'&&f.factor_type==='totp');}
+async function pp401Api(path,token,method,body){
+  const r=await fetch(PP_SB_URL+'/auth/v1/'+path,{method:method||'GET',headers:{apikey:PP_SB_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=Error(j.msg||j.error_description||j.message||('HTTP '+r.status));e.status=r.status;e.code=j.error_code||j.code||'';throw e;}
+  return j;
+}
+function pp401Err(e){
+  if(navigator.onLine===false||e instanceof TypeError)return T('لا يوجد اتصال بالإنترنت. تحقق منه وحاول مرة ثانية.','No internet connection. Check it and try again.');
+  if(e.status===429)return T('محاولات كثيرة. انتظر دقيقة ثم حاول مرة ثانية.','Too many attempts. Wait a minute and try again.');
+  if(/verification_failed|invalid.*(code|totp)/i.test(e.code+' '+e.message))return T('الكود غير صحيح. انتظر الكود الجديد واكتبه.','Wrong code. Wait for the next code and type it.');
+  return e.message;
+}
+/* checks the 6 digits against one phone, or against every registered phone; returns the stronger session */
+async function pp401Verify(token,ids,code){
+  let last;
+  for(const id of ids){
+    try{const c=await pp401Api('factors/'+id+'/challenge',token,'POST',{});const j=await pp401Api('factors/'+id+'/verify',token,'POST',{challenge_id:c.id,code});j.expires_at=Math.floor(Date.now()/1000)+(j.expires_in||3600);return j;}
+    catch(e){last=e;if(e.status===429||e instanceof TypeError)break;}
+  }
+  throw last||Error('no factor');
+}
+function pp401Open(title,html,foot){
+  if(!document.getElementById('pp401-css')){const s=document.createElement('style');s.id='pp401-css';s.textContent=PP401_CSS;document.head.appendChild(s);}
+  modal(title,'<div class="pp401">'+html+'</div>','<button type="button" class="btn" data-action="close-modal">'+(foot||T('إلغاء','Cancel'))+'</button>');
+  return document.querySelector('#modal .pp401');
+}
+function pp401Wire(box,run){
+  const inp=box.querySelector('#pp401-code'),cells=[...box.querySelectorAll('.bx i')],go=box.querySelector('.go'),er=box.querySelector('.er');let busy=false;
+  const val=()=>inp.value.replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/[۰-۹]/g,x=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(x)).replace(/\D/g,'').slice(0,6);
+  const draw=()=>{const v=val();if(inp.value!==v)inp.value=v;cells.forEach((c,i)=>{c.textContent=v[i]||'';c.classList.toggle('on',i===Math.min(v.length,5));});go.disabled=busy||v.length<6;};
+  const fire=async()=>{const v=val();if(busy||v.length<6)return;busy=true;er.textContent='';draw();const t=go.textContent;go.textContent=T('جاري التحقق…','Checking…');
+    try{await run(v);}catch(e){if(box.isConnected){er.textContent=pp401Err(e);inp.value='';try{inp.focus()}catch(_){}}}
+    busy=false;go.textContent=t;draw();};
+  inp.addEventListener('input',()=>{draw();if(val().length===6)fire();});inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fire();}});go.addEventListener('click',fire);
+  draw();setTimeout(()=>{try{inp.focus()}catch(_){}},60);
+}
+/* after the right password: ask for the code. Resolves with the full session; closing the window simply leaves the owner logged out */
+function pp401Ask(s,factors){
+  return new Promise(done=>{
+    const box=pp401Open('🔐 '+T('الخطوة الثانية','Second step'),PP401_IC+'<h4>'+T('اكتب الكود من تلفونك','Enter the code from your phone')+'</h4><p class="mu">'+T('افتح Google Authenticator، واكتب الأرقام الستة المكتوبة تحت «Petra Admin»','Open Google Authenticator and type the 6 digits shown under “Petra Admin”')+'</p>'+PP401_BX+'<button type="button" class="go">'+T('دخول','Log in')+'</button><p class="mu">'+T('يُطلب الكود مرة واحدة على هذا الجهاز، ثم بعد كل تسجيل خروج','The code is asked once on this device, then after every log out')+'</p><button type="button" class="lk">'+T('ضاع تلفوني؟','Lost my phone?')+'</button><p class="mu" hidden>'+T('استعمل الكود من جهاز الاحتياط إذا أضفته. وإذا لم تضف جهازاً، يُلغى الكود من قاعدة بيانات المتجر، ثم تشغّله من جديد على التلفون الجديد.','Use the code from your backup phone if you added one. Otherwise the code is reset in the store database, then you set it up again on the new phone.')+'</p>');
+    const lk=box.querySelector('.lk');lk.addEventListener('click',()=>{lk.nextElementSibling.hidden=!lk.nextElementSibling.hidden;});
+    pp401Wire(box,async code=>{done(await pp401Verify(s.access_token,factors.map(f=>f.id),code));});
+  });
+}
+/* a saved session that is no longer enough on its own (after the lock is on): ask for the code instead of a silent log out */
+async function pp401Resume(s){
+  try{const F=pp401Has(await pp401Api('user',s.access_token));if(!F.length)return;const j=await pp401Ask(s,F);await pp401Enter({...j,email:s.email});}catch(_){}
+}
+async function pp401Enter(j){
+  ppSaveSession(j);
+  if(!(await ppIsAdmin())){ppSaveSession(null);throw Error(T('هذا الحساب غير مسموح له بإدارة المتجر','This account is not an admin'));}
+  pp123Staff=null;pp123Body();ownerUnlocked=true;preview=false;ppLiveMode=false;await ppLoadRemote();closeModal();start();ppSetSync('saved');
+}
+/* owner menu: «حماية حسابي» */
+async function pp401Panel(){
+  pp401Open('🔐 '+T('حماية حسابي','My account security'),'<p class="mu">'+T('جاري التحميل…','Loading…')+'</p>',T('إغلاق','Close'));
+  try{
+    const F=pp401Has(await pp401Api('user',await ppEnsureToken()));
+    if(!F.length)return pp401Setup(false);
+    const ok='<span class="ok">✓ '+T('شغّال','On')+'</span>';
+    const box=pp401Open('🔐 '+T('حماية حسابي','My account security'),PP401_IC+'<h4>'+T('حسابك محمي بخطوتين','Two-step protection is on')+'</h4><div class="cd"><div><b>'+T('كلمة المرور','Password')+'</b><small>'+T('الخطوة الأولى','First step')+'</small></div>'+ok.replace('شغّال','شغّالة')+'</div><div class="cd"><div><b>'+T('كود التلفون','Phone code')+'</b><small>Google Authenticator</small></div>'+ok+'</div><div class="cd"><div><b>'+T('جهاز احتياط','Backup phone')+'</b><small>'+T('تلفون ثانٍ يعطيك الكود إذا ضاع الأول','A second phone that gives you the code if the first is lost')+'</small></div>'+(F.length>1?ok:'<button type="button" class="lk">+ '+T('إضافة','Add')+'</button>')+'</div>',T('إغلاق','Close'));
+    const b=box.querySelector('.lk');if(b)b.addEventListener('click',()=>pp401Setup(true));
+  }catch(e){const p=document.querySelector('#modal .pp401');if(p)p.innerHTML='<div class="er">'+esc(pp401Err(e))+'</div>';}
+}
+async function pp401Setup(backup){
+  const title='🔐 '+(backup?T('إضافة جهاز احتياط','Add a backup phone'):T('تشغيل كود الدخول','Turn on the login code'));
+  pp401Open(title,'<p class="mu">'+T('جاري التحضير…','Preparing…')+'</p>');
+  try{
+    const tk=await ppEnsureToken(),u=await pp401Api('user',tk);
+    for(const f of (u.factors||[]))if(f.status!=='verified')try{await pp401Api('factors/'+f.id,tk,'DELETE')}catch(_){}
+    const label=backup?'Petra Admin 2':'Petra Admin';
+    const f=await pp401Api('factors',tk,'POST',{factor_type:'totp',friendly_name:label+' '+Date.now().toString(36),issuer:'Petra Admin'});
+    const key=String(f.totp&&f.totp.secret||''),svg=String(f.totp&&f.totp.qr_code||''),qr=svg.trim().startsWith('<')?'data:image/svg+xml;utf8,'+encodeURIComponent(svg):svg;
+    const box=pp401Open(title,(backup?'<p class="mu">'+T('افتح Google Authenticator على التلفون الثاني، وانقل إليه هذا المفتاح','Open Google Authenticator on the second phone and enter this key there')+'</p>':'')+'<div class="st"><b>1</b><div>'+T('انسخ هذا المفتاح','Copy this key')+'<div class="key"><code>'+esc(key.replace(/(.{4})/g,'$1 ').trim())+'</code><button type="button">📋 '+T('نسخ','Copy')+'</button></div>'+(qr?'<img class="qr" alt="QR" src="'+esc(qr)+'">':'')+'</div></div><div class="st"><b>2</b><div>'+T('افتح <b>Google Authenticator</b>، اضغط <b>+</b> ثم «إدخال مفتاح الإعداد». اكتب الاسم <b dir="ltr">'+label+'</b> والصق المفتاح','Open <b>Google Authenticator</b>, tap <b>+</b> then “Enter a setup key”. Type the name <b>'+label+'</b> and paste the key')+'</div></div><div class="st"><b>3</b><div>'+T('ارجع إلى هنا واكتب الأرقام الستة التي تظهر لك','Come back here and type the 6 digits you see')+'</div></div>'+PP401_BX+'<button type="button" class="go">'+T('تأكيد وتشغيل','Confirm and turn on')+'</button><p class="mu">'+T('لا ترسل المفتاح أو الأرقام لأي شخص','Never send the key or the digits to anyone')+'</p>');
+    const cp=box.querySelector('.key button');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(key);}catch(_){const t=document.createElement('textarea');t.value=key;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();}cp.textContent='✓ '+T('تم النسخ','Copied');setTimeout(()=>{cp.textContent='📋 '+T('نسخ','Copy');},2500);});
+    pp401Wire(box,async code=>{const em=ppSession&&ppSession.email;const j=await pp401Verify(await ppEnsureToken(),[f.id],code);ppSaveSession({...j,email:em});note(backup?T('تمت إضافة جهاز الاحتياط ✓','Backup phone added ✓'):T('تم تشغيل كود الدخول ✓','Login code is on ✓'));pp401Panel();});
+  }catch(e){const p=document.querySelector('#modal .pp401');if(p)p.innerHTML='<div class="er">'+esc(pp401Err(e))+'</div>';}
+}
 /* ---- mapping between the app's product object and the database row ---- */
 function ppRowToProduct(r){
   const x=(r.extra&&typeof r.extra==='object')?r.extra:{};
@@ -4760,7 +4843,8 @@ async function ownerAuthorize(){
   const email=pp158Mail(($('pp-dev-email')?.value||'').trim()),pass=($('pp-dev-pass')?.value||'').trim(); // V158 · V190 trims stray spaces: staff log in with their WhatsApp number
   if(!email||!pass){note(T('اكتب الإيميل وكلمة المرور','Enter email and password'));return;}
   try{
-    const j=await ppAuth('password',{email,password:pass});
+    let j=await ppAuth('password',{email,password:pass});
+    const F401=pp401Has(j.user);if(F401.length)j=await pp401Ask(j,F401); // V401: owner with the second lock on
     ppSaveSession({...j,email});
     if(await ppIsAdmin()){pp123Staff=null;pp123Body();}else if(!(await pp123StaffCheck())){ppSaveSession(null);note(T('هذا الحساب غير مسموح له بإدارة المتجر','This account is not an admin'));return;}
     ownerUnlocked=true;preview=false;ppLiveMode=false;
@@ -4954,7 +5038,7 @@ async function ppBoot(){
   if(cached&&Array.isArray(cached.products)){state=normalize(cached);try{pp89Restore()}catch(_){}try{pp91Gate()}catch(_){}}
   if(MANAGER){
     try{const s=JSON.parse(ppLS.get(PP_SESSION_KEY)||'null');
-      if(s&&s.refresh_token){ppSession=s;await ppEnsureToken();if(await ppIsAdmin()){ownerUnlocked=true;pp123Staff=null;}else if(await pp123StaffCheck())ownerUnlocked=true;else ppSaveSession(null);}
+      if(s&&s.refresh_token){ppSession=s;await ppEnsureToken();if(await ppIsAdmin()){ownerUnlocked=true;pp123Staff=null;}else if(await pp123StaffCheck())ownerUnlocked=true;else{const s401=ppSession;ppSaveSession(null);setTimeout(()=>pp401Resume(s401),/[?&]q=1\b/.test(location.search)?2600:1500);}}
     }catch(e){/* offline or session expired: owner can log in again */}
   }
   // V108: first visit with no cached data -> keep the splash up until the data arrives (error + retry if it can't)
@@ -7911,6 +7995,7 @@ body.pp123-no-delete [data-action="pp85-delete"]{display:none!important}`;docume
     const lg=document.querySelector('[data-action="dev-unlock"]');
     if(lg&&document.getElementById('pp-dev-email')&&!document.querySelector('[data-p123="forgot"]')){const b=document.createElement('button');b.type='button';b.dataset.p123='forgot';b.textContent='🔑 نسيت كلمة المرور؟';b.style.cssText='display:block;margin:12px auto 0;background:none;border:0;color:#a06a00;font-weight:800;text-decoration:underline;font-size:15px;cursor:pointer';lg.after(b);}
     if(m&&(owner()||staff())&&!m.querySelector('[data-p123="chpw"]')){const b=document.createElement('button');b.type='button';b.dataset.p123='chpw';b.textContent='🔑 تغيير كلمة المرور';const lo=m.querySelector('[data-action="dev-logout"]');lo?lo.before(b):m.appendChild(b);}
+    if(m&&owner()&&!m.querySelector('[data-pp401]')){const b=document.createElement('button');b.type='button';b.dataset.pp401='1';b.textContent='🔐 حماية حسابي';b.addEventListener('click',()=>{try{setMenu(false)}catch(_){}pp401Panel();});const c=m.querySelector('[data-p123="chpw"]');c?c.after(b):m.appendChild(b);}
     if(!staff()&&window.pp123NeedPass&&ppSession&&!document.getElementById('pp123')){window.pp123NeedPass=false;pp138PwSheet('🔑 كلمة سر جديدة');}
     if(staff()&&window.pp123NeedPass&&!document.getElementById('pp123')){window.pp123NeedPass=false;sheet('🔑 أهلاً '+esc(pp123Staff.name||''),'<div class="card">اختار كلمة سر لحسابك، لتفوت فيها بعدين من «دخول المطوّر» بإيميلك.<input type="password" data-p123in="pw1" placeholder="كلمة السر (8 أحرف أو أكتر)"><input type="password" data-p123in="pw2" placeholder="أعد كتابة كلمة السر"><button type="button" class="b" data-p123="setpw" style="width:100%">💾 احفظ كلمة السر</button></div>');}
   }

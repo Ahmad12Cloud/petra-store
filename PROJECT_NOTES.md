@@ -678,3 +678,8 @@
 - Any clone made before 24 Dec 2026 18:52 (Beirut) is old: **delete it and clone again**. Never merge or push from an old clone, it would bring the removed files back.
 - Client drawings / project files never go in this public repo or on the site; they go to Eng. Ahmad as downloads only.
 - DB migration `pp401_guard_short_codes_and_offers`: short invoice/order/statement codes and offers sign-up are rate limited per connection; `pp_offers_join` returns no key for a known phone.
+
+## V401 — القفل التاني لحساب المالك (24 Dec 2026، المالك اختار كود Google Authenticator ووافق على Mockup)
+- Supabase MFA (TOTP) عبر REST: `pp401Panel()` (قائمة المطوّر ← «🔐 حماية حسابي»)، `pp401Setup()`، `pp401Ask()` بعد كلمة السر، `pp401Resume()` لجلسة محفوظة ما عادت كافية. للمالك بس؛ الموظفين والزباين ما تغيّر عليهم شي. نفس الكود لـ Petra Quotes (`?q=1`).
+- **المرحلة 1 (هلا): القفل بقاعدة البيانات مطفي**: `is_admin()` ما بتطلب `aal2`. المرحلة 2 بعد ما المالك يشغّل الكود ويجرّبه: `is_admin()` لازم تطلب `aal2`، وكمان `isAdmin` بـ Edge Function `pp-push` (بتقرا الإيميل بس).
+- رجوع للطوارئ (ضاع التلفون): حذف صف المالك من `auth.mfa_factors` من SQL Editor، وبيرجع يشغّله.
