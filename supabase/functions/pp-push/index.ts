@@ -59,6 +59,11 @@ async function userEmail(req: Request) {
   return u.ok ? String((await u.json()).email || "").toLowerCase() : "";
 }
 async function isAdmin(email: string) { const a = await db("app_admins?select=email&email=ilike." + encodeURIComponent(email)); return !!(a && a.length); }
+/* V402: owner settings need the second step too — ask the database with the caller's own token (is_admin() requires aal2) */
+async function callerIsAdmin(req: Request) {
+  const r = await fetch(URL_ + "/rest/v1/rpc/is_admin", { method: "POST", headers: { apikey: SRK, Authorization: req.headers.get("authorization") || "", "Content-Type": "application/json" }, body: "{}" });
+  return r.ok && (await r.json()) === true;
+}
 
 async function webhook(req: Request) {
   const K = await keys();
@@ -140,7 +145,7 @@ Deno.serve(async req => {
       return J({ phones: subs.length, res });
     }
     if (body.mode === "tgsetup") {
-      if (!(await isAdmin(email))) return J({ error: "owner only" }, 403);
+      if (!(await callerIsAdmin(req))) return J({ error: "owner only" }, 403);
       const token = String(body.token || "").trim();
       if (!/^\d+:[\w-]{30,}$/.test(token)) return J({ error: "token" }, 400);
       const me = await (await fetch("https://api.telegram.org/bot" + token + "/getMe")).json();
