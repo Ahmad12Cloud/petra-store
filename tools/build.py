@@ -42,7 +42,7 @@ def products():
     while True:
         rows = sb("products?select=code,name_ar,name_en,description_ar,description_en,images,active,price,"
                   "category_name,updated_at,extra->priceMax,extra->sizes,extra->sizePrices,extra->sizeLabel,"
-                  "extra->department,extra->code2,id,barcode,model,created_at&active=eq.true&order=code.asc&limit=1000&offset=%d" % off)
+                  "extra->department,extra->code2,extra->soldOut,currency,id,barcode,model,created_at&active=eq.true&order=code.asc&limit=1000&offset=%d" % off)
         out += rows
         if len(rows) < 1000:
             return out
@@ -520,6 +520,81 @@ def phone_for(contact_list, cc, fallback):
     return fallback
 
 
+def featured_cfg():
+    """V394: the owner's «منتجات مختارة» list (edited in the admin, V273)"""
+    d = {"on": True, "title": "منتجات مختارة", "codes": ["PP-0001", "PP-0015", "PP-0030", "PP-0025", "PP-0009", "PP-0011", "PP-0003", "B20"]}
+    try:
+        rows = sb("store_settings?select=f:data->pp273Featured&id=eq.1")
+        v = rows[0].get("f") if rows else None
+    except Exception as e:
+        print("featured fallback:", e)
+        v = None
+    if isinstance(v, dict):
+        d.update(v)
+    return d
+
+
+def rcard(p):
+    name = clean(p.get("name_ar") or p["code"], 140)
+    cur = "€" if str(p.get("currency") or "").upper() == "EUR" else "$"
+    url = "/p/%s/" % html.escape(p["code"])
+    if p.get("soldOut"):
+        btn = '<span class="off">غير متوفر حالياً</span>'
+    elif p.get("sizes"):
+        btn = '<a class="add" href="/shop/?p=%s">اختر القياس</a>' % urllib.parse.quote(p["code"])
+    else:
+        btn = '<button type="button" class="add" data-id="%s">أضف للسلة</button>' % html.escape(str(p["id"]))
+    return ('<div class="pc"><a href="%s"><img src="%s" alt="%s" width="300" height="300" loading="lazy"><b>%s</b></a>'
+            '<i>%s %s</i>%s</div>') % (url, html.escape(thumb_or_full(imgs_of(p)[0])), html.escape(name), html.escape(name), money(p.get("price")), cur, btn)
+
+
+def row_html(title, ps, more):
+    return '<div class="sh"><h3>%s</h3><a href="%s">عرض الكل ←</a></div><div class="row">%s</div>' % (
+        html.escape(title), html.escape(more), "".join(rcard(p) for p in ps))
+
+
+HOME_JS = r"""<script>(function(){
+var K="petrapower-v16-basket-browser";
+function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function badge(){var n=get().reduce(function(t,x){return t+(x.qty||0)},0),b=document.getElementById("cn");b.textContent=n;b.hidden=!n}
+document.addEventListener("click",function(e){var b=e.target.closest("button.add");if(!b)return;var a=get(),id=b.dataset.id,it=a.filter(function(x){return x.id===id&&!x.size})[0];
+if(it)it.qty=Math.min(999,it.qty+1);else a.push({id:id,qty:1,size:""});
+try{localStorage.setItem(K,JSON.stringify(a))}catch(x){location.href="/shop/";return}
+badge();b.textContent="✓ انضاف";setTimeout(function(){b.textContent="أضف للسلة"},1500)});
+window.addEventListener("pageshow",badge);badge();
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".row").forEach(function(r){var seen=false,hold=0;
+function stop(){hold=Date.now()+6000}
+["touchstart","touchmove","touchend","pointerdown","wheel","focusin"].forEach(function(n){r.addEventListener(n,stop,{passive:true})});
+if(still||!window.IntersectionObserver)return;
+new IntersectionObserver(function(x){seen=x[0].isIntersecting},{threshold:.6}).observe(r);
+setInterval(function(){if(!seen||document.hidden||Date.now()<hold||r.scrollWidth<=r.clientWidth+4)return;
+if(Math.abs(r.scrollLeft)+r.clientWidth>=r.scrollWidth-4)r.scrollTo({left:0,behavior:"smooth"});
+else r.scrollBy({left:-(r.firstElementChild.offsetWidth+8),behavior:"smooth"})},3500)});
+var q=document.getElementById("q"),o=document.getElementById("qr"),L=JSON.parse(document.getElementById("qd").textContent);
+function norm(v){return v.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")}
+function find(){var w=norm(q.value.trim()).split(/\s+/).filter(Boolean);o.textContent="";if(!w.length){o.hidden=true;return}
+L.filter(function(p){var t=norm(p[0]+" "+p[1]);return w.every(function(k){return t.indexOf(k)>-1})}).slice(0,8).forEach(function(p){
+var a=document.createElement("a");a.href="/p/"+p[0]+"/";var i=new Image();i.src=p[2];i.alt="";var s=document.createElement("span");s.textContent=p[1];a.append(i,s);o.append(a)});
+if(!o.firstChild){var m=document.createElement("a");m.href="/shop/";m.textContent="ما لقينا شي — افتح المتجر وابحث هونيك";o.append(m)}o.hidden=false}
+q.addEventListener("input",find);document.getElementById("sf").addEventListener("submit",function(e){e.preventDefault();find();var a=o.querySelector("a");if(a)location.href=a.href});
+})();</script>"""
+
+
+HOME_CSS_V394 = """
+.top{position:static}.cart{position:relative;font-size:26px;padding:2px 6px}.cart em{position:absolute;top:-2px;left:-4px;background:#f29a10;color:#000;font:800 12px/18px Arial;min-width:18px;border-radius:9px;text-align:center}.cart em[hidden]{display:none}
+.sb{position:sticky;top:0;z-index:5;background:#000;padding:4px 12px 10px}.sb form{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px;max-width:736px;margin:0 auto}
+.sb input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;padding:0 8px}.sb button{border:0;background:#f5a623;border-radius:8px;padding:6px 14px;font-size:16px}
+#qr{position:absolute;left:12px;right:12px;max-width:736px;margin:4px auto 0;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-height:65vh;overflow:auto}#qr a{display:flex;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid #eee;font-size:13px}#qr img{width:44px;height:44px;object-fit:contain}
+nav.cats{display:flex;gap:10px;overflow-x:auto;background:#fff;padding:10px 12px;scrollbar-width:none}nav.cats .ct{flex:0 0 72px;box-shadow:none;padding:0;background:none;border-radius:0}
+nav.cats .ct img{width:66px;height:66px;margin:0 auto;border-radius:50%;border:2px solid #f5a623;object-fit:contain;background:#fff;padding:4px}nav.cats .ct b{min-height:0;font-size:11.5px}nav.cats .ct span{display:none}
+.trust{display:flex;justify-content:space-around;background:#fff;padding:9px;font-size:14px;font-weight:800;margin-top:8px}
+.row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px}.row::-webkit-scrollbar,nav.cats::-webkit-scrollbar{display:none}
+.row .pc{flex:0 0 44%;max-width:190px;min-width:0;scroll-snap-align:start}.row .pc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;min-height:36px}
+.row .pc i{display:block;margin:4px 0 6px;text-align:right}.add,.off{display:block;width:100%;border:0;border-radius:20px;background:#f5a623;color:#141414;font:800 13.5px/1.4 inherit;font-family:inherit;padding:7px 4px;text-align:center;cursor:pointer}.off{background:#eee;color:#777}
+"""
+
+
 def build_home(rows, contact_list):
     elec = [p for p in rows if not is_ac(p)]
     # main sections (grouped like the store), each with its sub-sections listed for Google
@@ -538,18 +613,12 @@ def build_home(rows, contact_list):
         return '<a class="ct" href="%s"><img src="%s" alt="%s" width="150" height="150" loading="lazy"><b>%s</b><span>%s</span></a>' % (
             html.escape(CAT_URL.get(name) or STORE), html.escape(thumb_or_full(img) if img else LOGO), html.escape(alt), html.escape(name), arabic_count(len(ps)))
 
-    def mini(p):
-        name = clean(p.get("name_ar") or p["code"], 140)
-        a, _, b = name.partition(" – ")
-        return '<a class="pc" href="/p/%s/"><img src="%s" alt="%s" width="150" height="150" loading="lazy"><b>%s</b><small dir="ltr">%s</small><i>%s $</i></a>' % (
-            html.escape(p["code"]), html.escape(thumb_or_full(imgs_of(p)[0])), html.escape(name), html.escape(a), html.escape(b or p["code"]), money(p.get("price")))
     secs = []
 
     def section(name, ps):
         ps = sorted([p for p in ps if money(p.get("price")) and imgs_of(p)], key=lambda p: p.get("code") or "")
         if ps:
-            secs.append('<div class="sh"><h3>%s</h3><a href="%s">عرض الكل ←</a></div><div class="p3">%s</div>' % (
-                html.escape(name), html.escape(CAT_URL.get(name) or STORE), "".join(mini(p) for p in ps[:12])))
+            secs.append(row_html(name, ps[:10], CAT_URL.get(name) or STORE))
     for gname, gcats in groups():
         subs = [c for c in gcats if c in cats]
         used.update(subs)
@@ -563,17 +632,16 @@ def build_home(rows, contact_list):
             tiles.append(tile(c, ps, [c]))
             section(c, ps)
     cat_html = "".join(tiles)
-    # newest 4 priced products
+    # newest 10 priced products
     new = sorted([p for p in elec if money(p.get("price")) and imgs_of(p)],
-                 key=lambda p: p.get("created_at") or "", reverse=True)[:4]
-
-    def pcard(p):
-        name = clean(p.get("name_ar") or p["code"], 140)
-        a, _, b = name.partition(" – ")
-        return '<a class="pc" href="/p/%s/"><img src="%s" alt="%s" width="300" height="300" loading="lazy"><b>%s</b><small dir="ltr">%s</small><i>%s $</i></a>' % (
-            html.escape(p["code"]), html.escape(thumb_or_full(imgs_of(p)[0])), html.escape(name),
-            html.escape(a), html.escape(b), money(p.get("price")))
-    new_html = "".join(pcard(p) for p in new)
+                 key=lambda p: p.get("created_at") or "", reverse=True)[:10]
+    new_html = row_html("وصل حديثاً", new, STORE) if new else ""
+    fc = featured_cfg()
+    by_code = {p["code"].upper(): p for p in elec if money(p.get("price")) and imgs_of(p)}
+    picked = [by_code[c] for c in (str(x).strip().upper() for x in (fc.get("codes") or [])) if c in by_code][:10]
+    feat = row_html(str(fc.get("title") or "منتجات مختارة")[:60], picked, STORE) if picked and fc.get("on") is not False else ""
+    index = [[p["code"], clean(p.get("name_ar") or p["code"], 140), thumb_or_full(imgs_of(p)[0])] for p in elec if imgs_of(p)]
+    qd = json.dumps(index, ensure_ascii=False).replace("</", "<\\/")
     # WhatsApp (same main numbers as the product pages)
     msg = urllib.parse.quote("مرحبا، بدي استفسر عن منتجاتكم\n" + SITE + "/")
     wa = []
@@ -644,23 +712,28 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
 <script type="application/ld+json">{ld}</script>
 <style>{font}{css}</style>
 </head><body>
-<header class="top"><a class="brand" href="/" aria-label="{brand}"><img src="/pe-logo.webp?v=2" alt="{brand}" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="all" href="{store}">🛒 كل المنتجات</a></header>
+<header class="top"><a class="brand" href="/" aria-label="{brand}"><img src="/pe-logo.webp?v=2" alt="{brand}" width="43" height="43"><span class="bl"><span class="l1">Petrapower</span><span class="l2">Energy</span></span></a><a class="cart" href="/shop/?cart=1" aria-label="السلة">🛒<em id="cn" hidden></em></a></header>
+<div class="sb"><form id="sf" role="search"><input id="q" type="search" placeholder="دوّر على قاطع، تايمر، ريليه…" autocomplete="off" aria-label="بحث"><button aria-label="بحث">🔍</button></form><div id="qr" hidden></div></div>
+<nav class="cats" aria-label="الأقسام">{cats}</nav>
 {slider}{herotext}
+<div class="trust"><span>🚚 توصيل</span><a href="https://wa.me/{lbn}?text={msg}">💬 واتساب</a></div>
 <main class="wrap">
-<h2>الأقسام</h2><div class="cats">{cats}</div>
-{secs}
+{feat}
 {newsec}
+{secs}
 <div class="more"><a class="go" href="{store}">🛒 اكتشف منتجات أكثر</a></div>
 <h2>من نحن</h2>
 <div class="box ab"><p>لا نبيعك مجرد جهاز… نساعدك على بناء نظام يعمل بكفاءة ويحمي استثمارك. حلول طاقة شمسية وكهرباء وتحكّم للمنازل والمنشآت التجارية والمصانع، تبدأ بفهم مشكلتك قبل اختيار أي منتج — وبخبرة في مشاريع تتجاوز <bdi dir="ltr">15 MW</bdi>.</p>
-<div class="sv"><div>☀️ تصميم وتنفيذ أنظمة شمسية<small>On-Grid · Off-Grid</small></div><div>🎛️ تابلوهات تحكّم<small>Control Panels</small></div><div>⛽ توفير وقود المولدات<small>Fuel Save</small></div><div>🔌 معدات كهربائية أصلية<small>MCB · MCCB · ATS</small></div></div><a class="rm" href="/shop/#about">📖 اقرأ المزيد عنّا</a></div>
+<details><summary>خدماتنا</summary><div class="sv"><div>☀️ تصميم وتنفيذ أنظمة شمسية<small>On-Grid · Off-Grid</small></div><div>🎛️ تابلوهات تحكّم<small>Control Panels</small></div><div>⛽ توفير وقود المولدات<small>Fuel Save</small></div><div>🔌 معدات كهربائية أصلية<small>MCB · MCCB · ATS</small></div></div></details><a class="rm" href="/shop/#about">📖 اقرأ المزيد عنّا</a></div>
 <h2>تابع مشاريعنا</h2><div class="soc">{social}</div>
 </main>
 <footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}">فرعنا في لبنان</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}">فرعنا في سوريا</a></div></div>{mail}<a href="{store}">petrapowerstore.com</a></footer>
+<script type="application/json" id="qd">{qd}</script>
+{js}
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, logo=LOGO, ogimg=OG_IMG, site=SITE, store=html.escape(STORE),
-           ld=ldj, font=FONT_CSS, css=HOME_CSS, wa="".join(wa), cats=cat_html, secs="".join(secs),
-           newsec=('<h2>وصل حديثاً</h2><div class="pr">%s</div>' % new_html) if new_html else "",
+           ld=ldj, font=FONT_CSS, css=HOME_CSS + HOME_CSS_V394, wa="".join(wa), cats=cat_html, secs="".join(secs),
+           newsec=new_html, feat=feat, qd=qd, js=HOME_JS,
            slider=slider, herotext=herotext,
            lb=html.escape(lb), sy=html.escape(sy), lbn=re.sub(r"\D", "", lb), syn=re.sub(r"\D", "", sy), msg=msg, wasvg=WA_SVG, mail=MAIL_LINK,
            social="".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s"><svg viewBox="0 0 24 24" style="background:%s" aria-hidden="true">%s</svg><b>%s</b></a>' % (
@@ -968,11 +1041,12 @@ def main():
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(build_page(p, by_cat, contact_list))
         if complete(p):
-            urls.append((SITE + "/p/" + p["code"] + "/", (p.get("updated_at") or "")[:10] or None))
+            urls.append((SITE + "/p/" + p["code"] + "/", (p.get("updated_at") or "")[:10] or None, imgs_of(p)))
     old_links(rows, by_cat, contact_list, pdir)  # V247: hidden + deleted / moved codes never 404
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u, lm in urls:
-        sm.append("<url><loc>%s</loc>%s</url>" % (html.escape(u), ("<lastmod>%s</lastmod>" % lm) if lm else ""))
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+    for u, lm, *im in urls:
+        pics = "".join("<image:image><image:loc>%s</image:loc></image:image>" % html.escape(x) for x in (im[0] if im else []))
+        sm.append("<url><loc>%s</loc>%s%s</url>" % (html.escape(u), ("<lastmod>%s</lastmod>" % lm) if lm else "", pics))
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm) + "\n")
