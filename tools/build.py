@@ -332,6 +332,7 @@ PAGE = """<!doctype html>
 {related}
 </main>
 <footer>{brand} · بيروت – لبنان · دمشق – سوريا<br><a href="mailto:info@petrapowerstore.com" dir="ltr">✉️ info@petrapowerstore.com</a><br><a href="{store}">petrapowerstore.com</a></footer>
+<script defer src="/v.js?1" data-pp400 data-p="{pid}"></script>
 </body></html>
 """
 
@@ -431,7 +432,7 @@ def build_page(p, by_cat, contact_list):
                          "datePublished": (r.get("created_at") or "")[:10], "reviewBody": (r.get("body") or "").strip()[:1000],
                          "reviewRating": {"@type": "Rating", "ratingValue": int(r["rating"]), "bestRating": 5, "worstRating": 1}} for r in rv[:10]]
     ldj = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
-    return PAGE.format(robots="" if complete(p) else '\n<meta name="robots" content="noindex,follow">', title=html.escape(name), title_attr=html.escape(name), brand=BRAND, desc=html.escape(desc),
+    return PAGE.format(pid=html.escape(str(p.get("id") or "")), robots="" if complete(p) else '\n<meta name="robots" content="noindex,follow">', title=html.escape(name), title_attr=html.escape(name), brand=BRAND, desc=html.escape(desc),
                        ogimg=html.escape(og), url=url, ld=ldj, css=CSS, store=STORE, img=html.escape(hero),
                        catlink=catlink, en=('<p class="en">%s</p>' % html.escape(name_en)) if name_en else "",
                        price=price, codes=codes_html(code, p.get("code2")), wa=('<div class="contact"><span class="lb">تواصل معنا</span><div class="warow">%s</div></div>' % "".join(wa)) if wa else "", target=html.escape(target), sizes=sizes_html,
@@ -730,6 +731,7 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
 <footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}">فرعنا في لبنان</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}">فرعنا في سوريا</a></div></div>{mail}<a href="{store}">petrapowerstore.com</a></footer>
 <script type="application/json" id="qd">{qd}</script>
 {js}
+<script defer src="/v.js?1" data-pp400></script>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, logo=LOGO, ogimg=OG_IMG, site=SITE, store=html.escape(STORE),
            ld=ldj, font=FONT_CSS, css=HOME_CSS + HOME_CSS_V394, wa="".join(wa), cats=cat_html, secs="".join(secs),
@@ -1005,6 +1007,7 @@ def build_categories(pub, contact_list):
 <div class="more"><a class="go" href="{store}">🛒 اكتشف منتجات أكثر</a></div>
 </main>
 <footer><b>{brand}</b><div class="fw"><div class="fb"><a href="https://wa.me/{lbn}?text={msg}" aria-label="واتساب – بيروت">{wasvg} بيروت – لبنان</a><a class="tl" href="tel:+{lbn}">فرعنا في لبنان</a></div><div class="fb"><a href="https://wa.me/{syn}?text={msg}" aria-label="واتساب – دمشق">{wasvg} دمشق – القزاز – سوريا</a><a class="tl" href="tel:+{syn}">فرعنا في سوريا</a></div></div>{mail}<a href="{store}">petrapowerstore.com</a></footer>
+<script defer src="/v.js?1" data-pp400></script>
 </body></html>
 """.format(title=html.escape(title), desc=html.escape(desc), brand=BRAND, ogimg=OG_IMG, url=html.escape(url), ld=ldj,
                font=FONT_CSS, css=HOME_CSS, ccss=CAT_CSS, store=html.escape(STORE), bc=bc, h1=html.escape(name),
