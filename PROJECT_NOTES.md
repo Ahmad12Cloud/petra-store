@@ -672,3 +672,9 @@
 - ما بينحسب: `navigator.webdriver`، روبوتات UA، `?notrack=1`، وأي جهاز فتح تطبيق الإدارة (`localStorage pp400-own`). **بالفحوصات استعمل دايماً `?notrack=1`.**
 - ما بينحفظ بحث فيه 6 أرقام ورا بعض أو @. سياسة الخصوصية متحدّثة.
 - الجزء 2 (مؤجّل لموافقته): شاشة ذاكرة البحث، «شو يعني؟»، ترتيب حسب `pick` (3 أجهزة مختلفة عالأقل)، واقتراح إضافة التسمية للوصف بموافقته.
+
+## ⚠️ 24 Dec 2026 — git history was rewritten (read before any push, all accounts)
+- Private project files were removed from the whole history; `main` got new commit ids (tip at that time `0bd659e`). Current files did not change.
+- Any clone made before 24 Dec 2026 18:52 (Beirut) is old: **delete it and clone again**. Never merge or push from an old clone, it would bring the removed files back.
+- Client drawings / project files never go in this public repo or on the site; they go to Eng. Ahmad as downloads only.
+- DB migration `pp401_guard_short_codes_and_offers`: short invoice/order/statement codes and offers sign-up are rate limited per connection; `pp_offers_join` returns no key for a known phone.
