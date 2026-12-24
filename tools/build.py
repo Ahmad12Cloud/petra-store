@@ -7,7 +7,7 @@ Google can index, with Product structured data.  Also writes /sitemap.xml.
 WhatsApp/Facebook previews keep working through the og: tags.
 Run by .github/workflows/links.yml (hourly + manual).
 """
-import html, json, os, re, shutil, sys, urllib.parse, urllib.request
+import hashlib, html, json, os, re, shutil, subprocess, sys, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 SB_URL = "https://akkshuvvgjqkattbxvvk.supabase.co"
@@ -596,6 +596,80 @@ nav.cats .ct img{width:66px;height:66px;margin:0 auto;border-radius:50%;border:2
 """
 
 
+def store_home(title, desc, ldj, cats, grps, lb, sy, msg):
+    """V402: / = the same app as /shop/ (built from shop/index.html), with Google's title, description and JSON-LD,
+    plus a real list of sections and product links. The two big blocks (CSS, JS) go to shop/app/ so that the
+    HTML stays small: Google reads only about the first 2 MB of a file."""
+    with open(os.path.join(ROOT, "shop", "index.html"), encoding="utf-8") as f:
+        src = f.read()
+
+    def one(s, a, b):
+        if s.count(a) != 1:
+            raise ValueError("expected once, found %d: %s" % (s.count(a), a[:70]))
+        return s.replace(a, b)
+    blocks = [m for m in re.finditer(r"<(script|style)>(.*?)</\1>", src, re.S) if len(m.group(2)) > 100000]
+    if [m.group(1) for m in blocks] != ["style", "script"]:
+        raise ValueError("app blocks changed: %s" % [m.group(1) for m in blocks])
+    out, pos, pre = [], 0, []
+    os.makedirs(os.path.join(ROOT, "shop", "app"), exist_ok=True)
+    for m in blocks:
+        body, ext = m.group(2), {"style": "css", "script": "js"}[m.group(1)]
+        with open(os.path.join(ROOT, "shop", "app", "app." + ext), "w", encoding="utf-8") as f:
+            f.write(body)
+        url = "/shop/app/app.%s?v=%s" % (ext, hashlib.sha1(body.encode("utf-8")).hexdigest()[:10])
+        out += [src[pos:m.start()], '<link rel="stylesheet" href="%s">' % url if ext == "css" else '<script src="%s"></script>' % url]
+        if ext == "js":
+            pre.append('<link rel="preload" as="script" href="%s">' % url)
+        pos = m.end()
+    s = "".join(out) + src[pos:]
+    # sections and product links: a visible, closed list at the end of the home page
+    sec, used = [], set()
+
+    def block(name, ps):
+        ps = sorted(ps, key=lambda p: p.get("code") or "")
+        url = CAT_URL.get(name)
+        li = "".join('<li><a href="/p/%s/">%s</a></li>' % (urllib.parse.quote(p["code"]), html.escape(clean(p.get("name_ar") or p["code"], 140))) for p in ps[:60])
+        head = '<a href="%s">%s</a>' % (html.escape(url), html.escape(name)) if url else html.escape(name)
+        sec.append("<h2>%s</h2><ul>%s</ul>" % (head, li))
+    for gname, gcats in grps:
+        subs = [c for c in gcats if c in cats]
+        used.update(subs)
+        if subs:
+            block(gname if len(subs) > 1 else subs[0], [p for c in subs for p in cats[c]])
+    for c, ps in cats.items():
+        if c not in used:
+            block(c, ps)
+    wa = "".join('<li><a href="https://wa.me/%s?text=%s">واتساب – %s</a></li>' % (re.sub(r"\D", "", n), msg, t)
+                 for n, t in ((lb, "بيروت – لبنان"), (sy, "دمشق – القزاز – سوريا")))
+    directory = ('<details id="pp402-dir" hidden><summary>كل الأقسام والمنتجات</summary>'
+                 '<h1>Petra Power Energy – معدات كهربائية وطاقة شمسية</h1>'
+                 '<p>لا نبيعك مجرد جهاز… نساعدك على بناء نظام يعمل بكفاءة ويحمي استثمارك. حلول طاقة شمسية وكهرباء وتحكّم للمنازل والمنشآت التجارية والمصانع، '
+                 'تبدأ بفهم مشكلتك قبل اختيار أي منتج — وبخبرة في مشاريع تتجاوز <bdi dir="ltr">15 MW</bdi>.</p>'
+                 '<p>تصميم وتنفيذ أنظمة شمسية (On-Grid · Off-Grid) · تابلوهات تحكّم · توفير وقود المولدات (Fuel Save) · معدات كهربائية أصلية (MCB · MCCB · ATS).</p>'
+                 + "".join(sec) + "<h2>تواصل معنا</h2><ul>" + wa + "</ul></details>")
+    s = one(s, '<div id="flash" class="flash hide" role="status"></div>', '<div id="flash" class="flash hide" role="status"></div>' + directory)
+    a, b = s.index("<title>"), s.index('<meta name="petrapower-build"')
+    T, D = html.escape(title), html.escape(desc)
+    head = """<title>{t}</title>
+<meta name="description" content="{d}"><meta property="og:type" content="website"><meta property="og:site_name" content="{n}"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:image" content="{i}"><meta property="og:url" content="{u}/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{i}"><link rel="canonical" href="{u}/">
+<script>
+/* old links (?p=CODE, ?src=, #...) and the installed app open /shop/ exactly as before */
+(function(){{var s=location.search,h=location.hash,a=false;try{{a=matchMedia("(display-mode: standalone)").matches||navigator.standalone;}}catch(e){{}}
+if(s||h||a)location.replace("/shop/"+s+h);}})();
+</script>
+<script type="application/ld+json">{l}</script>{p}
+""".format(t=T, d=D, n=BRAND, i=OG_IMG, u=SITE, l=ldj, p="".join(pre))
+    s = s[:a] + head + s[b:]
+    for x in ('href="manifest.webmanifest"', 'href="icon-192.png?v=2"', 'href="apple-touch-icon.png?v=5"'):
+        s = one(s, x, x.replace('href="', 'href="/shop/'))
+    s = one(s, "serviceWorker.register('sw.js')", "serviceWorker.register('/shop/sw.js')")
+    s = one(s, "fetch('version.json?t='", "fetch('/shop/version.json?t='")
+    s = one(s, '<meta name="theme-color" content="#14213d">', '<meta name="theme-color" content="#000000">')
+    if os.environ.get("GITHUB_ACTIONS"):  # the workflow commits what is staged; it does not name this folder itself
+        subprocess.run(["git", "add", "shop/app"], cwd=ROOT, check=True)
+    return s
+
+
 def build_home(rows, contact_list):
     elec = [p for p in rows if not is_ac(p)]
     # main sections (grouped like the store), each with its sub-sections listed for Google
@@ -740,6 +814,10 @@ if(s||h||a)location.replace("/shop/"+s+h);}})();
            lb=html.escape(lb), sy=html.escape(sy), lbn=re.sub(r"\D", "", lb), syn=re.sub(r"\D", "", sy), msg=msg, wasvg=WA_SVG, mail=MAIL_LINK,
            social="".join('<a href="%s" target="_blank" rel="noopener" aria-label="%s"><svg viewBox="0 0 24 24" style="background:%s" aria-hidden="true">%s</svg><b>%s</b></a>' % (
                html.escape(u), n, bg, ic, n) for n, u, h, bg, ic in SOCIAL))
+    try:  # V402: petrapowerstore.com opens the store itself; the old page above stays as the fallback
+        page = store_home(title, desc, ldj, cats, groups(), lb, sy, msg)
+    except Exception as e:
+        print("!! store home not built, old landing page kept:", e)
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
 
@@ -1037,7 +1115,7 @@ def main():
     cat_urls = build_categories(pub, contact_list)  # V291 (fills CAT_URL used by product pages + home)
     pdir = os.path.join(ROOT, "p")
     shutil.rmtree(pdir, ignore_errors=True)
-    urls = [(SITE + "/", None), (STORE, None)] + cat_urls
+    urls = [(SITE + "/", None)] + cat_urls  # V402: / is the store now, /shop/ points to it (canonical)
     for p in rows:
         d = os.path.join(pdir, p["code"])
         os.makedirs(d, exist_ok=True)
