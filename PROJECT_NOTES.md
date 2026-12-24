@@ -652,3 +652,6 @@
 - `#pp396-lang` (🌐 + «عربي»/EN) جوا `.v12-top-actions`، قائمة `#pp396-menu`. `pp396Set(l)` هي الطريق الوحيد لتغيير اللغة (وزر ⋮ كمان). الاختيار بينحفظ `localStorage pp396-lang` (المتجر بس، مش الأدمن).
 - `pp396Fit()` بتضمن 10px بين اللوغو والأزرار: بتصغّر اللوغو شوي ← بتخفي الكلمة ← بتصغّر اللوغو أكتر. ما بتصغّر المربعات.
 - إنجليزي الجمل المتحركة: `store_settings.data.pp117.lines[0].msgs[].tEn` (كان محفوظ فيها العربي). على الموبايل خط الإنجليزي ≤ 12px.
+
+## V397 — canonical لصفحة المتجر (24 Dec 2026)
+- `/shop/` صار فيها `<link rel="canonical" href="https://petrapowerstore.com/shop/">` (ثابت بالـ HTML، مش بالـ JS) لأن Search Console عدّ 10 روابط `/shop/?p=CODE&src=link` نسخ مكررة. صفحات `/p/` فيها canonical من قبل. روابط 404 بـ Search Console متل `/rest/v1/...` هني نصوص من الكود، مش صفحات.
